@@ -1,0 +1,622 @@
+{
+ "version": 1,
+ "canvas": {
+  "w": 560,
+  "h": 1120
+ },
+ "bases": {
+  "female": {
+   "name": "女底模（旧版 base-female 衍生，成年女性官方底模待重绘）",
+   "body": "body",
+   "head": "head_front",
+   "head_z": 90,
+   "body_z": 10,
+   "dir": "assets/nikki/female/layers"
+  },
+  "male": {
+   "name": "男底模（base-male 衍生）",
+   "body": "body",
+   "head": "head_front",
+   "head_z": 90,
+   "body_z": 10,
+   "dir": "assets/nikki/male/layers"
+  }
+ },
+ "slots": {
+  "occupancy": [
+   "top",
+   "bottom",
+   "outer",
+   "inner",
+   "shoes",
+   "acc"
+  ],
+  "z": {
+   "outer_back": 5,
+   "body": 10,
+   "under": 13,
+   "swim": 14,
+   "shoes": 20,
+   "bottom": 25,
+   "skirt": 30,
+   "top": 40,
+   "outer": 60,
+   "outer_front": 62,
+   "head_front": 90,
+   "acc": 95
+  }
+ },
+ "dims": [
+  "清雅",
+  "华贵",
+  "飒爽",
+  "妩媚",
+  "素朴"
+ ],
+ "tags": [
+  "宗门",
+  "宴会",
+  "出行",
+  "夜行",
+  "居家"
+ ],
+ "qi": [
+  "金",
+  "木",
+  "水",
+  "火",
+  "土",
+  "太阴",
+  "血月"
+ ],
+ "items": {
+  "top_p002": {
+   "name": "备用女弟子上衣",
+   "sex": "female",
+   "group": "top",
+   "occupies": [
+    "top"
+   ],
+   "layers": [
+    {
+     "id": "top_p002",
+     "z": 40
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 1,
+    "飒爽": 2,
+    "妩媚": 1,
+    "素朴": 7
+   },
+   "tags": [
+    "宗门",
+    "居家"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "top_p002"
+    ]
+   }
+  },
+  "skirt_p015": {
+   "name": "浅樱襦裙",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "skirt_p015",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 3,
+    "飒爽": 0,
+    "妩媚": 4,
+    "素朴": 2
+   },
+   "tags": [
+    "宴会",
+    "出行"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "skirt_p015"
+    ]
+   }
+  },
+  "bottom_p033": {
+   "name": "素绫宽裤",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "bottom_p033",
+     "z": 25
+    }
+   ],
+   "dims": {
+    "清雅": 4,
+    "华贵": 0,
+    "飒爽": 5,
+    "妩媚": 0,
+    "素朴": 7
+   },
+   "tags": [
+    "出行",
+    "宗门"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "bottom_p033"
+    ]
+   }
+  },
+  "dress_sakura": {
+   "name": "樱粉襦裙套装（上襦+裙）",
+   "sex": "female",
+   "group": "dress",
+   "occupies": [
+    "top",
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "top_p002",
+     "z": 40
+    },
+    {
+     "id": "skirt_p015",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 3,
+    "飒爽": 0,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "宴会",
+    "出行"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "top_p002",
+     "skirt_p015"
+    ]
+   },
+   "desc": "连身/套装类：同时占用上衣和下装，穿上时会脱下它们，反之亦然"
+  },
+  "shoes_yl": {
+   "name": "月白云履",
+   "sex": "female",
+   "group": "shoes",
+   "occupies": [
+    "shoes"
+   ],
+   "layers": [
+    {
+     "id": "shoes_yl",
+     "z": 20
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 2,
+    "飒爽": 1,
+    "妩媚": 1,
+    "素朴": 4
+   },
+   "tags": [
+    "宗门",
+    "出行"
+   ],
+   "qi": null
+  },
+  "outer_p092": {
+   "name": "鹤氅（广袖外袍）",
+   "sex": "female",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "outer_p092",
+     "z": 60
+    }
+   ],
+   "dims": {
+    "清雅": 8,
+    "华贵": 5,
+    "飒爽": 2,
+    "妩媚": 0,
+    "素朴": 2
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "outer_p092"
+    ]
+   }
+  },
+  "cape_p090": {
+   "name": "月华披风（前后两层）",
+   "sex": "female",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "cape_p090_back",
+     "z": 5
+    },
+    {
+     "id": "cape_p090_front",
+     "z": 62
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 7,
+    "飒爽": 2,
+    "妩媚": 3,
+    "素朴": 0
+   },
+   "tags": [
+    "宴会",
+    "夜行"
+   ],
+   "qi": "太阴"
+  },
+  "uw_dudou": {
+   "name": "樱粉肚兜睡衣套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_dudou",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 0,
+    "飒爽": 0,
+    "妩媚": 5,
+    "素朴": 5
+   },
+   "tags": [
+    "居家"
+   ],
+   "qi": "木"
+  },
+  "uw_moon": {
+   "name": "月白绣月套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_moon",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 2,
+    "飒爽": 0,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "居家",
+    "夜行"
+   ],
+   "qi": "太阴"
+  },
+  "uw_lace": {
+   "name": "象牙蕾丝套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_lace",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 3,
+    "华贵": 4,
+    "飒爽": 0,
+    "妩媚": 6,
+    "素朴": 1
+   },
+   "tags": [
+    "居家",
+    "夜行"
+   ],
+   "qi": null
+  },
+  "sw_one": {
+   "name": "荷叶连体泳装",
+   "sex": "female",
+   "group": "swim",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "sw_one",
+     "z": 14
+    }
+   ],
+   "dims": {
+    "清雅": 4,
+    "华贵": 1,
+    "飒爽": 2,
+    "妩媚": 2,
+    "素朴": 6
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "水"
+  },
+  "sw_bik": {
+   "name": "珊瑚两件式泳装",
+   "sex": "female",
+   "group": "swim",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "sw_bik",
+     "z": 14
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 2,
+    "飒爽": 5,
+    "妩媚": 4,
+    "素朴": 2
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "火"
+  },
+  "sw_sarong": {
+   "name": "海浪纱笼（围裙）",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "sw_sarong",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 3,
+    "飒爽": 1,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "水"
+  },
+  "acc_crown": {
+   "name": "束发银冠",
+   "sex": "female",
+   "group": "acc",
+   "occupies": [
+    "acc"
+   ],
+   "layers": [
+    {
+     "id": "acc_crown",
+     "z": 95
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 7,
+    "飒爽": 2,
+    "妩媚": 1,
+    "素朴": 0
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "太阴"
+  },
+  "m_robe": {
+   "name": "云纹道袍（前后两层）",
+   "sex": "male",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "m_robe_back",
+     "z": 5
+    },
+    {
+     "id": "m_robe_front",
+     "z": 60
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 5,
+    "飒爽": 4,
+    "妩媚": 0,
+    "素朴": 2
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "水",
+   "dye": {
+    "layers": [
+     "m_robe_front",
+     "m_robe_back"
+    ]
+   }
+  },
+  "m_trousers": {
+   "name": "玄色长裤",
+   "sex": "male",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "m_trousers",
+     "z": 25
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 1,
+    "飒爽": 6,
+    "妩媚": 0,
+    "素朴": 6
+   },
+   "tags": [
+    "出行",
+    "夜行"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "m_trousers"
+    ]
+   }
+  },
+  "m_boots": {
+   "name": "黑革短靴",
+   "sex": "male",
+   "group": "shoes",
+   "occupies": [
+    "shoes"
+   ],
+   "layers": [
+    {
+     "id": "m_boots",
+     "z": 20
+    }
+   ],
+   "dims": {
+    "清雅": 1,
+    "华贵": 2,
+    "飒爽": 7,
+    "妩媚": 0,
+    "素朴": 4
+   },
+   "tags": [
+    "出行",
+    "夜行"
+   ],
+   "qi": null
+  }
+ },
+ "presets": {
+  "female": {
+   "守山便装": [
+    "top_p002",
+    "bottom_p033",
+    "shoes_yl"
+   ],
+   "樱粉襦裙配鹤氅": [
+    "dress_sakura",
+    "outer_p092",
+    "shoes_yl",
+    "acc_crown"
+   ],
+   "月华披风": [
+    "dress_sakura",
+    "cape_p090",
+    "shoes_yl",
+    "acc_crown"
+   ],
+   "鹤氅长裤": [
+    "bottom_p033",
+    "outer_p092",
+    "shoes_yl"
+   ],
+   "睡衣": [
+    "uw_dudou",
+    "shoes_yl"
+   ],
+   "蕾丝睡衣配鹤氅": [
+    "uw_lace",
+    "outer_p092",
+    "shoes_yl"
+   ],
+   "海边": [
+    "sw_bik",
+    "sw_sarong",
+    "shoes_yl"
+   ],
+   "荷叶泳装": [
+    "sw_one"
+   ],
+   "只看底模": []
+  },
+  "male": {
+   "玄衣远行": [
+    "m_trousers",
+    "m_boots",
+    "m_robe"
+   ],
+   "道袍闲居": [
+    "m_robe"
+   ],
+   "便装": [
+    "m_trousers",
+    "m_boots"
+   ],
+   "只看底模": []
+  }
+ }
+}
