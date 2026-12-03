@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "chapter": 1,
+  "title": "守山夜",
+  "nodes": [
+    {
+      "id": "1-1",
+      "title": "失忆的师兄",
+      "day": 1,
+      "slot": "night",
+      "loc": "houshan_shijie",
+      "effects": {
+        "tutorialBattle": "shandao_yehu"
+      }
+    },
+    {
+      "id": "1-2",
+      "title": "断剑鞘",
+      "day": 2,
+      "slot": "morning",
+      "loc": "zhanglao_yuan",
+      "effects": {
+        "item": "断剑鞘"
+      }
+    },
+    {
+      "id": "1-3",
+      "title": "第二个人",
+      "day": 4,
+      "slot": null,
+      "loc": "waimen_jusuo",
+      "effects": {
+        "unlockBranch": "shen_qingwu"
+      }
+    },
+    {
+      "id": "1-4",
+      "title": "缺页旧录",
+      "day": 5,
+      "slot": null,
+      "loc": "cangshu_ge",
+      "effects": {
+        "unlockBranch": "su_xiaohe",
+        "unlockExit": "shan_men"
+      }
+    },
+    {
+      "id": "1-5",
+      "title": "长生诀残卷",
+      "day": 7,
+      "slot": null,
+      "loc": "shoushan_shao",
+      "effects": {
+        "item": "长生诀（残）",
+        "realmBoost": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "1-6",
+      "title": "灵泉夜访",
+      "day": 8,
+      "slot": "night",
+      "loc": "offmap:houshan_spring",
+      "effects": {
+        "unlockBranch": "ye_guichen",
+        "unlockExit": "houshan_daokou"
+      }
+    },
+    {
+      "id": "1-7",
+      "title": "心魔",
+      "day": 9,
+      "slot": null,
+      "loc": "shoushan_shao",
+      "effects": {
+        "xinmoCheck": {
+          "xinjingBelow": 30
+        }
+      }
+    },
+    {
+      "id": "1-8",
+      "title": "剑冢",
+      "day": 11,
+      "slot": null,
+      "loc": "offmap:sword_tomb",
+      "effects": {
+        "companionChoice": [
+          "shen_qingwu",
+          "su_xiaohe",
+          "ye_guichen",
+          null
+        ],
+        "item": "月华剑（未醒）"
+      }
+    },
+    {
+      "id": "1-9",
+      "title": "真相一角",
+      "day": 13,
+      "slot": null,
+      "loc": "cangshu_ge_2f",
+      "effects": {
+        "boss": "wen_xingzhi",
+        "realmCap": 9
+      }
+    },
+    {
+      "id": "1-10",
+      "title": "钩子",
+      "day": 15,
+      "slot": "night",
+      "loc": "wangyue_ya",
+      "effects": {
+        "item": "筑基丹"
+      }
+    }
+  ]
+}

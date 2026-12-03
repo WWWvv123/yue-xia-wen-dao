@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "slots": [
+    "morning",
+    "noon",
+    "night"
+  ],
+  "priorityOrder": [
+    "story",
+    "festival",
+    "affinity",
+    "weather",
+    "default"
+  ],
+  "npcs": [
+    {
+      "id": "shen_qingwu",
+      "name": "沈清梧",
+      "age": 26,
+      "realm": "练气8",
+      "romanceable": true,
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": "yanwu_ping",
+            "noon": "zhifa_tang",
+            "night": {
+              "loc": "waimen_jusuo_roof",
+              "requires": {
+                "affinity": 120
+              }
+            }
+          }
+        },
+        {
+          "id": "investigate",
+          "priority": "story",
+          "when": {
+            "storyBetween": [
+              "1-3",
+              "1-9"
+            ]
+          },
+          "slots": {
+            "morning": "zhifa_tang",
+            "noon": "waimen_jusuo",
+            "night": "cangshu_ge_outside"
+          }
+        },
+        {
+          "id": "rain",
+          "priority": "weather",
+          "when": {
+            "weather": "rain"
+          },
+          "slots": {
+            "morning": "zhifa_tang",
+            "noon": "zhifa_tang",
+            "night": "shan_men"
+          }
+        }
+      ],
+      "scheduleTask": {
+        "slot": "noon",
+        "loc": "zhifa_tang",
+        "task": "帮她誊抄卷宗"
+      },
+      "branchNodes": [
+        {
+          "at": 120,
+          "id": "shen_old_umbrella",
+          "title": "旧伞"
+        },
+        {
+          "at": 180,
+          "id": "shen_secret_file",
+          "title": "执法堂的密卷"
+        },
+        {
+          "at": 240,
+          "id": "shen_truth",
+          "title": "失踪真相"
+        }
+      ]
+    },
+    {
+      "id": "su_xiaohe",
+      "name": "苏小禾",
+      "age": 23,
+      "realm": "练气5",
+      "romanceable": true,
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": "shan_tang",
+            "noon": {
+              "loc": "offmap:qingshi_market"
+            },
+            "night": {
+              "loc": "offmap:ferry_teahouse"
+            }
+          }
+        },
+        {
+          "id": "market_day",
+          "priority": "festival",
+          "when": {
+            "everyNDays": 5
+          },
+          "slots": {
+            "morning": "shan_tang",
+            "noon": {
+              "loc": "offmap:qingshi_market_stall"
+            },
+            "night": {
+              "loc": "offmap:ferry"
+            }
+          }
+        },
+        {
+          "id": "three_hearts",
+          "priority": "affinity",
+          "when": {
+            "affinity": 180
+          },
+          "slots": {
+            "morning": "shan_tang",
+            "noon": "shoushan_shao",
+            "night": {
+              "loc": "offmap:ferry_teahouse"
+            }
+          }
+        }
+      ],
+      "scheduleTask": {
+        "slot": "noon",
+        "loc": "offmap:qingshi_market",
+        "task": "陪她跑腿"
+      },
+      "branchNodes": [
+        {
+          "at": 120,
+          "id": "su_half_page",
+          "title": "半页抄本"
+        },
+        {
+          "at": 180,
+          "id": "su_ferry",
+          "title": "她为什么总在渡口"
+        },
+        {
+          "at": 240,
+          "id": "su_sail",
+          "title": "出海"
+        }
+      ]
+    },
+    {
+      "id": "ye_guichen",
+      "name": "叶归尘",
+      "age": 34,
+      "realm": "不明",
+      "romanceable": true,
+      "appearsFrom": "1-6",
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": null,
+            "noon": {
+              "loc": "offmap:qingshi_antique"
+            },
+            "night": {
+              "loc": "offmap:houshan_spring"
+            }
+          }
+        },
+        {
+          "id": "full_moon",
+          "priority": "festival",
+          "when": {
+            "moon": "full"
+          },
+          "slots": {
+            "morning": null,
+            "noon": null,
+            "night": {
+              "loc": "offmap:sword_tomb_gate"
+            }
+          }
+        }
+      ],
+      "branchNodes": [
+        {
+          "at": 120,
+          "id": "ye_benefactor",
+          "title": "十年前的恩人"
+        },
+        {
+          "at": 180,
+          "id": "ye_desire",
+          "title": "他想要的那件东西"
+        },
+        {
+          "at": 240,
+          "id": "ye_choice",
+          "title": "选择"
+        }
+      ]
+    },
+    {
+      "id": "liu_zhanglao",
+      "name": "刘长老",
+      "age": null,
+      "ageNote": "外表60余岁",
+      "realm": "筑基后期",
+      "romanceable": false,
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": "zhanglao_yuan",
+            "noon": "cangshu_ge",
+            "night": "zhanglao_yuan"
+          }
+        },
+        {
+          "id": "finale",
+          "priority": "story",
+          "when": {
+            "day": 15
+          },
+          "slots": {
+            "morning": "zhanglao_yuan",
+            "noon": "cangshu_ge",
+            "night": "wangyue_ya"
+          }
+        }
+      ],
+      "scheduleTask": {
+        "slot": "noon",
+        "loc": "cangshu_ge",
+        "task": "帮他补抄缺页"
+      }
+    },
+    {
+      "id": "wen_xingzhi",
+      "name": "温行之",
+      "age": 41,
+      "realm": "练气大圆满",
+      "romanceable": false,
+      "role": "hidden_villain",
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": "dan_fang",
+            "noon": "waimen_jusuo",
+            "night": {
+              "loc": "cangshu_ge_2f",
+              "fromDay": 6,
+              "route": [
+                [
+                  20,
+                  18
+                ],
+                [
+                  26,
+                  16
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "tracking": {
+        "spottedPenalty": -30,
+        "spottedEffect": "advance_1-9_by_one_day",
+        "exposeAt": "cangshu_ge_2f",
+        "exposeReward": {
+          "xinjing": 20,
+          "item": "地阶道具",
+          "bossHpMul": 0.8
+        }
+      }
+    },
+    {
+      "id": "zhao_yan",
+      "name": "赵砚",
+      "age": 28,
+      "realm": "练气大圆满",
+      "romanceable": false,
+      "schedules": [
+        {
+          "id": "default",
+          "priority": "default",
+          "slots": {
+            "morning": "shoushan_shao",
+            "noon": "shoushan_shao",
+            "night": "shoushan_shao"
+          }
+        },
+        {
+          "id": "recovered",
+          "priority": "story",
+          "when": {
+            "storyAfter": "1-9"
+          },
+          "slots": {
+            "morning": "shoushan_shao",
+            "noon": "yanwu_ping",
+            "night": "houshan_shijie"
+          }
+        }
+      ]
+    }
+  ]
+}

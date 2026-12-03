@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "1-1",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "青云宗外门守山弟子，三千人里最不起眼的那种。你叫林晚，二十四岁，入门第六年，练气三层。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "今晚轮到你巡后山道。"
+        },
+        {
+          "speaker": "stage",
+          "text": "铃声忽然停了。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "……不对。巡夜铃是赵师兄挂的，他挂的铃，风再大也不会停。"
+        },
+        {
+          "speaker": "stage",
+          "text": "山道拐角。一个人倒在石阶上，灯笼滚在一边，还亮着。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "赵师兄？赵砚！"
+        },
+        {
+          "speaker": "zhao_yan",
+          "text": "……你叫我什么？"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "赵砚。你是赵砚，守山大师兄，三天前还抢了我的桂花糕。"
+        },
+        {
+          "speaker": "zhao_yan",
+          "text": "（低头看着自己的手）……我是谁？"
+        },
+        {
+          "speaker": "stage",
+          "text": "他的掌心有一道月牙形的灼痕，泛着很淡的银光。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "先扶他回守山哨",
+          "effects": {
+            "xinjing": 5,
+            "affinity": {
+              "shen_qingwu": 3
+            }
+          }
+        },
+        {
+          "text": "先查看四周痕迹",
+          "effects": {
+            "clue": "石阶上的白色丝线"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "lines": [
+        {
+          "speaker": "liu_zhanglao",
+          "text": "走火入魔，养几日就好。这事你别往外说。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "长老，走火入魔的人，手心会长月亮吗？"
+        },
+        {
+          "speaker": "stage",
+          "text": "刘长老倒茶的手停了一瞬。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "……你在那儿还捡到了什么？"
+        },
+        {
+          "speaker": "stage",
+          "text": "林晚袖子里，是一截冰凉的断剑鞘，内侧刻着两个古字：月华。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "交出断剑鞘",
+          "effects": {
+            "affinity": {
+              "liu_zhanglao": 10
+            },
+            "route": "elder",
+            "loseItem": "断剑鞘"
+          }
+        },
+        {
+          "text": "说「什么也没捡到」",
+          "effects": {
+            "xinjing": -5
+          },
+          "after": [
+            {
+              "speaker": "liu_zhanglao",
+              "text": "（看了你很久）……那就好。晚儿，外门的日子清淡，可清淡是福气。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "你从没听长老叫过你「晚儿」。"
+            }
+          ]
+        }
+      ],
+      "end": {
+        "titleCard": "守山夜"
+      }
+    }
+  ]
+}
