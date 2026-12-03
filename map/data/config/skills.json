@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "slots": {
+    "心法": {
+      "count": 1,
+      "unlock": "lianqi1"
+    },
+    "武技": {
+      "count": 1,
+      "unlock": "lianqi1"
+    },
+    "灵技": {
+      "count": 2,
+      "unlock": [
+        "lianqi1",
+        "lianqi3"
+      ]
+    },
+    "身法": {
+      "count": 1,
+      "unlock": "lianqi5"
+    },
+    "绝技": {
+      "count": 1,
+      "unlock": "zhuji1"
+    }
+  },
+  "mastery": {
+    "maxLevel": 5,
+    "thresholds": [
+      10,
+      30,
+      60,
+      100
+    ],
+    "multPerLevel": 0.08,
+    "cooldownMinusAt": [
+      3,
+      5
+    ]
+  },
+  "xinfa": [
+    {
+      "id": "yinqi",
+      "name": "引气诀",
+      "tier": "黄",
+      "element": null,
+      "speed": 1.0,
+      "passive": null
+    },
+    {
+      "id": "qingmu_changsheng",
+      "name": "青木长生诀",
+      "tier": "黄",
+      "element": "木",
+      "speed": 1.1,
+      "passive": "每回合回复3%气血"
+    },
+    {
+      "id": "hantan_xinjing",
+      "name": "寒潭心经",
+      "tier": "玄",
+      "element": "水",
+      "speed": 1.3,
+      "passive": "灵技灵力消耗-15%"
+    },
+    {
+      "id": "lieyang",
+      "name": "烈阳诀",
+      "tier": "玄",
+      "element": "火",
+      "speed": 1.3,
+      "passive": "攻击+10%，防御-5%"
+    },
+    {
+      "id": "lanyue",
+      "name": "揽月诀",
+      "tier": "玄",
+      "element": "太阴",
+      "speed": 1.3,
+      "nightSpeed": 1.5,
+      "fullMoonSpeed": 2.0,
+      "passive": "太阴技能伤害+15%"
+    },
+    {
+      "id": "changsheng",
+      "name": "长生诀",
+      "tier": "地",
+      "element": "太阴",
+      "speed": 1.6,
+      "passive": "残卷：修为加成；补全后筑基突破成功率+15%"
+    }
+  ],
+  "skills": [
+    {
+      "id": "qingyun_sanci",
+      "slot": "武技",
+      "name": "青云三刺",
+      "tier": "黄",
+      "element": "金",
+      "mult": 0.5,
+      "hits": 3,
+      "mp": 10,
+      "cooldown": 0,
+      "passive": false,
+      "effect": "三段，第三段20%僵直1回合",
+      "weapon": "剑"
+    },
+    {
+      "id": "yueying_liuguang",
+      "slot": "武技",
+      "name": "月影流光剑",
+      "tier": "玄",
+      "element": "太阴",
+      "mult": 1.6,
+      "hits": 1,
+      "mp": 25,
+      "cooldown": 2,
+      "passive": false,
+      "effect": "夜间伤害+20%",
+      "weapon": "剑"
+    },
+    {
+      "id": "huifeng_shan",
+      "slot": "武技",
+      "name": "回风扇",
+      "tier": "黄",
+      "element": "木",
+      "mult": 1.1,
+      "hits": 1,
+      "mp": 12,
+      "cooldown": 0,
+      "passive": false,
+      "effect": "命中后自身身法+10，2回合",
+      "weapon": "扇"
+    },
+    {
+      "id": "heshan_fengmai",
+      "slot": "武技",
+      "name": "合扇封脉",
+      "tier": "玄",
+      "element": "水",
+      "mult": 1.3,
+      "hits": 1,
+      "mp": 25,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "封印敌方1个灵技2回合",
+      "weapon": "扇"
+    },
+    {
+      "id": "qingxin_yin",
+      "slot": "武技",
+      "name": "清心引",
+      "tier": "黄",
+      "element": null,
+      "mult": 0.8,
+      "hits": 1,
+      "mp": 15,
+      "cooldown": 1,
+      "passive": false,
+      "effect": "回复自身10%灵力",
+      "weapon": "琴笛"
+    },
+    {
+      "id": "hanjiang_qu",
+      "slot": "武技",
+      "name": "寒江曲",
+      "tier": "玄",
+      "element": "水",
+      "mult": 1.2,
+      "hits": 1,
+      "mp": 30,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "群体；身法-30%，2回合",
+      "weapon": "琴笛"
+    },
+    {
+      "id": "jinfeng_jue",
+      "slot": "灵技",
+      "name": "金锋诀",
+      "tier": "黄",
+      "element": "金",
+      "mult": 1.2,
+      "hits": 1,
+      "mp": 15,
+      "cooldown": 1,
+      "passive": false,
+      "effect": "敌方防御-20%，2回合"
+    },
+    {
+      "id": "qingteng_fu",
+      "slot": "灵技",
+      "name": "青藤缚",
+      "tier": "黄",
+      "element": "木",
+      "mult": 0.9,
+      "hits": 1,
+      "mp": 15,
+      "cooldown": 2,
+      "passive": false,
+      "effect": "定身1回合"
+    },
+    {
+      "id": "ningshuang_jue",
+      "slot": "灵技",
+      "name": "凝霜诀",
+      "tier": "黄",
+      "element": "水",
+      "mult": 1.0,
+      "hits": 1,
+      "mp": 15,
+      "cooldown": 1,
+      "passive": false,
+      "effect": "15%冰冻1回合"
+    },
+    {
+      "id": "lihuo_shu",
+      "slot": "灵技",
+      "name": "离火术",
+      "tier": "黄",
+      "element": "火",
+      "mult": 1.3,
+      "hits": 1,
+      "mp": 18,
+      "cooldown": 1,
+      "passive": false,
+      "effect": "灼烧：每回合5%攻击，3回合"
+    },
+    {
+      "id": "houtu_huti",
+      "slot": "灵技",
+      "name": "厚土护体",
+      "tier": "黄",
+      "element": "土",
+      "mult": 0,
+      "hits": 1,
+      "mp": 20,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "护盾=防御×4，2回合"
+    },
+    {
+      "id": "yuehua_huxin",
+      "slot": "灵技",
+      "name": "月华护心",
+      "tier": "玄",
+      "element": "太阴",
+      "mult": 0,
+      "hits": 1,
+      "mp": 30,
+      "cooldown": 4,
+      "passive": false,
+      "effect": "回复25%气血并解除心魔"
+    },
+    {
+      "id": "taiyin_ningpo",
+      "slot": "灵技",
+      "name": "太阴凝魄",
+      "tier": "玄",
+      "element": "太阴",
+      "mult": 1.7,
+      "hits": 1,
+      "mp": 35,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "对血月额外+20%"
+    },
+    {
+      "id": "guanghan_zhaoying",
+      "slot": "灵技",
+      "name": "广寒照影",
+      "tier": "地",
+      "element": "太阴",
+      "mult": 2.0,
+      "hits": 1,
+      "mp": 50,
+      "cooldown": 4,
+      "passive": false,
+      "effect": "本场显示敌方气机与弱点"
+    },
+    {
+      "id": "xueyue_shixin",
+      "slot": "灵技",
+      "name": "血月噬心",
+      "tier": "玄",
+      "element": "血月",
+      "mult": 1.6,
+      "hits": 1,
+      "mp": 30,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "吸血30%（敌用为主）"
+    },
+    {
+      "id": "xueyue_moyin",
+      "slot": "灵技",
+      "name": "血月魔音",
+      "tier": "地",
+      "element": "血月",
+      "mult": 1.4,
+      "hits": 1,
+      "mp": 40,
+      "cooldown": 4,
+      "passive": false,
+      "effect": "施加心魔2回合（敌用为主）"
+    },
+    {
+      "id": "taxue_wuhen",
+      "slot": "身法",
+      "name": "踏雪无痕",
+      "tier": "黄",
+      "element": null,
+      "mult": 0,
+      "hits": 1,
+      "mp": 0,
+      "cooldown": 0,
+      "passive": true,
+      "effect": "身法+15"
+    },
+    {
+      "id": "liuyun_bu",
+      "slot": "身法",
+      "name": "流云步",
+      "tier": "玄",
+      "element": null,
+      "mult": 0,
+      "hits": 1,
+      "mp": 20,
+      "cooldown": 3,
+      "passive": false,
+      "effect": "闪避下一次攻击"
+    },
+    {
+      "id": "yuexia_canying",
+      "slot": "身法",
+      "name": "月下残影",
+      "tier": "玄",
+      "element": "太阴",
+      "mult": 0,
+      "hits": 1,
+      "mp": 0,
+      "cooldown": 0,
+      "passive": true,
+      "effect": "夜间闪避+10%"
+    },
+    {
+      "id": "suodi_chengcun",
+      "slot": "身法",
+      "name": "缩地成寸",
+      "tier": "地",
+      "element": null,
+      "mult": 0,
+      "hits": 1,
+      "mp": 30,
+      "cooldown": 4,
+      "passive": false,
+      "effect": "本回合额外行动一次"
+    },
+    {
+      "id": "yijian_wenyue",
+      "slot": "绝技",
+      "name": "一剑问月",
+      "tier": "地",
+      "element": "太阴",
+      "mult": 3.5,
+      "hits": 1,
+      "mp": 80,
+      "cooldown": 6,
+      "passive": false,
+      "effect": "满月夜必暴击",
+      "weapon": "剑"
+    },
+    {
+      "id": "baihua_sha",
+      "slot": "绝技",
+      "name": "百花杀",
+      "tier": "地",
+      "element": "木",
+      "mult": 0.6,
+      "hits": 6,
+      "mp": 80,
+      "cooldown": 6,
+      "passive": false,
+      "effect": "六段随机目标",
+      "weapon": "扇"
+    },
+    {
+      "id": "tianyin_fuhun",
+      "slot": "绝技",
+      "name": "天音缚魂",
+      "tier": "地",
+      "element": "水",
+      "mult": 2.0,
+      "hits": 1,
+      "mp": 80,
+      "cooldown": 6,
+      "passive": false,
+      "effect": "群体定身1回合",
+      "weapon": "琴笛"
+    },
+    {
+      "id": "changsheng_huichun",
+      "slot": "绝技",
+      "name": "长生回春",
+      "tier": "地",
+      "element": "木",
+      "mult": 0,
+      "hits": 1,
+      "mp": 60,
+      "cooldown": 6,
+      "passive": false,
+      "effect": "回复60%气血，3回合每回合再回5%"
+    },
+    {
+      "id": "sheyi_zhishu",
+      "slot": "敌专属",
+      "name": "摄忆之术",
+      "tier": "地",
+      "element": "血月",
+      "mult": 0,
+      "hits": 1,
+      "mp": 40,
+      "cooldown": 4,
+      "passive": false,
+      "effect": "封印林晚1个技能2回合（温行之专属）"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "tileSize": 32,
+  "maps": {
+    "外门": {
+      "size": [
+        60,
+        45
+      ]
+    },
+    "后山": {
+      "size": null,
+      "unlockNode": "1-6"
+    }
+  },
+  "zones": [
+    {
+      "id": "outer_safe",
+      "map": "外门",
+      "type": "安全区",
+      "rect": "除下列遇敌区外全部",
+      "spawns": []
+    },
+    {
+      "id": "houshan_steps",
+      "map": "外门",
+      "type": "遇敌区",
+      "danger": "低",
+      "rect": {
+        "x": [
+          26,
+          40
+        ],
+        "y": [
+          5,
+          11
+        ]
+      },
+      "spawns": [
+        {
+          "monster": "shandao_yehu",
+          "slots": [
+            "夜"
+          ],
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "houshan_map",
+      "map": "后山",
+      "type": "遇敌区",
+      "danger": "中",
+      "rect": "全图",
+      "unlockNode": "1-6",
+      "spawns": [
+        {
+          "monster": "yuexia_youhun",
+          "slots": [
+            "夜"
+          ],
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "library_2f",
+      "map": "外门",
+      "type": "剧情战",
+      "location": "藏书阁二楼",
+      "node": "1-9",
+      "battle": "wen_xingzhi_boss"
+    }
+  ],
+  "nightSpawnMul": 1.5
+}
