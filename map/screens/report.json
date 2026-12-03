@@ -1,0 +1,311 @@
+{
+ "morning": [
+  {
+   "id": "shen_qingwu",
+   "name": "沈清梧",
+   "visible": true,
+   "loc": "plaza",
+   "table": "默认表（default）",
+   "tile": [
+    29,
+    24
+   ],
+   "walking": 0
+  },
+  {
+   "id": "su_xiaohe",
+   "name": "苏小禾",
+   "visible": true,
+   "loc": "canteen",
+   "table": "默认表（default）",
+   "tile": [
+    10,
+    34
+   ],
+   "walking": 0
+  },
+  {
+   "id": "ye_guichen",
+   "name": "叶归尘",
+   "visible": false,
+   "loc": "offmap",
+   "table": "默认表（default）",
+   "tile": [
+    0,
+    0
+   ],
+   "walking": 0
+  },
+  {
+   "id": "liu_zhanglao",
+   "name": "刘长老",
+   "visible": true,
+   "loc": "elder",
+   "table": "默认表（default）",
+   "tile": [
+    8,
+    14
+   ],
+   "walking": 0
+  },
+  {
+   "id": "wen_xingzhi",
+   "name": "温行之",
+   "visible": true,
+   "loc": "pill",
+   "table": "默认表（default）",
+   "tile": [
+    9,
+    25
+   ],
+   "walking": 0
+  },
+  {
+   "id": "zhao_yan",
+   "name": "赵砚",
+   "visible": true,
+   "loc": "watch",
+   "table": "默认表（default）",
+   "tile": [
+    50,
+    13
+   ],
+   "walking": 0
+  }
+ ],
+ "nightWalking": [
+  {
+   "id": "shen_qingwu",
+   "name": "沈清梧",
+   "visible": true,
+   "loc": "library_out",
+   "table": "查案表（story）",
+   "tile": [
+    30,
+    33
+   ],
+   "walking": 27
+  },
+  {
+   "id": "su_xiaohe",
+   "name": "苏小禾",
+   "visible": false,
+   "loc": "offmap",
+   "table": "默认表（default）",
+   "tile": [
+    30,
+    42
+   ],
+   "walking": 0
+  },
+  {
+   "id": "ye_guichen",
+   "name": "叶归尘",
+   "visible": false,
+   "loc": "offmap",
+   "table": "默认表（default）",
+   "tile": [
+    0,
+    0
+   ],
+   "walking": 0
+  },
+  {
+   "id": "liu_zhanglao",
+   "name": "刘长老",
+   "visible": true,
+   "loc": "elder",
+   "table": "默认表（default）",
+   "tile": [
+    28,
+    16
+   ],
+   "walking": 22
+  },
+  {
+   "id": "wen_xingzhi",
+   "name": "温行之",
+   "visible": true,
+   "loc": "library_f2",
+   "table": "默认表（default）",
+   "tile": [
+    30,
+    33
+   ],
+   "walking": 42
+  },
+  {
+   "id": "zhao_yan",
+   "name": "赵砚",
+   "visible": true,
+   "loc": "watch",
+   "table": "默认表（default）",
+   "tile": [
+    50,
+    13
+   ],
+   "walking": 0
+  }
+ ],
+ "night": [
+  {
+   "id": "shen_qingwu",
+   "name": "沈清梧",
+   "visible": true,
+   "loc": "library_out",
+   "table": "查案表（story）",
+   "tile": [
+    28,
+    17
+   ],
+   "walking": 0
+  },
+  {
+   "id": "su_xiaohe",
+   "name": "苏小禾",
+   "visible": false,
+   "loc": "offmap",
+   "table": "默认表（default）",
+   "tile": [
+    30,
+    42
+   ],
+   "walking": 0
+  },
+  {
+   "id": "ye_guichen",
+   "name": "叶归尘",
+   "visible": false,
+   "loc": "offmap",
+   "table": "默认表（default）",
+   "tile": [
+    0,
+    0
+   ],
+   "walking": 0
+  },
+  {
+   "id": "liu_zhanglao",
+   "name": "刘长老",
+   "visible": true,
+   "loc": "elder",
+   "table": "默认表（default）",
+   "tile": [
+    8,
+    14
+   ],
+   "walking": 0
+  },
+  {
+   "id": "wen_xingzhi",
+   "name": "温行之",
+   "visible": true,
+   "loc": "library_f2",
+   "table": "默认表（default）",
+   "tile": [
+    28,
+    14
+   ],
+   "walking": 0
+  },
+  {
+   "id": "zhao_yan",
+   "name": "赵砚",
+   "visible": true,
+   "loc": "watch",
+   "table": "默认表（default）",
+   "tile": [
+    50,
+    13
+   ],
+   "walking": 0
+  }
+ ],
+ "wenRoute": "29,33 30,33 30,34 30,35 29,35 28,35 27,35 26,35 25,35 24,35 23,35 22,35 21,35 21,34 21,33 21,32 21,31 21,30 21,29 21,28 21,27 21,26 21,25 20,25 20,24 20,23 20,22 20,21 20,20 20,19 20,18 20,17 20,16 21,16",
+ "foxes": [
+  [
+   29,
+   7
+  ],
+  [
+   40,
+   5
+  ],
+  [
+   40,
+   5
+  ]
+ ],
+ "events": [
+  {
+   "type": "dialogue",
+   "npc": "shen_qingwu",
+   "loc": "plaza"
+  },
+  {
+   "type": "affection",
+   "id": "shen_qingwu",
+   "gain": 7,
+   "value": 37
+  },
+  {
+   "type": "dialogue",
+   "npc": "liu_zhanglao",
+   "loc": "elder"
+  },
+  {
+   "type": "affection",
+   "id": "liu_zhanglao",
+   "gain": 5.8,
+   "value": 65.8
+  },
+  {
+   "type": "period",
+   "day": 7,
+   "period": "noon"
+  },
+  {
+   "type": "period",
+   "day": 7,
+   "period": "night"
+  },
+  {
+   "type": "period",
+   "day": 8,
+   "period": "noon"
+  },
+  {
+   "type": "period",
+   "day": 8,
+   "period": "night"
+  },
+  {
+   "type": "battle:enter",
+   "enemy": "山道野狐",
+   "id": "shandao_yehu",
+   "enemyType": "小怪",
+   "tutorial": true,
+   "day": 8,
+   "period": "night",
+   "player": {
+    "x": 29,
+    "y": 9
+   }
+  }
+ ],
+ "foxesDay": [],
+ "eventsAll": [
+  "dialogue",
+  "affection:shen_qingwu",
+  "dialogue",
+  "affection:liu_zhanglao",
+  "period",
+  "period",
+  "period",
+  "period",
+  "battle:enter:shandao_yehu",
+  "period",
+  "exit_locked:exit_town"
+ ],
+ "errors": []
+}

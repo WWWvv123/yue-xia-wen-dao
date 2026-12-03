@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>月下问道 · 外门地图原型</title>
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#10131a;color:#eee;font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#game{position:absolute;inset:0}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(10,14,22,.78);z-index:20;flex-wrap:wrap}
+#hud b{color:#ffe29a}#hud button{background:#2b3a55;color:#fff;border:1px solid #4a5f88;border-radius:4px;padding:3px 9px;cursor:pointer;font:inherit}
+#hud button:hover{background:#3d5380}#clock{min-width:150px}
+#log{position:absolute;left:8px;bottom:8px;width:340px;max-height:150px;overflow:hidden;background:rgba(10,14,22,.7);border-radius:6px;padding:6px 8px;font-size:12px;z-index:15;pointer-events:none}
+#log div{opacity:.9}#log .ev{color:#ffb56b}
+#help{position:absolute;right:8px;bottom:8px;background:rgba(10,14,22,.7);border-radius:6px;padding:6px 10px;font-size:12px;z-index:15;pointer-events:none}
+#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(20,26,40,.92);border:1px solid #6b82b3;padding:6px 14px;border-radius:6px;z-index:30;display:none}
+#prompt{position:absolute;left:50%;bottom:210px;transform:translateX(-50%);background:rgba(20,26,40,.85);padding:3px 10px;border-radius:6px;z-index:25;display:none}
+#sched{position:absolute;top:44px;right:8px;width:330px;background:rgba(10,14,22,.88);border-radius:6px;padding:8px;font-size:12px;z-index:22;display:none}
+#sched td{padding:1px 4px}
+#dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(900px,96vw);height:230px;background:rgba(14,18,30,.94);border:2px solid #7f95c4;border-radius:10px;z-index:40;display:none;overflow:hidden}
+#dialog .pl,#dialog .pr{position:absolute;bottom:0;width:220px;height:100%;overflow:hidden;display:flex;justify-content:center;transition:opacity .15s,filter .15s}
+#dialog .pl{left:6px;align-items:flex-start}#dialog .pr{right:6px;align-items:flex-end}
+#dialog .dim{opacity:.45;filter:grayscale(.6)}
+#dialog .tx{position:absolute;left:236px;right:236px;top:10px;bottom:8px;display:flex;flex-direction:column}
+#dlg-name{color:#ffe29a;font-weight:bold;font-size:16px}#dlg-text{flex:1;font-size:16px;margin-top:6px}
+#dlg-meta{font-size:12px;color:#9fd6ff;min-height:36px}#dlg-hint{font-size:11px;color:#8a95ad;text-align:right}
+#npc-portrait{image-rendering:pixelated;background-repeat:no-repeat}
+#wardrobe{position:absolute;inset:48px 40px 20px 40px;background:rgba(14,18,30,.96);border:2px solid #7f95c4;border-radius:10px;z-index:50;display:none;overflow:auto;padding:12px}
+#wardrobe h3{margin:0 0 6px;color:#ffe29a}#wardrobe .row{display:flex;gap:16px}
+#wd-doll{width:300px;height:570px;overflow:hidden;background:linear-gradient(#26324c,#161c2c);border-radius:8px;flex:none;display:flex;justify-content:center}
+#wardrobe button{background:#2b3a55;color:#fff;border:1px solid #4a5f88;border-radius:4px;padding:3px 8px;margin:2px;cursor:pointer;font:inherit}
+#wardrobe button.on{background:#b5793a;border-color:#ffd08a}
+#wardrobe .slot{margin-bottom:4px}#wardrobe .slot b{display:inline-block;width:100px}
+#wardrobe table{border-collapse:collapse;font-size:12px}#wardrobe td,#wardrobe th{border:1px solid #38466a;padding:2px 6px}
+#wd-close{position:absolute;right:12px;top:8px}
+.hidden{display:none}
+</style></head><body>
+<div id="game"></div>
+<div id="hud">
+  <span>第 <b id="day">1</b> 日 · <b id="period">晨</b> · <span id="clock">06:00</span></span>
+  <span>天气：<b id="weather">晴</b></span>
+  <button id="b-skip" title="跳到下一个时段 (T)">跳过时段 (T)</button>
+  <button id="b-day" title="直接跳到次日清晨">下一天</button>
+  <button id="b-weather">切换天气</button>
+  <button id="b-wardrobe">衣橱 (C)</button>
+  <button id="b-sched">日程表 (Tab)</button>
+  <button id="b-flag" title="调试：设置剧情标记，解锁山门/后山出口">解锁出口(调试)</button>
+  <button id="b-pause">暂停时钟</button>
+</div>
+<div id="log"></div>
+<div id="help">WASD/方向键 移动 · 点击地面 走过去 · E/空格 对话/调查 · 碰到NPC也会搭话 · C 衣橱 · T 跳时段 · Tab 日程</div>
+<div id="toast"></div><div id="prompt"></div>
+<div id="sched"></div>
+<div id="dialog">
+  <div class="pl" id="dlg-pl"></div>
+  <div class="tx"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-meta"></div><div id="dlg-hint">E / 空格 / 点击 继续</div></div>
+  <div class="pr" id="dlg-pr"><div id="npc-portrait"></div></div>
+</div>
+<div id="wardrobe"><button id="wd-close">关闭 (C)</button><h3>衣橱 · 立绘（分层换装，nikki-std 标准）</h3>
+  <div class="row"><div id="wd-doll"></div><div style="flex:1"><div id="wd-presets"></div><div id="wd-slots"></div><div id="wd-stats"></div></div></div></div>
+<script src="vendor/phaser.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body></html>

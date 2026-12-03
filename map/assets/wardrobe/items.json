@@ -1,0 +1,216 @@
+{
+ "items": {
+  "top_p002": {
+   "name": "备用女弟子上衣",
+   "slot": "top",
+   "layers": [
+    [
+     "top_p002",
+     40
+    ]
+   ]
+  },
+  "skirt_p015": {
+   "name": "浅樱襦裙",
+   "slot": "skirt",
+   "layers": [
+    [
+     "skirt_p015",
+     30
+    ]
+   ]
+  },
+  "bottom_p033": {
+   "name": "素绫宽裤",
+   "slot": "bottom",
+   "layers": [
+    [
+     "bottom_p033",
+     25
+    ]
+   ]
+  },
+  "shoes_yl": {
+   "name": "月白云履",
+   "slot": "shoes",
+   "layers": [
+    [
+     "shoes_gen",
+     20
+    ]
+   ]
+  },
+  "outer_p092": {
+   "name": "鹤氅（广袖外袍）",
+   "slot": "outer",
+   "layers": [
+    [
+     "outer_p092",
+     60
+    ]
+   ]
+  },
+  "cape_p090": {
+   "name": "月华披风（前后两层）",
+   "slot": "outer",
+   "layers": [
+    [
+     "cape_back_p090",
+     5
+    ],
+    [
+     "cape_front_p090",
+     62
+    ]
+   ]
+  },
+  "uw_dudou": {
+   "name": "樱粉肚兜睡衣套",
+   "slot": "under",
+   "layers": [
+    [
+     "uw_dudou",
+     13
+    ]
+   ]
+  },
+  "uw_moon": {
+   "name": "月白绣月套",
+   "slot": "under",
+   "layers": [
+    [
+     "uw_moon",
+     13
+    ]
+   ]
+  },
+  "uw_lace": {
+   "name": "象牙蕾丝套",
+   "slot": "under",
+   "layers": [
+    [
+     "uw_lace",
+     13
+    ]
+   ]
+  },
+  "sw_one": {
+   "name": "荷叶连体泳装",
+   "slot": "swim",
+   "layers": [
+    [
+     "sw_one",
+     14
+    ]
+   ]
+  },
+  "sw_bik": {
+   "name": "珊瑚两件式泳装",
+   "slot": "swim",
+   "layers": [
+    [
+     "sw_bik",
+     14
+    ]
+   ]
+  },
+  "sw_sarong": {
+   "name": "海浪纱笼（围裙）",
+   "slot": "skirt",
+   "layers": [
+    [
+     "sw_sarong",
+     30
+    ]
+   ]
+  },
+  "acc_crown": {
+   "name": "束发银冠",
+   "slot": "acc",
+   "layers": [
+    [
+     "acc_crown",
+     95
+    ]
+   ]
+  }
+ },
+ "slots": [
+  [
+   "outer",
+   "外搭"
+  ],
+  [
+   "top",
+   "上衣"
+  ],
+  [
+   "skirt",
+   "裙"
+  ],
+  [
+   "bottom",
+   "裤"
+  ],
+  [
+   "under",
+   "内衣（睡衣套）"
+  ],
+  [
+   "swim",
+   "泳装"
+  ],
+  [
+   "shoes",
+   "鞋"
+  ],
+  [
+   "acc",
+   "发饰"
+  ]
+ ],
+ "presets": {
+  "守山便装": [
+   "top_p002",
+   "bottom_p033",
+   "shoes_yl"
+  ],
+  "樱粉襦裙配鹤氅": [
+   "top_p002",
+   "skirt_p015",
+   "outer_p092",
+   "shoes_yl",
+   "acc_crown"
+  ],
+  "月华披风": [
+   "top_p002",
+   "skirt_p015",
+   "cape_p090",
+   "shoes_yl",
+   "acc_crown"
+  ],
+  "鹤氅长裤": [
+   "bottom_p033",
+   "outer_p092",
+   "shoes_yl"
+  ],
+  "睡衣": [
+   "uw_dudou",
+   "shoes_yl"
+  ],
+  "蕾丝睡衣配鹤氅": [
+   "uw_lace",
+   "outer_p092",
+   "shoes_yl"
+  ],
+  "海边": [
+   "sw_bik",
+   "sw_sarong",
+   "shoes_yl"
+  ],
+  "荷叶泳装": [
+   "sw_one"
+  ],
+  "只看底模": []
+ }
+}

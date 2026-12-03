@@ -1,0 +1,17 @@
+import fs from 'fs'; import * as S from '../src/schedule.js';
+const d = JSON.parse(fs.readFileSync(new URL('../data/npcs.json', import.meta.url)));
+const shen = d.npcs.find((n) => n.id === 'shen_qingwu'), su = d.npcs.find((n) => n.id === 'su_xiaohe'), wen = d.npcs.find((n) => n.id === 'wen_xingzhi');
+const ctx = (o) => ({ day: 1, period: 'morning', weather: 'sunny', moon: 'other', flags: {}, affection: {}, npcId: 'x', ...o });
+const t = (n, c) => S.pickTable(n, ctx(c), d.priority).id;
+const ok = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+ok(t(shen, {}) === 'default', '沈清梧 默认表');
+ok(t(shen, { weather: 'rain', day: 2 }) === 'rain', '雨天表 > 默认');
+ok(t(shen, { weather: 'rain', day: 6 }) === 'story_case', '剧情(查案) > 天气(雨)');
+ok(t(su, { day: 5 }) === 'market', '赶集表 每5日');
+ok(t(su, { day: 5, affection: { su_xiaohe: 200 }, npcId: 'su_xiaohe' }) === 'market', '节日 > 好感');
+ok(t(su, { day: 3, affection: { su_xiaohe: 200 }, npcId: 'su_xiaohe' }) === 'heart3', '好感 > 默认');
+const night = (n, c) => S.resolveSlot(S.pickTable(n, ctx({ period: 'night', ...c }), d.priority).slots.night, ctx({ period: 'night', ...c })).loc;
+ok(night(shen, { affection: { x: 130 } }) === 'dorm_roof', '沈清梧夜 好感>=120 屋顶');
+ok(night(shen, { affection: { x: 30 } }) === 'hidden', '沈清梧夜 好感不足不出现');
+ok(night(wen, { day: 6 }) === 'library_f2' && night(wen, { day: 5 }) === 'hidden', '温行之第6日起夜上藏书阁二楼');
+ok(S.periodOf(S.nextPeriodStart(360)) === 'noon' && S.periodOf(S.nextPeriodStart(720)) === 'night' && S.dayOf(S.nextPeriodStart(1140)) === 2, '跳时段');
