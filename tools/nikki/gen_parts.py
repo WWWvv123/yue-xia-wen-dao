@@ -10,7 +10,7 @@ from scipy.ndimage import binary_erosion, binary_dilation, distance_transform_ed
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from attr import load_rules, finalize
+from attr import load_rules, finalize, assert_item_dims
 from catalog import (
     CATALOG, TYPE_WEIGHTS, THEME_MIX, SWATCHES, KIND_MIX,
     sample_batch, primary_rates, tune_weights, apply_tuned, catalog_public,
@@ -1119,6 +1119,9 @@ def main():
         rec.pop('primary', None)
         items[iid] = rec
     print('counts', {k: sum(1 for v in items.values() if v['group'] == k) for k in counters}, 'total', len(items))
+    for iid, rec in items.items():
+        assert_item_dims(rec['dims'], rec.get('quality') or '普通', rules, label=iid)
+    print('assertions passed:', len(items), 'generated items')
 
     body = Image.open(BODY_PATH).convert('RGBA')
     head = Image.open(HEAD_PATH).convert('RGBA')

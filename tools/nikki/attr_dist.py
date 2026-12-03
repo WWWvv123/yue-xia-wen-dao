@@ -11,7 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from attr import load_rules
+from attr import load_rules, assert_item_dims
 from catalog import (
     tune_weights, apply_tuned, sample_batch, primary_rates,
     TYPE_WEIGHTS, THEME_MIX, catalog_public, CATALOG,
@@ -37,6 +37,13 @@ def main():
     st = dist_stats(items, rules)
     rates, cnt = st['rates'], st['counts']
     ok, reasons = targets_ok(st)
+    # 硬断言：总分 ≤ 品质上限，主维领先 ≥ 2
+    n_assert=0
+    for i,it in enumerate(items):
+        assert_item_dims(it['dims'], it.get('quality') or '普通', rules, label=f'sim[{i}] {it.get("name","")}')
+        n_assert += 1
+    st['assertions'] = {'n': n_assert, 'ok': True}
+    print(f'assertions passed: {n_assert} items (total≤cap, primary−second≥2)')
     totals = [it['dims'] and sum(it['dims'].values()) for it in items]
     # per-dim values
     dim_vals = {d: [it['dims'][d] for it in items] for d in rules['dims']}
@@ -113,9 +120,11 @@ def main():
     lines.append('  槽位：' + ', '.join(f'{k}={v}' for k,v in groups.most_common()))
     lines.append('  kind：' + ', '.join(f'{k}={v}' for k,v in kinds.most_common()))
     lines.append('')
+    lines.append('五-b、硬断言（总分 ≤ 品质上限，主维 − 次高 ≥ 2）')
+    lines.append(f'  结果：通过（{st.get("assertions",{}).get("n",0)} 件）')
+    lines.append('')
     lines.append('六、方法')
-    lines.append('  单件五维 = 材质底分 + 各部件加分 + 花纹 + 刺绣，clamp 0–10，再套品质上限、')
-    lines.append('  主维须领先次维 ≥2、不能五维都≥5。染色不改五维。')
+    lines.append('  单件五维顺序：部件加总 clamp → 领先修正（循环至差≥2）→ 品质上限（只扣非主维）→ 不全≥5。染色不改五维。')
     lines.append('  主维度 = 五维最高者（并列时按 清雅>华贵>飒爽>妩媚>素朴 的稳定次序取先者）。')
     lines.append('')
 

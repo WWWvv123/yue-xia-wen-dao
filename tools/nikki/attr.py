@@ -51,14 +51,44 @@ def score_dims(parts, rules=None):
         dims[d] = max(lo, min(hi, dims[d]))
     return dims
 
+def _ranked(dims, R):
+    """最高维并列时按官方维序（清雅>华贵>飒爽>妩媚>素朴）取先者。"""
+    return sorted(R['dims'], key=lambda d: (-dims[d], R['dims'].index(d)))
+
+def _primary_of(dims, R):
+    return _ranked(dims, R)[0]
+
 def apply_quality_and_shape(dims, quality='普通', rules=None):
+    """小胡桃权威结算顺序：
+    1) 调用方已将部件加总并 clamp 0–10；
+    2) 主维领先修正：primary<10 则 +1，==10 则次高 −1，循环直到领先 ≥2；
+    3) 品质上限从最低的非主维扣，永不扣主维；
+    4) 若五维都 ≥5，扣最低的非主维，直到不再如此。
+    """
     R = rules or load_rules()
     lo, hi = R['clamp']
     dims = {d: int(dims[d]) for d in R['dims']}
+    lead_need = R['primaryGap']['minLead']
+    # 2) lead correction — always reach ≥2
+    for _ in range(24):
+        r = _ranked(dims, R)
+        if dims[r[0]] - dims[r[1]] >= lead_need:
+            break
+        if dims[r[0]] < hi:
+            dims[r[0]] += 1
+        else:
+            if dims[r[1]] > lo:
+                dims[r[1]] -= 1
+            else:
+                break
+    primary = _primary_of(dims, R)
+    # 3) quality cap: never deduct the primary
     cap = R['qualityCap'][quality]
-    # overflow: subtract from lowest dims
-    while sum(dims.values()) > cap:
-        order = sorted(R['dims'], key=lambda d: (dims[d], d))
+    for _ in range(80):
+        if sum(dims.values()) <= cap:
+            break
+        order = sorted((d for d in R['dims'] if d != primary),
+                       key=lambda d: (dims[d], R['dims'].index(d)))
         stuck = True
         for d in order:
             if dims[d] > lo:
@@ -67,27 +97,36 @@ def apply_quality_and_shape(dims, quality='普通', rules=None):
                 break
         if stuck:
             break
-    # primary gap: highest must lead by >=2, else +1; if still not, second -1
-    def ranked():
-        return sorted(R['dims'], key=lambda d: (-dims[d], d))
-    lead = R['primaryGap']['minLead']
-    r = ranked()
-    if dims[r[0]] - dims[r[1]] < lead:
-        if dims[r[0]] < hi:
-            dims[r[0]] += 1
-        r = ranked()
-        if dims[r[0]] - dims[r[1]] < lead and dims[r[1]] > lo:
-            dims[r[1]] -= 1
-    # cannot all be >=5
-    if all(dims[d] >= 5 for d in R['dims']):
-        order = sorted(R['dims'], key=lambda d: (dims[d], d))
+    # 4) not all ≥5: decrement lowest non-primary
+    while all(dims[d] >= 5 for d in R['dims']):
+        order = sorted((d for d in R['dims'] if d != primary),
+                       key=lambda d: (dims[d], R['dims'].index(d)))
+        trimmed = False
         for d in order:
-            if dims[d] >= 5:
-                dims[d] = 4
+            if dims[d] > lo:
+                dims[d] -= 1
+                trimmed = True
                 break
+        if not trimmed:
+            break
     for d in dims:
         dims[d] = max(lo, min(hi, dims[d]))
     return dims
+
+def assert_item_dims(dims, quality='普通', rules=None, label=''):
+    """硬断言：总分 ≤ 品质上限，主维 − 次高 ≥ 2。违例抛 AssertionError。"""
+    R = rules or load_rules()
+    cap = R['qualityCap'][quality]
+    total = sum(dims[d] for d in R['dims'])
+    r = _ranked(dims, R)
+    lead = dims[r[0]] - dims[r[1]]
+    prefix = (label + ': ') if label else ''
+    if total > cap:
+        raise AssertionError(f'{prefix}总分 {total} 超过{quality}上限 {cap}；dims={dims}')
+    if lead < R['primaryGap']['minLead']:
+        raise AssertionError(
+            f'{prefix}主维 {r[0]}={dims[r[0]]} 仅领先 {r[1]}={dims[r[1]]}（差 {lead} < 2）；dims={dims}')
+    return True
 
 def _match_when(when, parts, dark=False):
     if 'any' in when:

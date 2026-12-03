@@ -37,6 +37,8 @@ async function loadAll(){
   let P=D.palette||null;
   const palURL=window.NIKKI_PALETTE_URL||(window.NIKKI_DATA_URL?window.NIKKI_DATA_URL.replace(/[^/]+$/,'palette.json'):'palette.json');
   if(!P){ try{ P=await loadJSON(palURL);}catch(e){ console.warn('palette.json not loaded',e); P={swatches:[]}; } }
+  const rulesURL=window.NIKKI_RULES_URL||(window.NIKKI_DATA_URL?window.NIKKI_DATA_URL.replace(/items\.json$/,'attr_rules.json'):'attr_rules.json');
+  try{ D._attrRules=await loadJSON(rulesURL);}catch(e){ D._attrRules=null; }
   return {D,P};
 }
 const imgCache={};
@@ -558,7 +560,24 @@ async function start(){
   const showz=$('#showz'); if(showz) showz.onchange=render;
   document.addEventListener('click',e=>{ const pop=$('#harmonymenu'); if(pop && !pop.contains(e.target) && !$('#harmony').contains(e.target)) pop.hidden=true; });
 
-  window.NIKKI={state:st, data:D, palette:P, wear, render, buildUI, applyPreset, analyzeClash, getPreset};
+  function verifyGenDims(){
+    if(!window.NikkiAttr || !D._attrRules) return;
+    const R=D._attrRules;
+    for(const id in D.items){
+      const it=D.items[id];
+      if(it.source!=='gen' || !it.dims || !it.quality) continue;
+      NikkiAttr.assertItemDims(it.dims, it.quality, R, id);
+      if(it.parts){
+        const parts={};
+        for(const k in it.parts) parts[k]=it.parts[k].type||it.parts[k];
+        const got=NikkiAttr.finalize(parts,{rules:R, quality:it.quality, swatch:(it.colorways&&it.colorways[0]&&it.colorways[0].swatch), hexcol:(it.colorways&&it.colorways[0]&&it.colorways[0].hex), kind:it.kind});
+        const same=R.dims.every(d=>(got.dims[d]||0)===(it.dims[d]||0));
+        if(!same) throw new Error('五维结算不一致 '+id+' 存档='+JSON.stringify(it.dims)+' 重算='+JSON.stringify(got.dims));
+      }
+    }
+  }
+  verifyGenDims();
+  window.NIKKI={state:st, data:D, palette:P, wear, render, buildUI, applyPreset, analyzeClash, getPreset, verifyGenDims};
   buildUI();
   applyPreset('宴会·樱粉配鹤氅');
   const q=new URLSearchParams(location.search);

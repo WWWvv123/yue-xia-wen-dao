@@ -6,7 +6,7 @@ from copy import deepcopy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from attr import load_rules, finalize
+from attr import load_rules, finalize, assert_item_dims
 
 PALETTE = json.load(open(os.path.join(ROOT, 'data', 'nikki', 'palette.json'), encoding='utf8'))
 SWATCHES = {s['id']: s for s in PALETTE['swatches']}
@@ -211,7 +211,8 @@ def variants(slot, typ=None):
 def pick_type(slot, theme, rng, weights=None):
     tw = (weights or TYPE_WEIGHTS).get(slot, {})
     bias = THEME_BIAS[theme].get(slot, {})
-    types = list({v['type'] for v in CATALOG[slot]})
+    # 保持目录出现顺序（禁止 set：PYTHONHASHSEED 会打乱加权抽样）
+    types = list(dict.fromkeys(v['type'] for v in CATALOG[slot]))
     if slot == 'bottomStyle' and theme:  # dress restriction applied by caller
         pass
     ws = []
@@ -324,6 +325,7 @@ def build_item(idx, kind, theme, rng, weights=None, rules=None, prefix='gen'):
     hexcol = SWATCHES[sw]['hex']
     fin = finalize(parts, quality=quality, swatch=sw, hexcol=hexcol, kind=kind, rules=rules)
     dims = fin['dims']
+    assert_item_dims(dims, quality, rules, label=item_name(kind, parts, sw))
     aesthetic = sorted(dims, key=lambda d: (-dims[d], d))[:2]
     tags = fin['tags']
     extras = extra_colorways(sw, theme, rng, 2)
