@@ -1,0 +1,96 @@
+{
+ "name": "月下问道 · 统一色板",
+ "version": 1,
+ "description": "全游戏衣装共用的一套和谐色板。主色 8 个、点缀 4 个，所有默认着色和配色方案（colorways）都从这里取，不再引入色板外的颜色。",
+ "roles": {
+  "main": "大面积布料",
+  "secondary": "次要布料/里衬",
+  "accent": "扣饰、绣线、鞋靴、描边"
+ },
+ "swatches": [
+  {
+   "id": "yuebai",
+   "name": "月白",
+   "hex": "#F4F0E8",
+   "role": "main",
+   "note": "月色、里衣、鹤氅底色"
+  },
+  {
+   "id": "yabai",
+   "name": "牙白",
+   "hex": "#E6DCD0",
+   "role": "main",
+   "note": "暖白、素绫宽裤"
+  },
+  {
+   "id": "qianying",
+   "name": "浅樱",
+   "hex": "#E2B6B8",
+   "role": "main",
+   "note": "樱花、襦裙、肚兜"
+  },
+  {
+   "id": "feixia",
+   "name": "绯霞",
+   "hex": "#C27575",
+   "role": "secondary",
+   "note": "珊瑚泳装、点缀"
+  },
+  {
+   "id": "tianshui",
+   "name": "天水",
+   "hex": "#B7C6D4",
+   "role": "main",
+   "note": " mist 青、上衣、纱笼"
+  },
+  {
+   "id": "yinhui",
+   "name": "银辉",
+   "hex": "#C9CDD6",
+   "role": "accent",
+   "note": "银饰、披风链、月华"
+  },
+  {
+   "id": "qianhe",
+   "name": "浅荷",
+   "hex": "#A8B59A",
+   "role": "secondary",
+   "note": "荷叶泳装、水色点缀"
+  },
+  {
+   "id": "daiqing",
+   "name": "黛青",
+   "hex": "#3E5A6A",
+   "role": "main",
+   "note": "男道袍、夜色外袍"
+  },
+  {
+   "id": "mohui",
+   "name": "墨灰",
+   "hex": "#3C3D42",
+   "role": "main",
+   "note": "男长裤、沉色"
+  },
+  {
+   "id": "xuanhei",
+   "name": "玄黑",
+   "hex": "#1A1B1E",
+   "role": "accent",
+   "note": "靴、描边"
+  },
+  {
+   "id": "nuanjin",
+   "name": "暖金",
+   "hex": "#C9B07A",
+   "role": "accent",
+   "note": "扣饰、绣线"
+  },
+  {
+   "id": "yunghui",
+   "name": "云灰",
+   "hex": "#D5D2CB",
+   "role": "secondary",
+   "note": "中间调、阴影过渡"
+  }
+ ]
+}
