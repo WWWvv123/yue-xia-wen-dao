@@ -75,12 +75,14 @@
     "realmBonus": {
       "练气": 0,
       "筑基": 10
-    }
+    },
+    "onePieceWeight": 2
   },
   "aesthetic": {
-    "likedDimsSum>=12": 1.3,
-    "likedDimsSum>=6": 1.1,
-    "dislikedStyle": 0.6
+    "likedDimsSum>=30": 1.3,
+    "likedDimsSum>=20": 1.1,
+    "dislikedStyle": 0.6,
+    "note": "likedDimsSum 为全身喜欢两维之和；连衣裙/连体泳装按 2 件计权重"
   },
   "occasion": {
     "match": 1.15,
@@ -226,5 +228,22 @@
         "advanceBossDays": 1
       }
     }
-  ]
+  ],
+  "outfitStyle": {
+    "countSlots": [
+      "上装",
+      "下装",
+      "连衣裙",
+      "外套",
+      "披风",
+      "内衣",
+      "泳装"
+    ],
+    "ignoreSlots": [
+      "鞋",
+      "饰品"
+    ],
+    "rule": "某风格标签在计入部件中权重占比 ≥ 50% 才算整身风格；讨厌判定只看整身风格",
+    "onePieceWeight": 2
+  }
 }
