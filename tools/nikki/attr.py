@@ -1,0 +1,174 @@
+"""五维 / 风格 / 气机结算。规则只读 data/nikki/attr_rules.json，不得改规则数值。"""
+from __future__ import annotations
+import json, os
+from copy import deepcopy
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+RULES_PATH = os.path.join(ROOT, 'data', 'nikki', 'attr_rules.json')
+
+def load_rules(path=None):
+    return json.load(open(path or RULES_PATH, encoding='utf8'))
+
+def _add(dst, src, k=1):
+    for d, v in (src or {}).items():
+        dst[d] = dst.get(d, 0) + v * k
+
+def _luma(hexcol):
+    if not hexcol: return 1.0
+    h = hexcol[1:] if hexcol.startswith('#') else hexcol
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+
+def score_dims(parts, rules=None):
+    """parts: dict with keys material,collar,sleeve,body,hem,bottomStyle,length,pleats,pattern,embroidery (values are type names). Missing keys skipped."""
+    R = rules or load_rules()
+    dims = {d: 0 for d in R['dims']}
+    table = {
+        'material': R['material'],
+        'collar': R['collar'],
+        'sleeve': R['sleeve'],
+        'body': R['body'],
+        'hem': R['hem'],
+        'bottomStyle': R['bottomStyle'],
+        'length': R['length'],
+        'pleats': R['pleats'],
+        'pattern': R['pattern'],
+        'embroidery': R['embroidery'],
+    }
+    for key, tab in table.items():
+        typ = parts.get(key)
+        if typ and typ in tab:
+            _add(dims, tab[typ])
+    lo, hi = R['clamp']
+    for d in list(dims):
+        dims[d] = max(lo, min(hi, dims[d]))
+    return dims
+
+def apply_quality_and_shape(dims, quality='普通', rules=None):
+    R = rules or load_rules()
+    lo, hi = R['clamp']
+    dims = {d: int(dims[d]) for d in R['dims']}
+    cap = R['qualityCap'][quality]
+    # overflow: subtract from lowest dims
+    while sum(dims.values()) > cap:
+        order = sorted(R['dims'], key=lambda d: (dims[d], d))
+        stuck = True
+        for d in order:
+            if dims[d] > lo:
+                dims[d] -= 1
+                stuck = False
+                break
+        if stuck:
+            break
+    # primary gap: highest must lead by >=2, else +1; if still not, second -1
+    def ranked():
+        return sorted(R['dims'], key=lambda d: (-dims[d], d))
+    lead = R['primaryGap']['minLead']
+    r = ranked()
+    if dims[r[0]] - dims[r[1]] < lead:
+        if dims[r[0]] < hi:
+            dims[r[0]] += 1
+        r = ranked()
+        if dims[r[0]] - dims[r[1]] < lead and dims[r[1]] > lo:
+            dims[r[1]] -= 1
+    # cannot all be >=5
+    if all(dims[d] >= 5 for d in R['dims']):
+        order = sorted(R['dims'], key=lambda d: (dims[d], d))
+        for d in order:
+            if dims[d] >= 5:
+                dims[d] = 4
+                break
+    for d in dims:
+        dims[d] = max(lo, min(hi, dims[d]))
+    return dims
+
+def _match_when(when, parts, dark=False):
+    if 'any' in when:
+        return any(_match_when(w, parts, dark) for w in when['any'])
+    for k, v in when.items():
+        if k == 'dark':
+            if bool(v) != bool(dark):
+                return False
+            continue
+        pv = parts.get(k)
+        if isinstance(v, list):
+            if pv not in v:
+                return False
+        else:
+            if pv != v:
+                return False
+    return True
+
+def score_tags(parts, rules=None, hexcol=None, kind=None):
+    R = rules or load_rules()
+    S = R['styleTags']
+    if kind in (S.get('fixed') or {}):
+        return list(S['fixed'][kind])
+    votes = {s: 0 for s in R['styles']}
+    total = 0
+    part_votes = S['partVotes']
+    for key, tab in part_votes.items():
+        typ = parts.get(key)
+        if typ and typ in tab:
+            for st, v in tab[typ].items():
+                votes[st] = votes.get(st, 0) + v
+                total += v
+    dark = _luma(hexcol) < S.get('darkLuma', 0.35) if hexcol else False
+    for combo in S['comboVotes']:
+        if _match_when(combo['when'], parts, dark=dark):
+            for st, v in combo['give'].items():
+                votes[st] = votes.get(st, 0) + v
+                total += v
+    if total <= 0:
+        return []
+    ranked = sorted(votes, key=lambda s: (-votes[s], s))
+    thr = S['threshold'] * total
+    out = []
+    for s in ranked[: S['maxTags']]:
+        if votes[s] >= thr and votes[s] > 0:
+            out.append(s)
+    return out
+
+def score_qi(parts, swatch=None, rules=None):
+    R = rules or load_rules()
+    q = R['qiFrom']
+    qi = None
+    pat = parts.get('pattern')
+    if pat and pat in q.get('byPattern', {}):
+        qi = q['byPattern'][pat]
+    elif swatch and swatch in q.get('bySwatch', {}):
+        qi = q['bySwatch'][swatch]
+    return qi
+
+def finalize(parts, quality='普通', swatch=None, hexcol=None, kind=None, rules=None):
+    R = rules or load_rules()
+    dims = apply_quality_and_shape(score_dims(parts, R), quality, R)
+    tags = score_tags(parts, R, hexcol=hexcol, kind=kind)
+    qi = score_qi(parts, swatch=swatch, rules=R)
+    primary = max(R['dims'], key=lambda d: (dims[d], -R['dims'].index(d)))
+    return {
+        'dims': dims,
+        'tags': tags,
+        'qi': qi,
+        'quality': quality,
+        'primary': primary,
+        'total': sum(dims.values()),
+    }
+
+def aesthetic_sum(worn_items, liked_two, rules=None):
+    """全身喜欢两维之和。连衣裙 kind=dress 按 2 件。鞋饰不计入。"""
+    R = rules or load_rules()
+    ignore = set(R['outfit']['ignoreSlotsForStyle'])
+    w = 0
+    for it in worn_items:
+        kind = it.get('kind')
+        if kind in ignore or it.get('group') in ignore:
+            continue
+        weight = R['outfit']['onePieceWeight'] if kind in ('dress', 'swim') and it.get('occupies') and set(it['occupies']) >= {'top', 'bottom'} or kind == 'dress' else 1
+        # swim one-piece: only if occupies top+bottom; two-piece swim stays 1. Rule says 连衣裙/连体按2件.
+        if kind == 'swim' and 'inner' in (it.get('occupies') or []) and 'bottom' not in (it.get('occupies') or []):
+            # 连体 may only occupy inner in our schema; treat group swim one-piece as 2 if flagged
+            weight = 2 if it.get('onePiece') or it.get('name', '').find('连体') >= 0 else 1
+        dims = it.get('dims') or {}
+        w += weight * sum(dims.get(d, 0) for d in liked_two)
+    return w

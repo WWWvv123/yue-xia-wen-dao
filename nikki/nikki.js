@@ -13,6 +13,27 @@ async function loadAll(){
   let D;
   if(inline) D=JSON.parse(inline.textContent);
   else D=await loadJSON(window.NIKKI_DATA_URL||'items.json');
+  const genURL=window.NIKKI_GEN_URL||(window.NIKKI_DATA_URL?window.NIKKI_DATA_URL.replace(/items\.json$/,'items_gen.json'):'items_gen.json');
+  try{
+    const G=await loadJSON(genURL);
+    D.items=Object.assign({}, D.items, G.items||{});
+    if(G.presets){
+      D.presets=D.presets||{};
+      for(const sex in G.presets){
+        D.presets[sex]=Object.assign({}, D.presets[sex]||{}, G.presets[sex]);
+      }
+    }
+    D._genMeta={count:G.count, distinctness:G.distinctness, partCounts:G.partCounts};
+  }catch(e){ console.warn('items_gen.json not loaded', e); }
+  const q=new URLSearchParams(location.search);
+  if(q.get('stress')==='1'){
+    const sURL=window.NIKKI_STRESS_URL||(window.NIKKI_DATA_URL?window.NIKKI_DATA_URL.replace(/items\.json$/,'items_stress.json'):'items_stress.json');
+    try{
+      const S=await loadJSON(sURL);
+      D.items=Object.assign({}, D.items, S.items||{});
+      D._stress=S.count;
+    }catch(e){ console.warn('items_stress.json not loaded', e); }
+  }
   let P=D.palette||null;
   const palURL=window.NIKKI_PALETTE_URL||(window.NIKKI_DATA_URL?window.NIKKI_DATA_URL.replace(/[^/]+$/,'palette.json'):'palette.json');
   if(!P){ try{ P=await loadJSON(palURL);}catch(e){ console.warn('palette.json not loaded',e); P={swatches:[]}; } }
@@ -45,11 +66,18 @@ async function start(){
   const st={sex:'female', worn:{}, dye:{}, groupMode:'按部位'};
   // dye[itemId] = colorway object or {hex} or {layers:{}}
   const cv=$('#stage'); const ctx=cv.getContext('2d');
-  const url=(sex,lid)=>BASE+D.bases[sex].dir+'/'+lid+'.png';
+  function layerDirOf(sex,it){
+    const d=(D.bases[sex].dir||'').replace(/\/$/,'');
+    const gen=it && (it.source==='gen' || it.source==='stress' || ((it.layers||[])[0]&&String(it.layers[0].id).indexOf('gen_')===0));
+    if(!gen) return d;
+    if(/\/layers$/.test(d)) return d.replace(/\/layers$/,'/gen');
+    return d+'/gen';
+  }
+  const url=(sex,lid,it)=>BASE+layerDirOf(sex,it)+'/'+lid+'.png';
   const tintCache={};
-  async function tinted(sex,lid,color){
-    const k=sex+lid+color; if(tintCache[k]) return tintCache[k];
-    const g=await img(url(sex,lid+'_dye'));
+  async function tinted(sex,lid,color,it){
+    const k=sex+lid+color+(it&&it.source||''); if(tintCache[k]) return tintCache[k];
+    const g=await img(url(sex,lid+'_dye',it));
     const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
     x.fillStyle=color; x.fillRect(0,0,W,H);
     x.globalCompositeOperation='multiply'; x.drawImage(g,0,0);
@@ -63,7 +91,7 @@ async function start(){
     const p=D.presets[sex][name];
     if(!p) return null;
     if(Array.isArray(p)) return {name, items:p, style:null, colorways:null};
-    return {name, items:p.items||[], style:p.style||null, colorways:p.colorways||null};
+    return {name, items:p.items||[], style:p.style||null, colorways:p.colorways||null, set:p.set||null, premium:!!p.premium};
   }
 
   function toast(text){
@@ -234,11 +262,11 @@ async function start(){
     list.sort((a,b)=>a.z-b.z);
     ctx.clearRect(0,0,W,H);
     for(const L of list){
-      const base=await img(url(sex,L.id)); ctx.drawImage(base,0,0);
       const it=L.item&&D.items[L.item];
+      const base=await img(url(sex,L.id,it)); ctx.drawImage(base,0,0);
       const cw=it&&st.dye[L.item];
       const col=it&&it.dye&&it.dye.layers.includes(L.id) ? layerColor(cw, L.id) : null;
-      if(col) ctx.drawImage(await tinted(sex,L.id,col),0,0);
+      if(col) ctx.drawImage(await tinted(sex,L.id,col,it),0,0);
     }
     $('#layerlist').innerHTML=$('#showz').checked?('从下到上：<br>'+list.map(L=>'z'+L.z+'　'+L.id+(L.item&&st.dye[L.item]?'（染色）':'')).join('<br>')):'（勾选上方可查看图层顺序）';
     document.querySelectorAll('button[data-item]').forEach(b=>b.classList.toggle('on',!!st.worn[b.dataset.item]));
@@ -275,8 +303,27 @@ async function start(){
     const ids=wearing(); const box=$('#info');
     if(!ids.length){box.innerHTML='<span class="muted">未穿衣装</span>';return;}
     const tot={}; D.dims.forEach(k=>tot[k]=0); ids.forEach(i=>D.dims.forEach(k=>tot[k]+=D.items[i].dims[k]));
+    // 设计套装凑齐 3 件：五维各 +1；随机散件不算（按预设完整成员，不按散件字段）
+    let setBonus=null;
+    const worn=new Set(ids);
+    for(const name in (D.presets[st.sex]||{})){
+      const p=getPreset(st.sex,name);
+      if(!p||!p.set||p.items.length<3) continue;
+      if(p.items.every(i=>worn.has(i))){ setBonus=p.set; break; }
+    }
+    if(setBonus) D.dims.forEach(k=>tot[k]+=1);
     const sum=D.dims.reduce((a,k)=>a+tot[k],0);
-    box.innerHTML='<b>全身五维合计</b>'+bars(tot).replace(/width:(\d+)%/g,(m,p)=>'width:'+Math.min(100,p/ids.length)+'%')+'<div class="muted">魅力（五维总分÷5，练气）= '+(sum/5).toFixed(1)+'；场合：'+[...new Set(ids.flatMap(i=>D.items[i].tags))].join('、')+'；气质：'+[...new Set(ids.flatMap(i=>D.items[i].aesthetic||[]))].join('、')+'；气机：'+([...new Set(ids.map(i=>D.items[i].qi).filter(Boolean))].join('、')||'无')+'</div>';
+    // 整身风格：鞋饰不参与；连衣裙按 2 件；主衣物某标签过半才算
+    const styleIgnore=new Set(['shoes','acc']);
+    const votes={}; let weightSum=0;
+    ids.forEach(i=>{
+      const it=D.items[i]; if(styleIgnore.has(it.kind)||styleIgnore.has(it.group)) return;
+      const w=(it.kind==='dress'||(it.occupies||[]).includes('top')&&(it.occupies||[]).includes('bottom'))?2:1;
+      weightSum+=w;
+      (it.tags||[]).forEach(tg=>{ votes[tg]=(votes[tg]||0)+w; });
+    });
+    const wholeStyles=Object.keys(votes).filter(tg=>votes[tg]>=weightSum*0.5);
+    box.innerHTML='<b>全身五维合计</b>'+(setBonus?'<span class="muted">（设计套装 '+setBonus+' 齐 3 件，各 +1）</span>':'')+bars(tot).replace(/width:(\d+)%/g,(m,p)=>'width:'+Math.min(100,p/ids.length)+'%')+'<div class="muted">魅力（五维总分÷5，练气）= '+(sum/5).toFixed(1)+'；整身风格：'+(wholeStyles.join('、')||'无（未过半）')+'；场合：'+[...new Set(ids.flatMap(i=>D.items[i].tags||[]))].join('、')+'；气质：'+[...new Set(ids.flatMap(i=>D.items[i].aesthetic||[]))].join('、')+'；气机：'+([...new Set(ids.map(i=>D.items[i].qi).filter(Boolean))].join('、')||'无')+'</div>';
   }
 
   function renderHarmony(){
@@ -297,7 +344,59 @@ async function start(){
   }
 
   function itemTip(it){
-    return it.name+'\n五维 '+D.dims.map(k=>k+it.dims[k]).join(' ')+'\n场合 '+it.tags.join('/')+'  气质 '+((it.aesthetic||[]).join('/')||'-')+'  气机 '+(it.qi||'无')+'\n色系 '+(it.palette&&it.palette.family||'')+'\n占用 '+(it.occupies||[]).join('+')+(it.colorways&&it.colorways.length?'\n可换配色：'+it.colorways.map(c=>c.name).join('、'):'')+(it.desc?'\n'+it.desc:'');
+    const parts=it.parts?Object.keys(it.parts).map(s=>s+':'+(it.parts[s].type||it.parts[s].name||'')).join(' '):'';
+    return it.name+'\n五维 '+D.dims.map(k=>k+it.dims[k]).join(' ')+'\n场合 '+(it.tags||[]).join('/')+'  气质 '+((it.aesthetic||[]).join('/')||'-')+'  气机 '+(it.qi||'无')+'\n品质 '+(it.quality||'-')+'  色系 '+(it.palette&&it.palette.family||'')+'\n占用 '+(it.occupies||[]).join('+')+(parts?'\n部件 '+parts:'')+(it.colorways&&it.colorways.length?'\n可换配色：'+it.colorways.map(c=>c.name).join('、'):'')+(it.desc?'\n'+it.desc:'');
+  }
+  const filt={q:'',slot:'',tag:'',color:'',length:'',partKey:'',partType:'',sort:'name',aes:''};
+  function partTypes(key){
+    const s=new Set();
+    Object.values(D.items).forEach(it=>{ if(it.parts&&it.parts[key]) s.add(it.parts[key].type); });
+    return [...s];
+  }
+  function itemMatches(id,it){
+    if(it.sex!==st.sex) return false;
+    if(filt.slot && it.group!==filt.slot && it.kind!==filt.slot) return false;
+    if(filt.tag && !(it.tags||[]).includes(filt.tag)) return false;
+    if(filt.aes){
+      const hit=(it.aesthetic||[]).includes(filt.aes) || (it.dims && (it.dims[filt.aes]||0)>=5);
+      if(!hit) return false;
+    }
+    if(filt.color && !((it.palette&&it.palette.family===filt.color) || (it.colorways||[]).some(c=>c.name===filt.color||c.swatch===filt.color))) return false;
+    if(filt.length){
+      const ln=(it.fit&&it.fit.length) || (it.parts&&it.parts.length&&it.parts.length.type) || '';
+      if(ln!==filt.length) return false;
+    }
+    if(filt.partKey && filt.partType){
+      if(!(it.parts && it.parts[filt.partKey] && it.parts[filt.partKey].type===filt.partType)) return false;
+    }
+    if(filt.q){
+      const q=filt.q.trim();
+      const blob=(it.name||'')+' '+(it.tags||[]).join(' ')+' '+(it.aesthetic||[]).join(' ')+' '+(it.quality||'')+' '+(it.qi||'')+' '+((it.parts&&Object.values(it.parts).map(v=>v.type+' '+(v.name||'')).join(' '))||'');
+      if(blob.indexOf(q)<0) return false;
+    }
+    return true;
+  }
+  function filteredEntries(){
+    let xs=Object.entries(D.items).filter(([id,it])=>itemMatches(id,it));
+    const qiRank={'珍稀':0,'精良':1,'普通':2};
+    xs.sort((a,b)=>{
+      const A=a[1],B=b[1];
+      if(filt.sort==='quality') return (qiRank[A.quality]??9)-(qiRank[B.quality]??9) || A.name.localeCompare(B.name,'zh');
+      if(filt.sort==='tag') return ((A.tags||[])[0]||'').localeCompare((B.tags||[])[0]||'','zh') || A.name.localeCompare(B.name,'zh');
+      if(filt.sort==='dim'){
+        const sa=D.dims.reduce((s,k)=>s+(A.dims[k]||0),0), sb=D.dims.reduce((s,k)=>s+(B.dims[k]||0),0);
+        return sb-sa || A.name.localeCompare(B.name,'zh');
+      }
+      return A.name.localeCompare(B.name,'zh');
+    });
+    return xs;
+  }
+  function thumbOf(id,it){
+    const lid=(it.layers&&it.layers[0]&&it.layers[0].id)||'';
+    if(it.source==='gen' || it.source==='stress' || lid.indexOf('gen_')===0){
+      return BASE+layerDirOf(it.sex||st.sex,it)+'/thumbs/'+lid+'.png';
+    }
+    return '';
   }
   function addItemButton(parent, id, it){
     const b=document.createElement('button'); b.dataset.item=id; b.title=itemTip(it);
@@ -305,27 +404,20 @@ async function start(){
     b.onclick=()=>{ wear(id); render(); };
     parent.appendChild(b);
   }
+  function addItemTile(parent, id, it){
+    const b=document.createElement('button'); b.type='button'; b.className='tile'; b.dataset.item=id; b.title=itemTip(it);
+    const th=thumbOf(id,it);
+    if(th){ const img=document.createElement('img'); img.loading='lazy'; img.alt=it.name; img.src=th; img.width=140; img.height=280; b.appendChild(img); }
+    const cap=document.createElement('span'); cap.className='cap';
+    cap.textContent=it.name;
+    b.appendChild(cap);
+    b.onclick=()=>{ wear(id); render(); };
+    parent.appendChild(b);
+  }
   function renderSlots(){
-    const sd=$('#slots'); sd.innerHTML='';
+    const sd=$('#slots'); if(!sd) return; sd.innerHTML='';
     const sex=st.sex, mode=st.groupMode;
-    if(mode==='按部位'){
-      const groups=[['outer','外搭'],['dress','连身/套装（占上衣+下装）'],['top','上衣'],['bottom','下装（裤/裙）'],['under','内衣（睡衣套）'],['swim','泳装'],['shoes','鞋'],['acc','发饰']];
-      for(const [g,label] of groups){
-        const its=Object.entries(D.items).filter(([id,it])=>it.sex===sex&&it.group===g); if(!its.length) continue;
-        const d=document.createElement('div'); d.className='slot'; d.innerHTML='<b>'+label+'</b>';
-        its.forEach(([id,it])=>addItemButton(d,id,it)); sd.appendChild(d);
-      }
-    }else if(mode==='按风格'){
-      const styles=D.tags||['宗门','宴会','出行','夜行','居家'];
-      for(const s of styles){
-        const its=Object.entries(D.items).filter(([id,it])=>it.sex===sex&&(it.tags||[]).includes(s));
-        if(!its.length) continue;
-        const d=document.createElement('div'); d.className='slot'; d.dataset.group='style'; d.innerHTML='<b>风格 · '+s+'</b>';
-        its.forEach(([id,it])=>addItemButton(d,id,it)); sd.appendChild(d);
-      }
-      const none=Object.entries(D.items).filter(([id,it])=>it.sex===sex&&!(it.tags||[]).length);
-      if(none.length){ const d=document.createElement('div'); d.className='slot'; d.innerHTML='<b>未标注</b>'; none.forEach(([id,it])=>addItemButton(d,id,it)); sd.appendChild(d); }
-    }else{ // 按套装
+    if(mode==='按套装'){
       const by={};
       for(const name in D.presets[sex]){
         const p=getPreset(sex,name); const k=p.style||'其他';
@@ -336,14 +428,66 @@ async function start(){
         if(!by[k]) continue;
         const d=document.createElement('div'); d.className='slot'; d.dataset.group='set'; d.innerHTML='<b>套装 · '+k+'</b>';
         for(const p of by[k]){
-          const b=document.createElement('button'); b.dataset.preset=p.name; b.textContent=p.name==='只看底模'?p.name:p.name.replace(/^[^·]+·/,'');
-          b.title=p.name+(p.items.length?('\n'+p.items.map(i=>D.items[i].name).join('、')):'');
+          const b=document.createElement('button'); b.dataset.preset=p.name;
+          const lab=p.name==='只看底模'?p.name:p.name.replace(/^[^·]+·/,'');
+          b.textContent=(p.premium?'精品·':'')+lab;
+          b.title=p.name+(p.items.length?('\n'+p.items.map(i=>D.items[i]&&D.items[i].name||i).join('、')):'');
           b.onclick=()=>{ applyPreset(p.name); render(); };
           d.appendChild(b);
         }
         sd.appendChild(d);
       }
+      const meta=$('#wardmeta'); if(meta) meta.textContent='套装 '+Object.keys(D.presets[sex]||{}).length+' 套';
+      return;
     }
+    // 按部位 / 按风格：过滤 + 虚拟网格
+    let xs=filteredEntries();
+    if(mode==='按风格' && !filt.tag){
+      // grouping handled visually by leaving all tags; filter already applied
+    }
+    const meta=$('#wardmeta');
+    if(meta) meta.textContent='显示 '+xs.length+' / '+Object.values(D.items).filter(i=>i.sex===sex).length+' 件'+(D._stress?'（含压力集）':'');
+    const view=$('#wardview')||sd;
+    const COL=Math.max(3, Math.floor((view.clientWidth||520)/156));
+    const CELL_W=156, CELL_H=322;
+    const rows=Math.ceil(xs.length/COL);
+    const grid=document.createElement('div'); grid.id='wardgrid'; grid.className='wardgrid';
+    grid.style.position='relative'; grid.style.height=(rows*CELL_H+8)+'px';
+    sd.appendChild(grid);
+    const scroller=view;
+    function paint(){
+      const top=scroller.scrollTop||0;
+      const vh=scroller.clientHeight||560;
+      const r0=Math.max(0, Math.floor(top/CELL_H)-1);
+      const r1=Math.min(rows, Math.ceil((top+vh)/CELL_H)+1);
+      const keep=new Set();
+      for(let r=r0;r<r1;r++){
+        for(let c=0;c<COL;c++){
+          const i=r*COL+c; if(i>=xs.length) break;
+          keep.add(xs[i][0]);
+        }
+      }
+      [...grid.querySelectorAll('.tile')].forEach(el=>{ if(!keep.has(el.dataset.item)) el.remove(); });
+      const have=new Set([...grid.querySelectorAll('.tile')].map(el=>el.dataset.item));
+      for(let r=r0;r<r1;r++){
+        for(let c=0;c<COL;c++){
+          const i=r*COL+c; if(i>=xs.length) break;
+          const [id,it]=xs[i];
+          if(have.has(id)) continue;
+          addItemTile(grid,id,it);
+          const el=grid.lastElementChild;
+          el.style.position='absolute';
+          el.style.left=(c*CELL_W)+'px';
+          el.style.top=(r*CELL_H)+'px';
+          el.classList.toggle('on', !!st.worn[id]);
+        }
+      }
+    }
+    if(st._wardScrollBound!==scroller){
+      scroller.onscroll=()=>{ paint(); };
+      st._wardScrollBound=scroller;
+    }
+    paint();
   }
   function renderPresetsBar(){
     const pd=$('#presets'); if(!pd) return; pd.innerHTML='';
@@ -363,13 +507,47 @@ async function start(){
       }
     }
   }
+  function bindFilters(){
+    const map={qsearch:'q',fslot:'slot',ftag:'tag',fcolor:'color',flength:'length',fpartkey:'partKey',fparttype:'partType',fsort:'sort',faes:'aes'};
+    const pk=$('#fpartkey'), pt=$('#fparttype');
+    if(pk && !pk._filled){
+      const keys=[['','部件类'],['collar','领'],['sleeve','袖'],['body','衣身'],['hem','下摆'],['bottomStyle','下装款式'],['length','长度'],['pleats','褶'],['pattern','花纹'],['embroidery','刺绣'],['material','材质']];
+      pk.innerHTML=keys.map(k=>'<option value="'+k[0]+'">'+k[1]+'</option>').join('');
+      pk._filled=1;
+    }
+    function refillTypes(){
+      if(!pt) return;
+      const k=filt.partKey;
+      const ts=[''].concat(k?partTypes(k):[]);
+      pt.innerHTML=ts.map(x=>'<option value="'+x+'">'+(x||'全部类型')+'</option>').join('');
+      if(filt.partType && ts.indexOf(filt.partType)<0) filt.partType='';
+      pt.value=filt.partType;
+    }
+    refillTypes();
+    Object.keys(map).forEach(id=>{
+      const el=$('#'+id); if(!el || el._bound) return;
+      const ev=el.tagName==='INPUT'?'input':'change';
+      el.addEventListener(ev,()=>{
+        filt[map[id]]=el.value||'';
+        if(id==='fpartkey'){ filt.partType=''; refillTypes(); }
+        const t0=performance.now();
+        renderSlots();
+        const dt=performance.now()-t0;
+        const meta=$('#wardmeta');
+        if(meta) meta.dataset.ms=dt.toFixed(1);
+        window._lastFilterMs=dt;
+      });
+      el._bound=1;
+    });
+  }
   function buildUI(){
+    bindFilters();
     renderSlots(); renderPresetsBar();
     document.querySelectorAll('[data-sex]').forEach(b=>b.classList.toggle('on',b.dataset.sex===st.sex));
     document.querySelectorAll('[data-group-mode]').forEach(b=>b.classList.toggle('on',b.dataset.groupMode===st.groupMode));
     const cat=$('#catalog'); if(cat){
       cat.innerHTML='<tr><th>衣装</th><th>槽位</th><th>清雅</th><th>华贵</th><th>飒爽</th><th>妩媚</th><th>素朴</th><th>场合</th><th>气质</th><th>色系</th><th>气机</th></tr>'+
-        Object.values(D.items).filter(i=>i.sex===st.sex).map(i=>'<tr><td>'+i.name+'</td><td>'+(i.kind||i.occupies.join('+'))+'</td>'+D.dims.map(k=>'<td>'+i.dims[k]+'</td>').join('')+'<td>'+i.tags.join('/')+'</td><td>'+(i.aesthetic||[]).join('/')+'</td><td>'+(i.palette&&i.palette.family||'')+'</td><td>'+(i.qi||'-')+'</td></tr>').join('');
+        (D._stress?filteredEntries().slice(0,80).map(x=>x[1]):Object.values(D.items).filter(i=>i.sex===st.sex)).map(i=>'<tr><td>'+i.name+'</td><td>'+(i.kind||(i.occupies||[]).join('+'))+'</td>'+D.dims.map(k=>'<td>'+(i.dims&&i.dims[k]||0)+'</td>').join('')+'<td>'+(i.tags||[]).join('/')+'</td><td>'+(i.aesthetic||[]).join('/')+'</td><td>'+(i.palette&&i.palette.family||'')+'</td><td>'+(i.qi||'-')+'</td></tr>').join('');
     }
     const pal=$('#palettestrip');
     if(pal) pal.innerHTML=(P.swatches||[]).map(s=>'<span class="psw" title="'+s.name+' '+s.hex+'（'+s.note+'）"><i style="background:'+s.hex+'"></i>'+s.name+'</span>').join('');
