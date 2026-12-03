@@ -140,6 +140,8 @@ def ease_for(body_type, variant=0):
         return 6 + variant * 1.5
     if body_type == '宽松':
         return 22 + variant * 3
+    if body_type == '劲装束腰':
+        return 5 + variant * 1.0
     return 9 + variant * 1.5  # 短款
 
 def hem_y_top(body_type, variant=0):
@@ -147,6 +149,8 @@ def hem_y_top(body_type, variant=0):
         return 502 + variant * 6
     if body_type == '宽松':
         return 538 + variant * 8
+    if body_type == '劲装束腰':
+        return 490 + variant * 6
     return 448 + variant * 6
 
 def length_y(typ, variant=0):
@@ -155,7 +159,7 @@ def length_y(typ, variant=0):
     # variant 0..2
     return int(base + (variant - 1) * 12)
 
-def torso_curves(P, y0, y1, ease, flare=0.0):
+def torso_curves(P, y0, y1, ease, flare=0.0, cinch=0.0):
     lefts = np.zeros(H); rights = np.zeros(H)
     for y in range(int(y0), int(y1) + 1):
         lr = interp_lr(P['torso'], y) or interp_lr(P['hip'], y)
@@ -165,6 +169,8 @@ def torso_curves(P, y0, y1, ease, flare=0.0):
         L, R = lr
         t = (y - y0) / max(1, y1 - y0)
         e = ease + flare * t * 40
+        if cinch:
+            e = e - cinch * math.exp(-((y - WAIST_Y) / 28.0) ** 2)
         lefts[y] = L - e
         rights[y] = R + e
     return lefts, rights
@@ -257,6 +263,13 @@ def cut_neckline(mask, P, collar_type, variant):
             mask[y, :int(CX - keep)] = False
             mask[y, int(CX + keep):] = False
         return
+    if collar_type in ('兜帽', '斗篷领'):
+        cy, cx = 208, CX
+        rx, ry = 26 + variant, 20
+        opening = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
+        opening &= yy < 226
+        mask[opening] = False
+        return
 
 def add_collar_piece(mask, P, collar_type, variant):
     """Add collar fabric (lapels, standing band, off-shoulder band)."""
@@ -303,12 +316,44 @@ def add_collar_piece(mask, P, collar_type, variant):
             L, R = int(lr[0] - 18), int(lr[1] + 18)
             mask[y, max(0, L):min(W, R + 1)] = True
         return
+    if collar_type == '兜帽':
+        # hood crown around the head (head layer covers the face) + shoulder cowl
+        for y in range(70, 230):
+            if y < 120:
+                half = 36 + int((y - 70) * 1.15)
+            else:
+                half = 90 + variant * 4
+                # dip for face opening already cut
+            L, R = CX - half, CX + half
+            mask[y, max(0, int(L)):min(W, int(R) + 1)] = True
+        for y in range(200, 290 + variant * 4):
+            lr = interp_lr(P['torso'], min(y, 280)) or (CX - 100, CX + 100)
+            extra = 22 + variant * 3
+            mask[y, max(0, int(lr[0] - extra)):min(W, int(lr[1] + extra) + 1)] = True
+        return
+    if collar_type == '斗篷领':
+        # high band + short capelet over the shoulders
+        for y in range(196, 230):
+            lr = interp_lr(P['torso'], min(y + 8, 240)) or (CX - 40, CX + 40)
+            pad = 2 + (230 - y) * 0.1
+            L, R = int(lr[0] + 6 - pad), int(lr[1] - 6 + pad)
+            if R > L:
+                mask[y, L:R + 1] = True
+        y1 = 345 + variant * 12
+        for y in range(210, y1):
+            t = (y - 210) / max(1, y1 - 210)
+            lr = interp_lr(P['torso'], min(y, 300)) or (CX - 100, CX + 100)
+            extra = 30 + 36 * math.sin(min(1, t * 1.1) * math.pi)
+            if t > 0.75:
+                extra *= (1 - (t - 0.75) / 0.25 * 0.55)
+            mask[y, max(0, int(lr[0] - extra)):min(W, int(lr[1] + extra) + 1)] = True
+        return
     # 广领: a modest binding already from uncut fabric; add a thin rim
     return
 
 def sleeve_mask(P, sleeve_type, variant, material):
     m = np.zeros((H, W), dtype=bool)
-    if sleeve_type == '无袖':
+    if sleeve_type == '无袖' or sleeve_type == '护腕':
         for y in range(236, 305):
             lr = interp_lr(P['torso'], y)
             if not lr:
@@ -317,6 +362,20 @@ def sleeve_mask(P, sleeve_type, variant, material):
             w = 7 + variant
             m[y, max(0, int(lr[0]-4)):int(lr[0]+w)] = True
             m[y, int(lr[1]-w):min(W, int(lr[1]+4))] = True
+        if sleeve_type == '无袖':
+            return m
+        # 护腕：前臂护具，贴合手臂
+        for side, arm, hx in (('l', P['larm'], 70), ('r', P['rarm'], 490)):
+            for y in range(448, 528):
+                lr = interp_lr(arm, min(y, 520))
+                if lr:
+                    mid = (lr[0] + lr[1]) / 2
+                else:
+                    tlr = interp_lr(P['torso'], 248) or (200, 360)
+                    sx = tlr[0] + 2 if side == 'l' else tlr[1] - 2
+                    mid = sx + (hx - sx) * ((y - 248) / 280.0)
+                wid = 15 + variant
+                m[y, max(0, int(mid - wid)):min(W, int(mid + wid) + 1)] = True
         return m
 
     def one_sleeve(side):
@@ -334,6 +393,8 @@ def sleeve_mask(P, sleeve_type, variant, material):
             out_sign = 1
         if sleeve_type == '窄袖':
             end_y, w0, w1 = 515 - variant * 3, 24 + variant, 14 + variant
+        elif sleeve_type == '束袖':
+            end_y, w0, w1 = 518, 22 + variant, 11  # 贴臂，腕部收束
         elif sleeve_type == '半臂':
             end_y, w0, w1 = 372 + variant * 7, 26 + variant, 20 + variant
         else:  # 广袖 — hang beside the body, flare outward only
@@ -403,6 +464,19 @@ def sleeve_mask(P, sleeve_type, variant, material):
                 if R > L:
                     m[y, max(0, L):min(W, R + 1)] = True
     one_sleeve('l'); one_sleeve('r')
+    if sleeve_type == '束袖':
+        # 腕部束带：略厚一圈
+        for side, arm, hx in (('l', P['larm'], 70), ('r', P['rarm'], 490)):
+            for y in range(500, 524):
+                lr = interp_lr(arm, min(y, 520))
+                if lr:
+                    mid = (lr[0] + lr[1]) / 2
+                else:
+                    tlr = interp_lr(P['torso'], 248) or (200, 360)
+                    sx = tlr[0] + 2 if side == 'l' else tlr[1] - 2
+                    mid = sx + (hx - sx) * 0.95
+                wid = 13 + variant
+                m[y, max(0, int(mid - wid)):min(W, int(mid + wid) + 1)] = True
     return m
 
 def skirt_mask(P, style, length, pleats, variant, hem_style=None):
@@ -482,10 +556,17 @@ def top_mask(P, parts, chosen):
     ease = ease_for(body_t, bv)
     y_hem = hem_y_top(body_t, bv)
     y0 = 198
-    flare = 0.12 if body_t == '宽松' else (0.02 if body_t == '合身' else 0.08)
-    lefts, rights = torso_curves(P, y0, y_hem, ease, flare)
+    flare = 0.12 if body_t == '宽松' else (0.02 if body_t in ('合身', '劲装束腰') else 0.08)
+    cinch = 10 if body_t == '劲装束腰' else 0
+    lefts, rights = torso_curves(P, y0, y_hem, ease, flare, cinch=cinch)
     m = np.zeros((H, W), dtype=bool)
     band(m, y0, y_hem, lefts, rights)
+    if body_t == '劲装束腰':
+        # 腰绦
+        for y in range(WAIST_Y - 14, WAIST_Y + 16):
+            lr = interp_lr(P['torso'], y) or (CX - 90, CX + 90)
+            extra = 14
+            m[y, max(0, int(lr[0] - extra)):min(W, int(lr[1] + extra) + 1)] = True
     apply_hem_edge(m, y_hem, hem_t, hv, lefts, rights, slit_side='right' if hv % 2 else 'left')
     cut_neckline(m, P, col_t, cv)
     add_collar_piece(m, P, col_t, cv)
@@ -502,9 +583,14 @@ def dress_mask(P, parts, chosen):
     bv = chosen['body']['variant']; cv = chosen['collar']['variant']
     ease = ease_for(body_t if body_t != '短款' else '合身', bv)
     y_join = WAIST_Y + 4
-    lefts, rights = torso_curves(P, 198, y_join, ease, 0.05)
+    cinch = 10 if body_t == '劲装束腰' else 0
+    lefts, rights = torso_curves(P, 198, y_join, ease, 0.05, cinch=cinch)
     m = np.zeros((H, W), dtype=bool)
     band(m, 198, y_join, lefts, rights)
+    if body_t == '劲装束腰':
+        for y in range(WAIST_Y - 14, WAIST_Y + 16):
+            lr = interp_lr(P['torso'], y) or (CX - 90, CX + 90)
+            m[y, max(0, int(lr[0] - 14)):min(W, int(lr[1] + 14) + 1)] = True
     cut_neckline(m, P, col_t, cv)
     add_collar_piece(m, P, col_t, cv)
     sl = sleeve_mask(P, parts['sleeve'], chosen['sleeve']['variant'], parts['material'])
@@ -547,6 +633,11 @@ def render_fabric(mask, rgb, material, seed=0):
         alpha_scale = 0.80
         highlight *= 0.65
         shadow *= 0.7
+    elif material == '黑纱':
+        alpha_scale = 0.66
+        rgb = rgb * 0.42 + np.array([26.0, 27.0, 30.0], np.float32) * 0.35
+        highlight *= 0.45
+        shadow *= 0.75
     elif material == '蕾丝':
         alpha_scale = 0.88
     elif material == '布':
@@ -572,9 +663,9 @@ def add_outline(rgba, mask, material):
     m = mask.astype(bool)
     er1 = binary_erosion(m, iterations=1)
     edge = m & ~er1
-    col = OUTLINE_SOFT if material in ('纱', '蕾丝') else OUTLINE
+    col = OUTLINE_SOFT if material in ('纱', '蕾丝', '黑纱') else OUTLINE
     rgba[edge, :3] = col
-    rgba[edge, 3] = np.maximum(rgba[edge, 3], 245 if material != '纱' else 210)
+    rgba[edge, 3] = np.maximum(rgba[edge, 3], 245 if material not in ('纱', '黑纱') else 200)
     # second pixel slightly softer
     er2 = binary_erosion(er1, iterations=1)
     inner = er1 & ~er2
@@ -698,6 +789,13 @@ def pattern_overlay(rgba, mask, ptype, variant, base_rgb, accent):
             cx, cy = rng.randint(120, 440), rng.randint(250, 960)
             if m[cy, cx]:
                 _stamp_butterfly(rgba, m, cx, cy, rng.randint(8, 13), dark, 200)
+    elif ptype == '暗纹':
+        # 低对比暗纹，不抢主色
+        val = (np.sin(xx / (18.0 + variant)) * np.sin(yy / (24.0 + variant))
+               * np.sin((xx + yy) / 32.0))
+        layer = (np.abs(val) > 0.62) & m
+        shade = np.clip(base_rgb * 0.78, 0, 255)
+        rgba[layer, :3] = shade
     return rgba, metal
 
 def embroidery_overlay(rgba, mask, etype, variant, metal_acc=None):
@@ -984,8 +1082,8 @@ def main():
     os.makedirs(PARTS_DIR, exist_ok=True)
     rules = load_rules()
     print('tuning inventory…')
-    weights, mix, hist, _ = tune_weights(target=0.15, n=1000, seed=20261203)
-    apply_tuned(weights, mix)
+    weights, mix, hist, _ = tune_weights(target=0.15, n=1000, seed=20261203, max_rounds=24)
+    apply_tuned(weights, mix, hist[-1].get("dark") if hist else None)
     cat = catalog_public()
     cat_path = os.path.join(ROOT, 'data', 'nikki', 'parts_catalog.json')
     json.dump(cat, open(cat_path, 'w', encoding='utf8'), ensure_ascii=False, indent=2)

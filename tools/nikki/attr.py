@@ -35,10 +35,17 @@ def score_dims(parts, rules=None):
         'pattern': R['pattern'],
         'embroidery': R['embroidery'],
     }
+    hua_pe = 0  # 花纹+刺绣的华贵合计，封顶
+    cap_pe = R.get('patternEmbroideryHuaGuiCap', 4)
     for key, tab in table.items():
         typ = parts.get(key)
         if typ and typ in tab:
-            _add(dims, tab[typ])
+            addend = dict(tab[typ])
+            if key in ('pattern', 'embroidery') and '华贵' in addend:
+                hua_pe += addend.pop('华贵')
+            _add(dims, addend)
+    if hua_pe:
+        dims['华贵'] = dims.get('华贵', 0) + min(hua_pe, cap_pe)
     lo, hi = R['clamp']
     for d in list(dims):
         dims[d] = max(lo, min(hi, dims[d]))
@@ -114,19 +121,28 @@ def score_tags(parts, rules=None, hexcol=None, kind=None):
                 votes[st] = votes.get(st, 0) + v
                 total += v
     dark = _luma(hexcol) < S.get('darkLuma', 0.35) if hexcol else False
+    if dark:
+        dv = int(S.get('darkVotes', 2))
+        votes['夜行'] = votes.get('夜行', 0) + dv
+        total += dv
     for combo in S['comboVotes']:
         if _match_when(combo['when'], parts, dark=dark):
             for st, v in combo['give'].items():
                 votes[st] = votes.get(st, 0) + v
                 total += v
+    fallback = S.get('fallbackTag', '居家')
     if total <= 0:
-        return []
+        return [fallback]
     ranked = sorted(votes, key=lambda s: (-votes[s], s))
     thr = S['threshold'] * total
     out = []
     for s in ranked[: S['maxTags']]:
         if votes[s] >= thr and votes[s] > 0:
             out.append(s)
+    # 无一维达到 40%：只取最高一票，保证每件至少 1 个标签
+    if not out:
+        top = ranked[0]
+        out = [top] if votes[top] > 0 else [fallback]
     return out
 
 def score_qi(parts, swatch=None, rules=None):

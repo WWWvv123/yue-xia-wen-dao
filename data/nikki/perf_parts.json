@@ -5,28 +5,28 @@
       "itemCount": 217,
       "mem": {
         "usedMB": 4.15,
-        "totalMB": 6.41
+        "totalMB": 6.66
       },
-      "fps": 60.7,
-      "searchMs": 2.8,
-      "filterMs": 1,
-      "lastFilterMs": 0.6000000000931323,
+      "fps": 60,
+      "searchMs": 1.6,
+      "filterMs": 0.7000000001862645,
+      "lastFilterMs": 0.7000000001862645,
       "label": "200",
-      "loadSec": 0.903
+      "loadSec": 0.79
     },
     {
       "ready": "1",
       "itemCount": 2217,
       "mem": {
-        "usedMB": 13.04,
+        "usedMB": 13.05,
         "totalMB": 17.91
       },
-      "fps": 60,
-      "searchMs": 8.1,
-      "filterMs": 3.1000000000931323,
-      "lastFilterMs": 6.199999999720603,
+      "fps": 61,
+      "searchMs": 8.6,
+      "filterMs": 4,
+      "lastFilterMs": 6.099999999627471,
       "label": "2000",
-      "loadSec": 0.729
+      "loadSec": 0.738
     }
   ],
   "errors": []

@@ -15,6 +15,7 @@ from attr import load_rules
 from catalog import (
     tune_weights, apply_tuned, sample_batch, primary_rates,
     TYPE_WEIGHTS, THEME_MIX, catalog_public, CATALOG,
+    dist_stats, targets_ok, DARK_RATE,
 )
 
 STD_REPORT = '/workspace/nikki-std/attr_dist_report.txt'
@@ -31,9 +32,11 @@ def hist_line(values, bins):
 def main():
     rules = load_rules()
     print('tuning…')
-    weights, mix, history, items = tune_weights(target=0.15, n=1000, seed=20261203, max_rounds=18)
-    apply_tuned(weights, mix)
-    rates, cnt = primary_rates(items, rules)
+    weights, mix, history, items = tune_weights(target=0.15, n=1000, seed=20261203, max_rounds=24)
+    apply_tuned(weights, mix, history[-1].get('dark') if history else None)
+    st = dist_stats(items, rules)
+    rates, cnt = st['rates'], st['counts']
+    ok, reasons = targets_ok(st)
     totals = [it['dims'] and sum(it['dims'].values()) for it in items]
     # per-dim values
     dim_vals = {d: [it['dims'][d] for it in items] for d in rules['dims']}
@@ -58,7 +61,8 @@ def main():
     lines.append('抽样：1000 件（只结算不烘焙），seed=20261203')
     lines.append('')
     lines.append('一、主维度占比（门限：每维 ≥ 15%）')
-    lines.append(f'  结果：{"通过" if passed else "未通过"}')
+    passed = ok
+    lines.append(f'  结果：{"通过" if passed else "未通过"}' + (('；' + '；'.join(reasons)) if reasons else ''))
     for d in rules['dims']:
         lines.append(f'  {d}: {cnt[d]:4d} / 1000 = {rates[d]*100:5.1f}%')
     lines.append('')
@@ -75,6 +79,16 @@ def main():
         for slot, tw in weights.items():
             lines.append('    ' + slot + ': ' + ', '.join(f'{a}={b:.2f}' for a,b in tw.items()))
     lines.append('')
+    lines.append('一-b、修订后的分布门限（seed=20261203）')
+    lines.append(f'  飒爽主维度：{st["rates"]["飒爽"]*100:.1f}%  （要求 ≥18%）')
+    lines.append(f'  夜行标签：{st["tag_rates"]["夜行"]*100:.1f}%  （要求 8–15%）')
+    lines.append(f'  宴会标签：{st["tag_rates"]["宴会"]*100:.1f}%  （要求 ≤25%）')
+    lines.append(f'  无标签：{st["untagged"]}  （要求 0）')
+    lines.append(f'  华贵=10：{st["hua10"]} / {st["n"]} = {st["hua10_rate"]*100:.1f}%  （要求 ≤6%）')
+    if history:
+        first=history[0]
+        lines.append('  本轮调参：'+('首轮即全部达标，未改库存比例。' if len(history)==1 and ok else f'共 {len(history)} 轮（只调库存/主题混合/深色抽样，不改规则数值）。'))
+    lines.append('')
     lines.append('二、总分分布（质量上限后：普通≤14，精良≤16，珍稀≤18）')
     lines.append(f'  min={min(totals)}  p50={np.median(totals):.0f}  mean={np.mean(totals):.2f}  max={max(totals)}')
     lines.append(hist_line(totals, bins=range(0, 21)))
@@ -89,7 +103,7 @@ def main():
     lines.append('四、场合标签分布（单件可 0–2 个；得票须 ≥ 总票 40%）')
     lines.append('  有标签件数中，各标签出现次数（一件可计两次）：')
     tagged = sum(1 for it in items if it.get('tags'))
-    lines.append(f'  有至少一标签：{tagged} / 1000；无标签：{1000-tagged}')
+    lines.append(f'  有至少一标签：{tagged} / 1000；无标签：{st["untagged"]}')
     for s in rules['styles']:
         lines.append(f'  {s}: {tags[s]:4d}  ({tags[s]/10:.1f}%)')
     lines.append('')
