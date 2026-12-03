@@ -30,6 +30,20 @@
 #wardrobe .slot{margin-bottom:4px}#wardrobe .slot b{display:inline-block;width:100px}
 #wardrobe table{border-collapse:collapse;font-size:12px}#wardrobe td,#wardrobe th{border:1px solid #38466a;padding:2px 6px}
 #wd-close{position:absolute;right:12px;top:8px}
+
+#battle{position:absolute;inset:0;background:rgba(6,8,16,.82);z-index:60;display:none}
+.bt-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,96vw);height:min(680px,94vh);background:#121828;border:2px solid #8aa0d0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.bt-title{color:#ffe29a;font-weight:bold;font-size:16px}.bt-enemies,.bt-allies{display:flex;gap:8px;flex-wrap:wrap}
+.bt-card{background:#1d2740;border:1px solid #3c4a70;border-radius:6px;padding:4px 8px;min-width:200px}.bt-card.enemy{border-color:#7a3c3c;cursor:pointer}.bt-card.sel{outline:2px solid #ffd08a}.bt-card.dead{opacity:.4}
+.bt-card small{color:#9aa6c4}.bt-card .st{display:block;min-height:15px;color:#ffb56b}
+.bar{position:relative;height:13px;background:#0b0f1a;border-radius:3px;margin-top:2px;overflow:hidden}.bar i{display:block;height:100%}.bar.hp i{background:#c0453f}.bar.mp i{background:#3f78c0}.bar span{position:absolute;left:6px;top:-2px;font-size:11px;color:#fff}
+.bt-log{flex:1;overflow-y:auto;background:#0c101c;border-radius:6px;padding:6px 10px;font-size:13px}.bt-log .rd{color:#ffe29a;margin-top:4px}
+.bt-skills{display:flex;gap:6px;flex-wrap:wrap;min-height:44px}.bt-skills button{background:#2b3a55;color:#fff;border:1px solid #4a5f88;border-radius:5px;padding:6px 10px;cursor:pointer;font:inherit}.bt-skills button:disabled{opacity:.4;cursor:default}.bt-skills small{color:#aab;margin-left:4px}.bt-skills .k{color:#ffd08a;font-weight:bold}
+.bt-result{display:none;text-align:center;padding:8px;border-radius:6px;background:#223}.bt-result.win{background:#1d3a2a}.bt-result.lose{background:#40202a}.bt-result button{margin-left:12px;padding:4px 14px}
+#dlg-choices{display:none;gap:6px;flex-direction:column;margin-top:4px}#dlg-choices button{background:#2b3a55;color:#fff;border:1px solid #6b82b3;border-radius:5px;padding:4px 10px;text-align:left;cursor:pointer;font:inherit}#dlg-choices button:hover{background:#3d5380}
+#titlecard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:44px;letter-spacing:12px;color:#fff;background:rgba(0,0,0,.65);z-index:70;text-shadow:0 0 18px #7fa0ff}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:80;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+#stats{color:#9fd6ff}
 .hidden{display:none}
 </style></head><body>
 <div id="game"></div>
@@ -43,14 +57,17 @@
   <button id="b-sched">日程表 (Tab)</button>
   <button id="b-flag" title="调试：设置剧情标记，解锁山门/后山出口">解锁出口(调试)</button>
   <button id="b-pause">暂停时钟</button>
+  <select id="node-pick" title="调试：直接播放剧情节点"></select><button id="b-node">播放节点</button>
+  <span id="stats"></span>
 </div>
 <div id="log"></div>
-<div id="help">WASD/方向键 移动 · 点击地面 走过去 · E/空格 对话/调查 · 碰到NPC也会搭话 · C 衣橱 · T 跳时段 · Tab 日程</div>
+<div id="help">WASD/方向键 移动 · 点击地面 走过去 · E/空格 对话/调查 · 碰到NPC也会搭话 · C 衣橱 · T 跳时段 · F 邀请/解散同行 · Tab 日程</div>
+<div id="battle"></div><div id="titlecard"></div><div id="fade"></div>
 <div id="toast"></div><div id="prompt"></div>
 <div id="sched"></div>
 <div id="dialog">
   <div class="pl" id="dlg-pl"></div>
-  <div class="tx"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-meta"></div><div id="dlg-hint">E / 空格 / 点击 继续</div></div>
+  <div class="tx"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-meta"></div><div id="dlg-choices"></div><div id="dlg-hint">E / 空格 / 点击 继续</div></div>
   <div class="pr" id="dlg-pr"><div id="npc-portrait"></div></div>
 </div>
 <div id="wardrobe"><button id="wd-close">关闭 (C)</button><h3>衣橱 · 立绘（分层换装，nikki-std 标准）</h3>

@@ -213,7 +213,7 @@
       "noon": "dorm_room",
       "night": {
        "loc": "library_f2",
-       "via": [[20, 18], [20, 16], [26, 16]]
+       "via": [[20, 18], [26, 16]]
       }
      }
     },
@@ -227,7 +227,7 @@
       "noon": "dorm_room",
       "night": {
        "loc": "library_f2",
-       "via": [[20, 18], [20, 16], [26, 16]],
+       "via": [[20, 18], [26, 16]],
        "requires": {
         "dayMin": 6
        },

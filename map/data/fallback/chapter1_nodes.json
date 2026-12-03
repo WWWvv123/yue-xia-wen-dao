@@ -1,0 +1,6 @@
+{"_doc":"降级数据：story 分支未合并时使用，结构与 data/story/chapter1_nodes.json 一致（只含 1-1、1-2 及占位节点）。",
+ "version":1,"chapter":1,"title":"守山夜","nodes":[
+  {"id":"1-1","title":"失忆的师兄","day":1,"slot":"night","loc":"houshan_shijie","effects":{"tutorialBattle":"shandao_yehu"}},
+  {"id":"1-2","title":"断剑鞘","day":2,"slot":"morning","loc":"zhanglao_yuan","effects":{"item":"断剑鞘"}},
+  {"id":"1-4","title":"缺页旧录","day":5,"slot":null,"loc":"cangshu_ge","effects":{"unlockExit":"shan_men"}},
+  {"id":"1-6","title":"灵泉夜访","day":8,"slot":"night","loc":"offmap:houshan_spring","effects":{"unlockExit":"houshan_daokou"}}]}
