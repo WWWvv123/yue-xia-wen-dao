@@ -16,12 +16,12 @@
 #sched td{padding:1px 4px}
 #dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(900px,96vw);height:230px;background:rgba(14,18,30,.94);border:2px solid #7f95c4;border-radius:10px;z-index:40;display:none;overflow:hidden}
 #dialog .pl,#dialog .pr{position:absolute;bottom:0;width:220px;height:100%;overflow:hidden;display:flex;justify-content:center;transition:opacity .15s,filter .15s}
-#dialog .pl{left:6px;align-items:flex-start}#dialog .pr{right:6px;align-items:flex-end}
+#dialog .pl{left:6px;align-items:flex-end}#dialog .pr{right:6px;align-items:flex-end}#dlg-pl canvas{width:210px;height:210px;display:block}
 #dialog .dim{opacity:.45;filter:grayscale(.6)}
 #dialog .tx{position:absolute;left:236px;right:236px;top:10px;bottom:8px;display:flex;flex-direction:column}
 #dlg-name{color:#ffe29a;font-weight:bold;font-size:16px}#dlg-text{flex:1;font-size:16px;margin-top:6px}
 #dlg-meta{font-size:12px;color:#9fd6ff;min-height:36px}#dlg-hint{font-size:11px;color:#8a95ad;text-align:right}
-#npc-portrait{image-rendering:pixelated;background-repeat:no-repeat}
+#npc-portrait{background-repeat:no-repeat;background-position:center bottom;background-size:contain}
 #wardrobe{position:absolute;inset:48px 40px 20px 40px;background:rgba(14,18,30,.96);border:2px solid #7f95c4;border-radius:10px;z-index:50;display:none;overflow:auto;padding:12px}
 #wardrobe h3{margin:0 0 6px;color:#ffe29a}#wardrobe .row{display:flex;gap:16px}
 #wd-doll{width:300px;height:570px;overflow:hidden;background:linear-gradient(#26324c,#161c2c);border-radius:8px;flex:none;display:flex;justify-content:center}
@@ -30,6 +30,14 @@
 #wardrobe .slot{margin-bottom:4px}#wardrobe .slot b{display:inline-block;width:100px}
 #wardrobe table{border-collapse:collapse;font-size:12px}#wardrobe td,#wardrobe th{border:1px solid #38466a;padding:2px 6px}
 #wd-close{position:absolute;right:12px;top:8px}
+#hairpicker{position:absolute;inset:48px 40px 20px 40px;background:rgba(14,18,30,.97);border:2px solid #7f95c4;border-radius:10px;z-index:52;display:none;overflow:auto;padding:12px}
+#hairpicker h3{margin:0 0 8px;color:#ffe29a}#hp-close{position:absolute;right:12px;top:8px;background:#2b3a55;color:#fff;border:1px solid #4a5f88;border-radius:4px;padding:3px 9px;cursor:pointer;font:inherit}
+.hp-row{display:flex;gap:18px;flex-wrap:wrap}#hp-preview{display:flex;gap:12px;align-items:flex-end;flex:none;background:linear-gradient(#26324c,#161c2c);border-radius:8px;padding:10px}
+#hp-bust{width:200px;height:200px}#hp-walk{width:128px;height:160px}.hp-sections{flex:1;min-width:260px}.hp-h{color:#ffe29a;font-weight:bold;margin:8px 0 4px}
+#hp-styles{display:flex;flex-wrap:wrap;gap:8px}.hp-style{display:flex;flex-direction:column;align-items:center;gap:2px;background:#2b3a55;color:#fff;border:2px solid #4a5f88;border-radius:8px;padding:4px 6px;cursor:pointer;font:inherit;min-width:76px}
+.hp-style canvas{width:56px;height:56px}.hp-style.on,.hp-sw.on{border-color:#ffd08a;box-shadow:0 0 8px #ffd08a}
+#hp-colors{display:flex;flex-wrap:wrap;gap:8px}.hp-grp{width:100%;font-size:12px;color:#9aa6c4}.hp-sw{width:36px;height:36px;border-radius:50%;border:2px solid #4a5f88;cursor:pointer;padding:0}
+#hp-note{font-size:12px;color:#8a95ad}
 
 #battle{position:absolute;inset:0;background:rgba(6,8,16,.82);z-index:60;display:none}
 .bt-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,96vw);height:min(680px,94vh);background:#121828;border:2px solid #8aa0d0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -54,6 +62,7 @@
   <button id="b-day" title="直接跳到次日清晨">下一天</button>
   <button id="b-weather">切换天气</button>
   <button id="b-wardrobe">衣橱 (C)</button>
+  <button id="b-hair">发型 (H)</button>
   <button id="b-sched">日程表 (Tab)</button>
   <button id="b-flag" title="调试：设置剧情标记，解锁山门/后山出口">解锁出口(调试)</button>
   <button id="b-pause">暂停时钟</button>
@@ -72,6 +81,9 @@
 </div>
 <div id="wardrobe"><button id="wd-close">关闭 (C)</button><h3>衣橱 · 立绘（分层换装，nikki-std 标准）</h3>
   <div class="row"><div id="wd-doll"></div><div style="flex:1"><div id="wd-presets"></div><div id="wd-slots"></div><div id="wd-stats"></div></div></div></div>
+<div id="hairpicker" class="scroll-ok"><button id="hp-close">关闭 (H)</button><h3>发型 · 发色</h3>
+  <div class="hp-row"><div id="hp-preview"><canvas id="hp-bust" width="256" height="256"></canvas><canvas id="hp-walk" width="64" height="80"></canvas></div>
+    <div class="hp-sections"><div class="hp-h">发型</div><div id="hp-styles"></div><div class="hp-h">发色</div><div id="hp-colors"></div><p id="hp-note"></p></div></div></div>
 <script src="vendor/phaser.min.js"></script>
 <script type="module" src="src/main.js"></script>
 </body></html>

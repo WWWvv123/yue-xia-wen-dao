@@ -1,0 +1,287 @@
+{
+ "_doc": "发型/发色共享数据（月下问道）。发型与发色分开选：styles 给出每种发型的「后发(back，在身体后面)/前发(front，在脸上面)」两层发片，colors 是染色色表。发片是灰度图，运行时『灰度×色相』（multiply）染色，和衣橱 _dye 同一思路。files 的路径相对于各前端自己的素材根（地图：map/assets/）。选择保存在 localStorage 的 storageKey，值为 {v:1, hairStyle, hairColor}，地图小人/对话半身像与衣橱立绘读同一个 key。",
+ "version": 1,
+ "storageKey": "yxwd.appearance",
+ "default": {
+  "hairStyle": "long_straight",
+  "hairColor": "wuhei"
+ },
+ "tintBaseGray": 225,
+ "layers": [
+  "back",
+  "body",
+  "front",
+  "acc"
+ ],
+ "styles": [
+  {
+   "id": "long_straight",
+   "name": "长直",
+   "desc": "及腰长直发，中分刘海，温婉利落（林晚默认）",
+   "chibi": {
+    "back": "chibi/hair/long_straight_back.png",
+    "front": "chibi/hair/long_straight_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/long_straight_back.png",
+    "front": "portraits/hair/long_straight_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "high_ponytail",
+   "name": "高马尾",
+   "desc": "高束马尾，英气干练",
+   "chibi": {
+    "back": "chibi/hair/high_ponytail_back.png",
+    "front": "chibi/hair/high_ponytail_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/high_ponytail_back.png",
+    "front": "portraits/hair/high_ponytail_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "twin_buns",
+   "name": "双髻",
+   "desc": "头顶两侧的双挽髻配金簪，余发垂肩——成年女子的发髻，不是低龄的双马尾",
+   "chibi": {
+    "back": "chibi/hair/twin_buns_back.png",
+    "front": "chibi/hair/twin_buns_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/twin_buns_back.png",
+    "front": "portraits/hair/twin_buns_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "updo",
+   "name": "盘发",
+   "desc": "头顶盘髻，一支金簪，端庄",
+   "chibi": {
+    "back": "chibi/hair/updo_back.png",
+    "front": "chibi/hair/updo_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/updo_back.png",
+    "front": "portraits/hair/updo_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "loose_wavy",
+   "name": "披发",
+   "desc": "及肩微卷的披散长发，慵懒",
+   "chibi": {
+    "back": "chibi/hair/loose_wavy_back.png",
+    "front": "chibi/hair/loose_wavy_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/loose_wavy_back.png",
+    "front": "portraits/hair/loose_wavy_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "short_bob",
+   "name": "短发",
+   "desc": "下颌线齐的短发，清爽",
+   "chibi": {
+    "back": "chibi/hair/short_bob_back.png",
+    "front": "chibi/hair/short_bob_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/short_bob_back.png",
+    "front": "portraits/hair/short_bob_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  }
+ ],
+ "colors": [
+  {
+   "id": "wuhei",
+   "name": "乌黑",
+   "hex": "#2E2E38",
+   "group": "natural"
+  },
+  {
+   "id": "mozong",
+   "name": "墨棕",
+   "hex": "#4A3426",
+   "group": "natural"
+  },
+  {
+   "id": "lizong",
+   "name": "栗棕",
+   "hex": "#7B4B2E",
+   "group": "natural"
+  },
+  {
+   "id": "mizong",
+   "name": "蜜棕",
+   "hex": "#A56E3F",
+   "group": "natural"
+  },
+  {
+   "id": "yamajin",
+   "name": "亚麻金",
+   "hex": "#D2B06A",
+   "group": "natural"
+  },
+  {
+   "id": "yinbai",
+   "name": "银白",
+   "hex": "#DCDCE6",
+   "group": "natural"
+  },
+  {
+   "id": "jiuhong",
+   "name": "酒红",
+   "hex": "#7A2E3E",
+   "group": "natural"
+  },
+  {
+   "id": "yanzi",
+   "name": "烟紫",
+   "hex": "#6A5A8A",
+   "group": "natural"
+  },
+  {
+   "id": "wulan",
+   "name": "雾蓝",
+   "hex": "#5A7A9A",
+   "group": "natural"
+  },
+  {
+   "id": "yingfen",
+   "name": "樱粉",
+   "hex": "#E8A4B8",
+   "group": "natural"
+  },
+  {
+   "id": "yuebai",
+   "name": "月白",
+   "hex": "#F4F0E8",
+   "group": "palette"
+  },
+  {
+   "id": "yabai",
+   "name": "牙白",
+   "hex": "#E6DCD0",
+   "group": "palette"
+  },
+  {
+   "id": "qianying",
+   "name": "浅樱",
+   "hex": "#E2B6B8",
+   "group": "palette"
+  },
+  {
+   "id": "feixia",
+   "name": "绯霞",
+   "hex": "#C27575",
+   "group": "palette"
+  },
+  {
+   "id": "tianshui",
+   "name": "天水",
+   "hex": "#B7C6D4",
+   "group": "palette"
+  },
+  {
+   "id": "yinhui",
+   "name": "银辉",
+   "hex": "#C9CDD6",
+   "group": "palette"
+  },
+  {
+   "id": "qianhe",
+   "name": "浅荷",
+   "hex": "#A8B59A",
+   "group": "palette"
+  },
+  {
+   "id": "daiqing",
+   "name": "黛青",
+   "hex": "#3E5A6A",
+   "group": "palette"
+  },
+  {
+   "id": "mohui",
+   "name": "墨灰",
+   "hex": "#3C3D42",
+   "group": "palette"
+  },
+  {
+   "id": "xuanhei",
+   "name": "玄黑",
+   "hex": "#1A1B1E",
+   "group": "palette"
+  },
+  {
+   "id": "nuanjin",
+   "name": "暖金",
+   "hex": "#C9B07A",
+   "group": "palette"
+  },
+  {
+   "id": "yunghui",
+   "name": "云灰",
+   "hex": "#D5D2CB",
+   "group": "palette"
+  }
+ ],
+ "colorGroups": {
+  "natural": "自然发色",
+  "palette": "统一色板（12 色）"
+ },
+ "chibiBase": {
+  "body": "chibi/linwan_body.png",
+  "acc": "chibi/linwan_acc.png",
+  "frame": [
+   64,
+   80
+  ],
+  "cols": 3,
+  "rows": [
+   "down",
+   "left",
+   "right",
+   "up"
+  ]
+ },
+ "bustBase": {
+  "body": "portraits/linwan_body.png",
+  "acc": "portraits/linwan_acc.png",
+  "size": [
+   256,
+   256
+  ]
+ }
+}

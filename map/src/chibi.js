@@ -1,0 +1,29 @@
+// Q版小人 + 对话半身像 与 Phaser/DOM 的衔接（素材由 tools/gen_chibi.py 程序绘制；规范见 docs/立绘转Q版规范.md）。
+export const FRAME_W = 64, FRAME_H = 80;          // 行走图每帧
+export const SPR_SCALE = 0.72, SPR_OY = 77 / 80;  // 缩到约 1.6 格高；脚底在帧内 y=77
+export const DIRS = ['down', 'left', 'right', 'up'];
+
+// NPC 烘焙好的图集：线性过滤（Q版是平滑矢量风，不是像素风）+ 四向动画
+export function mkAnims(scene, key) {
+  DIRS.forEach((d, r) => scene.anims.create({ key: `${key}-${d}`, frames: [1, 0, 2, 0].map((c) => ({ key, frame: r * 3 + c })), frameRate: 8, repeat: -1 }));
+}
+export function setupNpcTextures(scene, keys) {
+  for (const k of keys) { scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.LINEAR); mkAnims(scene, k); }
+}
+
+// 林晚：身体层 + 按发型/发色染色的后发/前发 + 常驻配饰，合成一张 192×320 图集纹理；换发型时重建并切换
+export function rebuildPlayerTex(scene, player, appearance) {
+  const key = 'linwan_' + (scene.texN = (scene.texN || 0) + 1), old = player.tex;
+  scene.textures.addCanvas(key, appearance.chibiSheet());
+  const t = scene.textures.get(key);
+  for (let i = 0; i < 12; i++) t.add(i, 0, (i % 3) * FRAME_W, Math.floor(i / 3) * FRAME_H, FRAME_W, FRAME_H);
+  t.setFilter(Phaser.Textures.FilterMode.LINEAR); mkAnims(scene, key);
+  player.tex = key; player.sprite.anims.stop(); player.sprite.setTexture(key, DIRS.indexOf(player.dir) * 3);
+  if (old) { DIRS.forEach((d) => scene.anims.remove(`${old}-${d}`)); scene.textures.remove(old); }
+}
+
+// 对话半身像：说话人显示自己的脸。NPC=烘焙图；林晚=appearance 合成（随发型/发色）
+export function npcBustCss(sprite, filter) {
+  return `width:210px;height:210px;background-image:url(assets/portraits/bust_${sprite}.png);background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:${filter || 'none'}`;
+}
+export function mountLinBust(appearance, el) { el.innerHTML = ''; el.appendChild(appearance.bustCanvas()); }

@@ -1,0 +1,651 @@
+{
+ "_doc": "7 位角色的 Q版/立绘 参数卡（全部成年人）。颜色为 RGB 数组。由 map/tools/gen_chibi.py 读取并生成 assets/sprites、assets/portraits。番番的人设卡到位后，只改这个文件再跑 `python3 map/tools/gen_chibi.py` 即可。字段：skin 肤色；hair{color,style,bangs,side}；face{kind f/m,eye 瞳色,mood,brow,wrinkles}；outfit{kind,top,skirt,coat,trousers,sash,collar,trim,cuff,boots,hem_y,hem_w,sleeve_wide,…}；acc[{t,color}] 配饰。age 为设定年龄。provenance: 林晚取自衣橱默认立绘（月白鹤氅/灰蓝上襦/浅樱裙）的取色；NPC 取自 map/data/npcs.json 的年龄/身份 + 剧情大纲人设，待人设卡替换。",
+ "source": {
+  "linwan": "衣橱默认立绘取色（2026-12-04）",
+  "others": "剧情大纲人设 + 旧 32×40 小人配色（待番番人设卡）"
+ },
+ "characters": {
+  "linwan": {
+   "name": "林晚",
+   "age": 24,
+   "skin": [
+    249,
+    219,
+    208
+   ],
+   "hair": {
+    "color": [
+     62,
+     64,
+     74
+    ],
+    "style": "long_straight",
+    "bangs": "part"
+   },
+   "face": {
+    "kind": "f",
+    "eye": [
+     132,
+     80,
+     84
+    ],
+    "mood": "calm"
+   },
+   "outfit": {
+    "kind": "layered",
+    "top": [
+     188,
+     200,
+     214
+    ],
+    "skirt": [
+     245,
+     205,
+     211
+    ],
+    "coat": [
+     245,
+     240,
+     238
+    ],
+    "sash": [
+     158,
+     172,
+     192
+    ],
+    "collar": [
+     236,
+     238,
+     245
+    ],
+    "sleeve_wide": 2.4,
+    "boots": [
+     238,
+     240,
+     248
+    ],
+    "legs": [
+     249,
+     219,
+     208
+    ],
+    "trim": [
+     236,
+     238,
+     245
+    ],
+    "coat_hem": 68.5
+   },
+   "acc": [
+    {
+     "t": "flower",
+     "color": [
+      248,
+      178,
+      202
+     ]
+    },
+    {
+     "t": "earring",
+     "color": [
+      244,
+      150,
+      178
+     ]
+    }
+   ],
+   "id": "linwan"
+  },
+  "shen": {
+   "name": "沈清梧",
+   "age": 26,
+   "skin": [
+    246,
+    216,
+    200
+   ],
+   "hair": {
+    "color": [
+     44,
+     52,
+     72
+    ],
+    "style": "high_ponytail",
+    "bangs": "swept"
+   },
+   "face": {
+    "kind": "f",
+    "eye": [
+     64,
+     76,
+     98
+    ],
+    "mood": "calm"
+   },
+   "outfit": {
+    "kind": "jinzhuang",
+    "top": [
+     60,
+     98,
+     90
+    ],
+    "skirt": [
+     60,
+     98,
+     90
+    ],
+    "trousers": [
+     44,
+     58,
+     66
+    ],
+    "sash": [
+     196,
+     62,
+     72
+    ],
+    "collar": [
+     222,
+     224,
+     206
+    ],
+    "trim": [
+     222,
+     224,
+     206
+    ],
+    "hem_y": 62.5,
+    "hem_w": 9.6,
+    "boots": [
+     48,
+     44,
+     56
+    ],
+    "cuff": [
+     206,
+     208,
+     190
+    ],
+    "sleeve": [
+     60,
+     98,
+     90
+    ]
+   },
+   "acc": [
+    {
+     "t": "hair_tie",
+     "color": [
+      200,
+      56,
+      70
+     ]
+    },
+    {
+     "t": "sword",
+     "color": [
+      64,
+      66,
+      88
+     ]
+    }
+   ],
+   "id": "shen"
+  },
+  "su": {
+   "name": "苏小禾",
+   "age": 23,
+   "skin": [
+    250,
+    222,
+    206
+   ],
+   "hair": {
+    "color": [
+     142,
+     88,
+     58
+    ],
+    "style": "side_bun",
+    "bangs": "part"
+   },
+   "face": {
+    "kind": "f",
+    "eye": [
+     112,
+     72,
+     52
+    ],
+    "mood": "soft"
+   },
+   "outfit": {
+    "kind": "apron",
+    "top": [
+     238,
+     174,
+     122
+    ],
+    "skirt": [
+     222,
+     150,
+     108
+    ],
+    "apron": [
+     252,
+     248,
+     238
+    ],
+    "sash": [
+     190,
+     112,
+     78
+    ],
+    "collar": [
+     255,
+     242,
+     206
+    ],
+    "trim": [
+     255,
+     242,
+     206
+    ],
+    "hem_y": 67,
+    "hem_w": 10.6,
+    "boots": [
+     116,
+     88,
+     80
+    ],
+    "legs": [
+     250,
+     244,
+     236
+    ],
+    "cuff": [
+     255,
+     242,
+     206
+    ],
+    "knot": true
+   },
+   "acc": [
+    {
+     "t": "headband",
+     "color": [
+      138,
+      204,
+      182
+     ]
+    },
+    {
+     "t": "earring",
+     "color": [
+      255,
+      236,
+      200
+     ]
+    }
+   ],
+   "id": "su"
+  },
+  "ye": {
+   "name": "叶归尘",
+   "age": 34,
+   "skin": [
+    244,
+    214,
+    196
+   ],
+   "hair": {
+    "color": [
+     60,
+     42,
+     66
+    ],
+    "style": "halfup_long",
+    "bangs": "swept",
+    "side": 5
+   },
+   "face": {
+    "kind": "m",
+    "eye": [
+     92,
+     62,
+     96
+    ],
+    "mood": "smile"
+   },
+   "outfit": {
+    "kind": "robe",
+    "top": [
+     114,
+     74,
+     154
+    ],
+    "sash": [
+     236,
+     198,
+     92
+    ],
+    "collar": [
+     240,
+     204,
+     100
+    ],
+    "trim": [
+     240,
+     204,
+     100
+    ],
+    "sleeve_wide": 2.4,
+    "cuff": [
+     240,
+     204,
+     100
+    ],
+    "boots": [
+     56,
+     42,
+     66
+    ],
+    "hem_w": 11.6
+   },
+   "acc": [
+    {
+     "t": "jade_guan",
+     "color": [
+      236,
+      198,
+      92
+     ]
+    },
+    {
+     "t": "pendant",
+     "color": [
+      170,
+      214,
+      196
+     ]
+    }
+   ],
+   "id": "ye"
+  },
+  "liu": {
+   "name": "刘长老",
+   "age": 62,
+   "skin": [
+    236,
+    206,
+    186
+   ],
+   "hair": {
+    "color": [
+     236,
+     236,
+     242
+    ],
+    "style": "daoji",
+    "bangs": "none",
+    "side": 1.5
+   },
+   "face": {
+    "kind": "m",
+    "eye": [
+     84,
+     74,
+     66
+    ],
+    "mood": "calm",
+    "brow": [
+     230,
+     230,
+     236
+    ],
+    "wrinkles": true
+   },
+   "outfit": {
+    "kind": "robe",
+    "top": [
+     140,
+     114,
+     84
+    ],
+    "sash": [
+     98,
+     76,
+     56
+    ],
+    "collar": [
+     204,
+     184,
+     124
+    ],
+    "trim": [
+     204,
+     184,
+     124
+    ],
+    "sleeve_wide": 2.0,
+    "cuff": [
+     204,
+     184,
+     124
+    ],
+    "boots": [
+     80,
+     64,
+     52
+    ],
+    "hem_w": 11.4
+   },
+   "acc": [
+    {
+     "t": "beard",
+     "color": [
+      242,
+      242,
+      246
+     ],
+     "len": 8
+    },
+    {
+     "t": "staff",
+     "color": [
+      128,
+      92,
+      62
+     ]
+    }
+   ],
+   "id": "liu"
+  },
+  "wen": {
+   "name": "温行之",
+   "age": 41,
+   "skin": [
+    242,
+    212,
+    194
+   ],
+   "hair": {
+    "color": [
+     46,
+     46,
+     58
+    ],
+    "style": "guan",
+    "bangs": "none",
+    "side": 1.5
+   },
+   "face": {
+    "kind": "m",
+    "eye": [
+     62,
+     66,
+     74
+    ],
+    "mood": "soft"
+   },
+   "outfit": {
+    "kind": "robe",
+    "top": [
+     100,
+     114,
+     134
+    ],
+    "sash": [
+     66,
+     76,
+     92
+    ],
+    "collar": [
+     190,
+     180,
+     130
+    ],
+    "trim": [
+     190,
+     180,
+     130
+    ],
+    "sleeve_wide": 1.2,
+    "cuff": [
+     190,
+     180,
+     130
+    ],
+    "boots": [
+     54,
+     56,
+     66
+    ],
+    "hem_w": 10.8
+   },
+   "acc": [
+    {
+     "t": "jade_guan",
+     "color": [
+      160,
+      208,
+      190
+     ]
+    },
+    {
+     "t": "goatee",
+     "color": [
+      52,
+      50,
+      62
+     ]
+    },
+    {
+     "t": "pendant",
+     "color": [
+      160,
+      208,
+      190
+     ]
+    },
+    {
+     "t": "gourd",
+     "color": [
+      214,
+      144,
+      74
+     ]
+    }
+   ],
+   "id": "wen"
+  },
+  "zhao": {
+   "name": "赵砚",
+   "age": 28,
+   "skin": [
+    244,
+    214,
+    196
+   ],
+   "hair": {
+    "color": [
+     64,
+     52,
+     44
+    ],
+    "style": "short_tail",
+    "bangs": "short",
+    "side": 1.5
+   },
+   "face": {
+    "kind": "m",
+    "eye": [
+     66,
+     54,
+     52
+    ],
+    "mood": "blank"
+   },
+   "outfit": {
+    "kind": "jinzhuang",
+    "top": [
+     152,
+     156,
+     178
+    ],
+    "skirt": [
+     152,
+     156,
+     178
+    ],
+    "trousers": [
+     92,
+     94,
+     112
+    ],
+    "sash": [
+     112,
+     90,
+     70
+    ],
+    "collar": [
+     224,
+     226,
+     236
+    ],
+    "trim": [
+     224,
+     226,
+     236
+    ],
+    "hem_y": 62.5,
+    "hem_w": 9.8,
+    "boots": [
+     52,
+     48,
+     58
+    ],
+    "cuff": [
+     112,
+     90,
+     70
+    ],
+    "sleeve": [
+     152,
+     156,
+     178
+    ]
+   },
+   "acc": [
+    {
+     "t": "sword",
+     "color": [
+      80,
+      82,
+      100
+     ]
+    }
+   ],
+   "id": "zhao"
+  }
+ }
+}
