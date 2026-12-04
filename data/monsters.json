@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "typeMul": {
+    "小怪": {
+      "hp": 0.6,
+      "atk": 0.8,
+      "def": 0.8,
+      "speed": 1.0,
+      "xpPct": 0.05
+    },
+    "精英": {
+      "hp": 2.2,
+      "atk": 1.15,
+      "def": 1.0,
+      "speed": 1.1,
+      "xpPct": 0.12
+    },
+    "Boss": {
+      "hp": 3.0,
+      "atk": 1.2,
+      "def": 1.2,
+      "speed": 1.0
+    }
+  },
+  "ai": {
+    "小怪": {
+      "patrolRadius": 3,
+      "vision": 3,
+      "chaseSec": 4
+    },
+    "精英": {
+      "patrol": "route",
+      "vision": 5,
+      "chaseSec": 8
+    },
+    "fleeIfPlayerAboveLevels": 3
+  },
+  "firstStrike": {
+    "behind": "ambush",
+    "front": "speed",
+    "caughtFromBehind": "ambushed"
+  },
+  "flee": {
+    "base": 0.5,
+    "perSpeedDiff": 0.02,
+    "min": 0.1,
+    "max": 0.95,
+    "graceSec": 3,
+    "bossOrStory": false
+  },
+  "respawn": "nextTimeSlot",
+  "battlesPerSlotBeforeAdvance": 6,
+  "defeat": {
+    "respawnAt": "外门居所",
+    "advanceSlot": true,
+    "lingshiLoss": 0.1,
+    "xinjing": -5,
+    "companionCarryAffinity": 5
+  },
+  "monsters": [
+    {
+      "id": "shandao_yehu",
+      "name": "山道野狐",
+      "type": "小怪",
+      "realm": [
+        "lianqi2",
+        "lianqi3"
+      ],
+      "element": "木",
+      "map": "外门",
+      "zone": {
+        "x": [
+          26,
+          40
+        ],
+        "y": [
+          5,
+          11
+        ]
+      },
+      "slots": [
+        "夜"
+      ],
+      "tutorial": true,
+      "firstBattleAmbush": true
+    },
+    {
+      "id": "yuexia_youhun",
+      "name": "月下游魂",
+      "type": "精英",
+      "realm": [
+        "lianqi6",
+        "lianqi7"
+      ],
+      "element": "血月",
+      "map": "后山",
+      "slots": [
+        "夜"
+      ],
+      "unlockNode": "1-6",
+      "drop": [
+        "月华结晶"
+      ]
+    },
+    {
+      "id": "wen_xingzhi_boss",
+      "name": "温行之",
+      "type": "Boss",
+      "realm": [
+        "lianqi9"
+      ],
+      "element": "血月",
+      "map": "外门",
+      "location": "藏书阁二楼",
+      "node": "1-9",
+      "stats": {
+        "hp": 760,
+        "mp": 170,
+        "atk": 42,
+        "def": 25,
+        "sense": 26
+      },
+      "skills": [
+        "xueyue_shixin",
+        "xueyue_moyin",
+        "sheyi_zhishu"
+      ],
+      "phase2": {
+        "hpBelow": 0.3,
+        "atkPct": 0.2
+      },
+      "earlyRevealHpPct": -0.2,
+      "canFlee": false
+    }
+  ]
+}

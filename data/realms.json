@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "majorBreakthroughMultiplier": 1.8,
+  "suppression": {
+    "perMinorLevel": 0.05,
+    "crossMajorLowToHigh": 0.6,
+    "crossMajorHighToLow": 1.5
+  },
+  "realms": [
+    {
+      "id": "lianqi1",
+      "name": "练气1层",
+      "major": "练气",
+      "xpToNext": 100,
+      "hp": 100,
+      "mp": 50,
+      "atk": 10,
+      "sense": 10,
+      "def": 5
+    },
+    {
+      "id": "lianqi2",
+      "name": "练气2层",
+      "major": "练气",
+      "xpToNext": 300,
+      "hp": 130,
+      "mp": 65,
+      "atk": 14,
+      "sense": 12,
+      "def": 7
+    },
+    {
+      "id": "lianqi3",
+      "name": "练气3层",
+      "major": "练气",
+      "xpToNext": 580,
+      "hp": 160,
+      "mp": 80,
+      "atk": 18,
+      "sense": 14,
+      "def": 9
+    },
+    {
+      "id": "lianqi4",
+      "name": "练气4层",
+      "major": "练气",
+      "xpToNext": 920,
+      "hp": 190,
+      "mp": 95,
+      "atk": 22,
+      "sense": 16,
+      "def": 11
+    },
+    {
+      "id": "lianqi5",
+      "name": "练气5层",
+      "major": "练气",
+      "xpToNext": 1310,
+      "hp": 220,
+      "mp": 110,
+      "atk": 26,
+      "sense": 18,
+      "def": 13
+    },
+    {
+      "id": "lianqi6",
+      "name": "练气6层",
+      "major": "练气",
+      "xpToNext": 1760,
+      "hp": 250,
+      "mp": 125,
+      "atk": 30,
+      "sense": 20,
+      "def": 15
+    },
+    {
+      "id": "lianqi7",
+      "name": "练气7层",
+      "major": "练气",
+      "xpToNext": 2250,
+      "hp": 280,
+      "mp": 140,
+      "atk": 34,
+      "sense": 22,
+      "def": 17
+    },
+    {
+      "id": "lianqi8",
+      "name": "练气8层",
+      "major": "练气",
+      "xpToNext": 2790,
+      "hp": 310,
+      "mp": 155,
+      "atk": 38,
+      "sense": 24,
+      "def": 19
+    },
+    {
+      "id": "lianqi9",
+      "name": "练气9层",
+      "major": "练气",
+      "xpToNext": 3360,
+      "hp": 340,
+      "mp": 170,
+      "atk": 42,
+      "sense": 26,
+      "breakthrough": {
+        "to": "zhuji1",
+        "pill": "筑基丹",
+        "baseRate": 0.5,
+        "perXinjing": 0.004,
+        "pillBonus": {
+          "筑基丹": 0.2,
+          "上品筑基丹": 0.35
+        },
+        "cap": 0.95,
+        "failXpLoss": 0.3,
+        "failXinjing": -10,
+        "cooldownDays": 3,
+        "xinmoBelowXinjing": 30
+      },
+      "def": 21
+    },
+    {
+      "id": "zhuji1",
+      "name": "筑基初期",
+      "major": "筑基",
+      "xpToNext": 4000,
+      "hp": 612,
+      "mp": 306,
+      "atk": 76,
+      "sense": 47,
+      "def": 38
+    },
+    {
+      "id": "zhuji2",
+      "name": "筑基中期",
+      "major": "筑基",
+      "xpToNext": 6000,
+      "hp": 685,
+      "mp": 343,
+      "atk": 85,
+      "sense": 52,
+      "def": 42
+    },
+    {
+      "id": "zhuji3",
+      "name": "筑基后期",
+      "major": "筑基",
+      "xpToNext": 9000,
+      "hp": 759,
+      "mp": 379,
+      "atk": 94,
+      "sense": 58,
+      "def": 47
+    },
+    {
+      "id": "zhuji4",
+      "name": "筑基圆满",
+      "major": "筑基",
+      "xpToNext": 13500,
+      "hp": 832,
+      "mp": 416,
+      "atk": 103,
+      "sense": 64,
+      "def": 51
+    },
+    {
+      "id": "jindan1",
+      "name": "金丹初期",
+      "major": "金丹",
+      "locked": true,
+      "xpToNext": null,
+      "hp": 1498,
+      "mp": 749,
+      "atk": 185,
+      "sense": 115,
+      "def": 93
+    }
+  ]
+}
