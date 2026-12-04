@@ -1,0 +1,547 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "1-1",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "青云宗外门守山弟子，三千人里最不起眼的那种。你叫林晚，二十四岁，入门第六年，练气三层。"
+        },
+        {
+          "speaker": "narrator",
+          "text": "今晚轮到你巡后山道。"
+        },
+        {
+          "speaker": "stage",
+          "text": "铃声忽然停了。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "……不对。巡夜铃是赵师兄挂的，他挂的铃，风再大也不会停。"
+        },
+        {
+          "speaker": "stage",
+          "text": "山道拐角。一个人倒在石阶上，灯笼滚在一边，还亮着。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "赵师兄？赵砚！"
+        },
+        {
+          "speaker": "zhao_yan",
+          "text": "……你叫我什么？"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "赵砚。你是赵砚，守山大师兄，三天前还抢了我的桂花糕。"
+        },
+        {
+          "speaker": "zhao_yan",
+          "text": "（低头看着自己的手）……我是谁？"
+        },
+        {
+          "speaker": "stage",
+          "text": "他的掌心有一道月牙形的灼痕，泛着很淡的银光。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "先扶他回守山哨",
+          "effects": {
+            "xinjing": 5,
+            "affinity": {
+              "shen_qingwu": 3
+            }
+          }
+        },
+        {
+          "text": "先查看四周痕迹",
+          "effects": {
+            "clue": "石阶上的白色丝线"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "lines": [
+        {
+          "speaker": "liu_zhanglao",
+          "text": "走火入魔，养几日就好。这事你别往外说。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "长老，走火入魔的人，手心会长月亮吗？"
+        },
+        {
+          "speaker": "stage",
+          "text": "刘长老倒茶的手停了一瞬。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "……你在那儿还捡到了什么？"
+        },
+        {
+          "speaker": "stage",
+          "text": "林晚袖子里，是一截冰凉的断剑鞘，内侧刻着两个古字：月华。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "交出断剑鞘",
+          "effects": {
+            "affinity": {
+              "liu_zhanglao": 10
+            },
+            "route": "elder",
+            "loseItem": "断剑鞘"
+          }
+        },
+        {
+          "text": "说「什么也没捡到」",
+          "effects": {
+            "xinjing": -5
+          },
+          "after": [
+            {
+              "speaker": "liu_zhanglao",
+              "text": "（看了你很久）……那就好。晚儿，外门的日子清淡，可清淡是福气。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "你从没听长老叫过你「晚儿」。"
+            }
+          ]
+        }
+      ],
+      "end": {
+        "titleCard": "守山夜"
+      }
+    },
+    {
+      "id": "1-3",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "午。外门居所。门口围了一圈人，执法弟子正在把人往外赶。"
+        },
+        {
+          "speaker": "shen_qingwu",
+          "text": "都散了。走火入魔，没什么好看的。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "第二个了。沈师姐，赵师兄也是这么说的。"
+        },
+        {
+          "speaker": "shen_qingwu",
+          "text": "（压低声音）……你也看到月牙印了？"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "看到了。"
+        },
+        {
+          "speaker": "shen_qingwu",
+          "text": "执法堂让我三天内结案。我需要一个记性好、嘴又严的人。"
+        },
+        {
+          "speaker": "shen_qingwu",
+          "text": "守山弟子夜里到处走，最适合当眼睛。来不来？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "「来。不过我要看卷宗。」",
+          "effects": {
+            "affinity": {
+              "shen_qingwu": 8
+            }
+          }
+        },
+        {
+          "text": "「我只是守山的，别拖我下水。」",
+          "effects": {
+            "affinity": {
+              "shen_qingwu": -5
+            },
+            "note": "仍会被强制组队，对白更冷"
+          }
+        }
+      ],
+      "end": {
+        "unlockBranch": "shen_qingwu",
+        "clueHint": "两名受害者失忆前一夜，都去过藏书阁。"
+      }
+    },
+    {
+      "id": "1-4",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "藏书阁一楼。灰尘在光里浮着。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "宗门旧录，卷十七……少了三页。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "撕得很整齐，不是虫蛀。缺的这一年——三百年前，月华宗覆灭那年。"
+        },
+        {
+          "speaker": "stage",
+          "text": "青石镇。旧书摊。"
+        },
+        {
+          "speaker": "su_xiaohe",
+          "text": "林晚！你要的旧书我给你翻到了——摊主说是从一个外门执事手里收的，便宜得很。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "（翻开）……是抄本。卷十七，第三页。"
+        },
+        {
+          "speaker": "su_xiaohe",
+          "text": "你脸色好难看。是不是又没吃饭？桂花糕给你。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "告诉小禾实情",
+          "effects": {
+            "affinity": {
+              "su_xiaohe": 10
+            },
+            "flag": "su_knows"
+          }
+        },
+        {
+          "text": "「没事，就是困。」",
+          "effects": {
+            "xinjing": -3
+          }
+        }
+      ],
+      "end": {
+        "unlockBranch": "su_xiaohe",
+        "unlockExit": "shan_men",
+        "clue": "卖书的人是外门执事"
+      }
+    },
+    {
+      "id": "1-5",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "夜。守山哨。油灯。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "抄本背面还有字……「长生诀」？"
+        },
+        {
+          "speaker": "narrator",
+          "text": "你照着那几行口诀运气。小腹里像有一扇门，被人从里面轻轻推了一下。"
+        },
+        {
+          "speaker": "stage",
+          "text": "屏幕泛起银白色月光。境界：练气四层 → 练气六层。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "……六年没动过的修为，一夜就……"
+        },
+        {
+          "speaker": "stage",
+          "text": "远处，藏书阁二楼的窗，亮了一瞬。"
+        }
+      ],
+      "end": {
+        "item": "长生诀（残）",
+        "realmBoost": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "1-6",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "后山。灵泉。水面上浮着月亮。"
+        },
+        {
+          "speaker": "ye_guichen",
+          "text": "别紧张，我不咬人。我只是在这儿打坐——打了十年。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "十年？后山是宗门禁地。"
+        },
+        {
+          "speaker": "ye_guichen",
+          "text": "所以我很小心。（笑）你身上有月华气。很淡，但我闻得出来。"
+        },
+        {
+          "speaker": "ye_guichen",
+          "text": "十年前有个人救过我的命，让我在这儿等一把剑的主人。我等到了吗？"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "我不知道你在说什么。"
+        },
+        {
+          "speaker": "ye_guichen",
+          "text": "那就等你知道了，再来找我。山下那家古董摊，报我名字，打八折。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "「你等的人，叫什么？」",
+          "effects": {
+            "affinity": {
+              "ye_guichen": 5
+            },
+            "clue": "恩人自称姓林"
+          }
+        },
+        {
+          "text": "转身就走",
+          "effects": {
+            "affinity": {
+              "ye_guichen": -3
+            },
+            "xinjing": 3
+          }
+        }
+      ],
+      "end": {
+        "unlockBranch": "ye_guichen",
+        "unlockExit": "houshan_daokou"
+      }
+    },
+    {
+      "id": "1-7",
+      "variants": {
+        "fail": {
+          "lines": [
+            {
+              "speaker": "stage",
+              "text": "突破失败。四周的光一点点暗下去。"
+            },
+            {
+              "speaker": "stage",
+              "text": "心魔幻境：月下，一个穿月白长裙的女人，脸和林晚一模一样。"
+            },
+            {
+              "speaker": "mirror_woman",
+              "text": "你也想活下去吗？"
+            },
+            {
+              "speaker": "lin_wan",
+              "text": "……你是谁？"
+            },
+            {
+              "speaker": "mirror_woman",
+              "text": "我是你忘掉的那个人。"
+            },
+            {
+              "speaker": "stage",
+              "text": "她抬手，剑锋贴着自己的颈。月亮碎了。"
+            },
+            {
+              "speaker": "stage",
+              "text": "进入心魔剧情战（混乱状态）。战败不死档，只扣心境。"
+            }
+          ]
+        },
+        "success": {
+          "lines": [
+            {
+              "speaker": "stage",
+              "text": "突破成功：练气七层。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "可就在灵气归位的一瞬，你看见一个穿月白长裙的女人站在月下，背对着你。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "她没有回头。你却知道，她在哭。"
+            }
+          ]
+        }
+      },
+      "end": {
+        "memoryFragment": "镜中人"
+      }
+    },
+    {
+      "id": "1-8",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "后山深处。剑冢入口。千百把断剑插在土里，像一片铁做的坟。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "第三个受害者，最后被人看见是在这儿。"
+        },
+        {
+          "speaker": "stage",
+          "text": "林晚袖中的断剑鞘忽然发烫。冢中央，一截残剑在嗡鸣。"
+        },
+        {
+          "speaker": "stage",
+          "text": "剑鞘与残剑相合。银光冲天，又在一瞬间熄灭。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "……还没醒。"
+        },
+        {
+          "speaker": "stage",
+          "text": "剑冢最深处：一具骸骨，身上是青云宗长老的服制，手里攥着半块玉珏。"
+        }
+      ],
+      "companionLines": {
+        "shen_qingwu": [
+          {
+            "speaker": "shen_qingwu",
+            "text": "这服制……是二十年前的式样。我爹娘失踪那年，宗门换过一次长老服。"
+          }
+        ],
+        "su_xiaohe": [
+          {
+            "speaker": "su_xiaohe",
+            "text": "林晚，我们回去吧……不，我陪你看完。你别想甩下我。"
+          }
+        ],
+        "ye_guichen": [
+          {
+            "speaker": "ye_guichen",
+            "text": "（盯着那半块玉珏）……原来在这里。"
+          },
+          {
+            "speaker": "lin_wan",
+            "text": "你早就知道？"
+          },
+          {
+            "speaker": "ye_guichen",
+            "text": "我知道它在剑冢。我不知道它在一个死人手里。"
+          }
+        ],
+        "none": [
+          {
+            "speaker": "narrator",
+            "text": "你一个人站在剑冢里。风很大，没人替你挡。"
+          }
+        ]
+      },
+      "end": {
+        "item": "月华剑（未醒）",
+        "item2": "半块玉珏"
+      }
+    },
+    {
+      "id": "1-9",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "夜。藏书阁二楼。门开着。"
+        },
+        {
+          "speaker": "wen_xingzhi",
+          "text": "林晚？这么晚了，来借书？"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "温执事。丹房的凝神丹，是你换的吧。被你探望过的人，三天内都会失忆。"
+        },
+        {
+          "speaker": "wen_xingzhi",
+          "text": "（叹气）你记性真好。可惜，好记性最值钱。"
+        },
+        {
+          "speaker": "wen_xingzhi",
+          "text": "我只是在找一样东西。月华宗的遗物，藏在某个人的记忆里。我翻了三个人，都不是。"
+        },
+        {
+          "speaker": "wen_xingzhi",
+          "text": "……原来是你。"
+        },
+        {
+          "speaker": "stage",
+          "text": "Boss 战：温行之。"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "stage",
+          "text": "温行之倒在书架间，嘴角带血，却在笑。"
+        },
+        {
+          "speaker": "wen_xingzhi",
+          "text": "你以为……把你藏在外门的是谁？"
+        },
+        {
+          "speaker": "stage",
+          "text": "三道银光从他袖中飞出，各自落回赵砚、和另外两名弟子所在的方向。他们的记忆，回来了。"
+        }
+      ],
+      "end": {
+        "bossDefeated": "wen_xingzhi",
+        "realmCap": 9
+      }
+    },
+    {
+      "id": "1-10",
+      "lines": [
+        {
+          "speaker": "stage",
+          "text": "第十五日。夜。望月崖。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "来了。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "长老早知道是温行之。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "我知道有人在找。不知道是谁。……也不知道你会这么快找到。"
+        },
+        {
+          "speaker": "stage",
+          "text": "他递来一个小瓷瓶。里面是一颗筑基丹。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "练气九层，该突破了。"
+        },
+        {
+          "speaker": "lin_wan",
+          "text": "长老，我是谁？"
+        },
+        {
+          "speaker": "stage",
+          "text": "风停了很久。"
+        },
+        {
+          "speaker": "liu_zhanglao",
+          "text": "当年月华宗最后一位宗主，也姓林。"
+        }
+      ],
+      "end": {
+        "item": "筑基丹",
+        "chapterEnd": 1,
+        "titleCard": "第一章 · 守山夜 · 完"
+      }
+    }
+  ]
+}

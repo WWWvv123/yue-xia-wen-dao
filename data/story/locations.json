@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "map": "outer_sect",
+  "size": [
+    60,
+    45
+  ],
+  "tile": 32,
+  "locations": [
+    {
+      "id": "shoushan_shao",
+      "name": "守山哨",
+      "entry": [
+        50,
+        13
+      ],
+      "type": "interior",
+      "note": "开局出生点，休息/修炼/衣橱"
+    },
+    {
+      "id": "houshan_shijie",
+      "name": "后山石阶",
+      "entry": [
+        30,
+        8
+      ],
+      "type": "field",
+      "note": "夜巡路线，夜间遇敌"
+    },
+    {
+      "id": "zhanglao_yuan",
+      "name": "长老院",
+      "entry": [
+        8,
+        14
+      ],
+      "type": "interior",
+      "note": ""
+    },
+    {
+      "id": "cangshu_ge",
+      "name": "藏书阁",
+      "entry": [
+        28,
+        15
+      ],
+      "type": "interior",
+      "note": "二楼夜间上锁"
+    },
+    {
+      "id": "yanwu_ping",
+      "name": "演武坪",
+      "entry": [
+        29,
+        24
+      ],
+      "type": "plaza",
+      "note": ""
+    },
+    {
+      "id": "zhifa_tang",
+      "name": "执法堂",
+      "entry": [
+        49,
+        25
+      ],
+      "type": "interior",
+      "note": ""
+    },
+    {
+      "id": "dan_fang",
+      "name": "丹房",
+      "entry": [
+        9,
+        25
+      ],
+      "type": "interior",
+      "note": ""
+    },
+    {
+      "id": "shan_tang",
+      "name": "膳堂",
+      "entry": [
+        10,
+        34
+      ],
+      "type": "interior",
+      "note": ""
+    },
+    {
+      "id": "waimen_jusuo",
+      "name": "外门居所",
+      "entry": [
+        30,
+        34
+      ],
+      "type": "interior",
+      "note": "含屋顶(30,33)，衣橱"
+    },
+    {
+      "id": "shan_men",
+      "name": "山门",
+      "entry": [
+        30,
+        42
+      ],
+      "type": "exit",
+      "note": "通青石镇，1-4后开放"
+    },
+    {
+      "id": "houshan_daokou",
+      "name": "后山道口",
+      "entry": [
+        52,
+        4
+      ],
+      "type": "exit",
+      "note": "通后山，1-6后开放"
+    },
+    {
+      "id": "wangyue_ya",
+      "name": "望月崖",
+      "entry": [
+        6,
+        3
+      ],
+      "type": "field",
+      "note": "1-10"
+    }
+  ],
+  "lockedExitHint": "执事说山下最近不太平，先别下山。"
+}
