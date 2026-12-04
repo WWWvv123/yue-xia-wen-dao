@@ -5,6 +5,7 @@ import * as B from './battle-core.js';
 import { runBattleUI } from './battle-ui.js';
 import { findTriggerable, bossBattleOpts } from './battle-gate.js';
 import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
+import { isTouch, dpr, joy, initTouch } from './touch.js';
 
 const TS = 32, FEET = 24;                       // 一格 32px；脚底在格内 y+24
 const q = new URLSearchParams(location.search);
@@ -127,8 +128,8 @@ function showLine() {
   if (last && st.choices) {
     ch.style.display = 'flex'; ch.innerHTML = '';
     st.choices.forEach((c, i) => { const b = document.createElement('button'); b.textContent = `${i + 1}. ${c.text}`; b.onclick = (e) => { e.stopPropagation(); pickChoice(i); }; ch.appendChild(b); });
-    $('dlg-hint').textContent = '按 1 / 2 或点击选择';
-  } else { ch.style.display = 'none'; $('dlg-hint').textContent = last ? 'E / 空格 / 点击 结束' : 'E / 空格 / 点击 继续'; }
+    $('dlg-hint').textContent = isTouch() ? '点选项选择' : '按 1 / 2 或点击选择';
+  } else { ch.style.display = 'none'; $('dlg-hint').textContent = isTouch() ? (last ? '轻点 结束 ▾' : '轻点 继续 ▾') : (last ? 'E / 空格 / 点击 结束' : 'E / 空格 / 点击 继续'); }
 }
 function metaHtml(npc) {
   const id = npc.def.id, v = state.affection[id], st = stageOf(v);
@@ -320,8 +321,9 @@ class MapScene extends Phaser.Scene {
     });
     this.foxes = [];
     this.excl = this.add.text(0, 0, '！', { fontSize: '18px', color: '#ff5555', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(9600).setVisible(false);
-    this.cameras.main.setBounds(0, 0, W * TS, H * TS).setZoom(+(q.get('zoom') || 1.5)).startFollow(this.player.sprite, true, 0.15, 0.15);
+    this.cameras.main.setBounds(0, 0, W * TS, H * TS).setZoom(baseZoom() * dpr()).startFollow(this.player.sprite, true, 0.15, 0.15);
     this.cameras.main.roundPixels = true;
+    this.scale.on('resize', () => this.cameras.main.setZoom(baseZoom() * dpr()));
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,C,T,TAB,F,ONE,TWO');
     this.input.keyboard.addCapture('TAB,SPACE,UP,DOWN,LEFT,RIGHT');
     for (const k of ['E', 'SPACE', 'ENTER']) this.keys[k].on('down', () => this.onAction());
@@ -414,6 +416,7 @@ class MapScene extends Phaser.Scene {
     if (!battleOpen) { this.npcs.forEach((n) => this.moveNpc(n, dt)); this.updateFoxes(dt, time); }
     if (!uiBlocked()) { this.checkTriggers(time); this.checkNodes(); this.checkBump(time); this.checkTail(); }
     this.updatePrompt();
+    const ub = uiBlocked() || state.frozen; if (ub !== this.lastUb) { this.lastUb = ub; document.body.classList.toggle('ui-blocked', ub); window.dispatchEvent(new Event('yxwd:ui-blocked')); if (ub) document.body.classList.remove('menu-open'); }
     this.player.sprite.setPosition(this.player.x, this.player.y).setDepth(this.player.y);
     this.hudTick = (this.hudTick || 0) + dt; if (this.hudTick > 0.2) { this.hudTick = 0; refreshHud(); }
   }
@@ -421,6 +424,7 @@ class MapScene extends Phaser.Scene {
     const k = this.keys, pl = this.player; const sp = 5 * TS * dt;
     let vx = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0);
     let vy = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0);
+    if (joy.active) { vx = Math.max(-1, Math.min(1, vx + joy.x)); vy = Math.max(-1, Math.min(1, vy + joy.y)); }   // 触屏虚拟摇杆（模拟量，方向连续）
     let moving = false;
     if (vx || vy) {
       pl.path = []; this.marker.setVisible(false);
@@ -507,9 +511,13 @@ class MapScene extends Phaser.Scene {
   updatePrompt() {
     const pr = $('prompt'); if (uiBlocked()) { pr.style.display = 'none'; return; }
     const n = this.nearestNpc(52), t = this.nearestTrigger('interact', 1.5);
-    const el = n && n.def.romanceable && state.affection[n.def.id] >= loadout.heartsToFollow ? `（F ${n.follow ? '解散同行' : '邀请同行'}）` : '';
-    const msg = n ? `E 与「${n.def.name}」交谈 ${el}` : t ? `E 调查「${t.name}」` : '';
+    const tc = isTouch(), fk = tc ? '同行键' : 'F';
+    const el = n && n.def.romanceable && state.affection[n.def.id] >= loadout.heartsToFollow ? `（${fk} ${n.follow ? '解散同行' : '邀请同行'}）` : '';
+    const msg = n ? `${tc ? '' : 'E '}与「${n.def.name}」交谈 ${el}` : t ? `${tc ? '' : 'E '}调查「${t.name}」` : '';
     pr.textContent = msg; pr.style.display = msg ? 'block' : 'none';
+    document.body.classList.toggle('can-act', !!msg);
+    const nf = this.nearestNpc(96); document.body.classList.toggle('can-follow', !!(nf && nf.def.romanceable));
+    $('t-act-label').textContent = n ? '交谈' : t ? '调查' : '交互';
   }
   onAction() {
     if (dialogOpen) { if (!dlgState.choices) advanceDialog(); return; }
@@ -651,10 +659,32 @@ class MapScene extends Phaser.Scene {
 
 // ---------------- 启动 ----------------
 function skipPeriod() { state.t = S.nextPeriodStart(state.t); }
+// 自适应：画布按 devicePixelRatio 放大绘制（清晰），再用 scale.zoom=1/dpr 缩回 CSS 尺寸；窗口/旋转/地址栏变化时重算
+const gameSize = () => { const g = $('game'); return { w: Math.max(1, g.clientWidth || window.innerWidth), h: Math.max(1, g.clientHeight || window.innerHeight) }; };
+function baseZoom() {                       // 地图视野：手机竖屏放大一点，横屏/桌面 1.5
+  if (q.get('zoom')) return +q.get('zoom');
+  const { w, h } = gameSize(); return Math.min(w, h) < 700 && h > w ? 2 : 1.5;
+}
+const initSize = gameSize();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', backgroundColor: '#10131a', pixelArt: true, antialias: false,
-  scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight }, scene: MapScene,
+  scale: { mode: Phaser.Scale.NONE, width: Math.round(initSize.w * dpr()), height: Math.round(initSize.h * dpr()), zoom: 1 / dpr() }, scene: MapScene,
 });
+let fitT;
+function fit() {
+  const { w, h } = gameSize(), d = dpr();
+  game.scale.setZoom(1 / d); game.scale.resize(Math.round(w * d), Math.round(h * d));
+}
+const fitSoon = () => { fit(); clearTimeout(fitT); fitT = setTimeout(fit, 250); };      // orientationchange 时尺寸稍后才稳定
+window.addEventListener('resize', fitSoon); window.addEventListener('orientationchange', fitSoon);
+window.visualViewport?.addEventListener('resize', fitSoon);
+initTouch({
+  act: () => scene?.onAction(),
+  follow: () => !uiBlocked() && scene?.toggleFollow(),
+  wardrobe: () => wd.toggle(),
+  menu: () => { const o = document.body.classList.toggle('menu-open'); $('t-menu').setAttribute('aria-expanded', o); },
+});
+$('hudmenu').addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('#b-node')) document.body.classList.remove('menu-open'); });
 $('b-skip').onclick = () => !uiBlocked() && skipPeriod();
 $('b-day').onclick = () => { if (!uiBlocked()) state.t = day() * 1440 + 360; };
 $('b-weather').onclick = () => { state.weather = state.weather === 'rain' ? 'sunny' : 'rain'; scene.assignAll(false); refreshHud(); log('天气：' + (state.weather === 'rain' ? '雨' : '晴')); };
@@ -675,7 +705,7 @@ window.__yx = {
   npcPx() { return scene.npcs.filter((n) => n.visible).map((n) => [n.def.id, n.x, n.y]).concat([['player', scene.player.x, scene.player.y]]); },
   playerTile() { return [Math.floor(scene.player.x / TS), Math.floor(scene.player.y / TS)]; },
   foxes() { return scene.foxes.map((f) => [Math.floor(f.x / TS), Math.floor(f.y / TS)]); },
-  overview(on) { const c = scene.cameras.main; if (on) { c.stopFollow(); c.setZoom(Math.min(innerWidth / (W * TS), innerHeight / (H * TS))); c.centerOn(W * TS / 2, H * TS / 2); } else { c.setZoom(1.5); c.startFollow(scene.player.sprite, true, 0.15, 0.15); } },
+  overview(on) { const c = scene.cameras.main; if (on) { c.stopFollow(); const gs = gameSize(); c.setZoom(Math.min(gs.w / (W * TS), gs.h / (H * TS)) * dpr()); c.centerOn(W * TS / 2, H * TS / 2); } else { c.setZoom(baseZoom() * dpr()); c.startFollow(scene.player.sprite, true, 0.15, 0.15); } },
   setWeather(w) { state.weather = w; scene.assignAll(false); },
   talkTo(id) { scene.talk(scene.npcs.find((n) => n.def.id === id)); },
   advance() { advanceDialog(); }, openWardrobe() { wd.open(); }, closeWardrobe() { wd.close(); },

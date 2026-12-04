@@ -1,0 +1,139 @@
+/* 手机端适配（外门地图）。桌面默认样式在 index.html；这里的 body.touch 规则只在触屏/粗指针/小屏生效。 */
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+#game canvas { display: block; touch-action: none; }
+#hudmenu { display: contents; }
+#t-menu, #touch { display: none; }
+.scroll-ok { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ---------- 触屏 ---------- */
+body.touch {
+  position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  --sat: env(safe-area-inset-top, 0px); --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px);
+  font-size: 16px;
+}
+body.touch select, body.touch input { -webkit-user-select: auto; user-select: auto; }
+body.touch #game { height: 100%; height: 100dvh; }
+body.touch #log, body.touch #help { display: none; }
+
+/* 顶栏：只留时间/天气 + 菜单键；其余按钮收进菜单面板 */
+body.touch #hud { flex-wrap: nowrap; gap: 10px; font-size: 16px; padding: max(6px, var(--sat)) max(10px, var(--sar)) 6px max(10px, var(--sal)); }
+body.touch #hudtime, body.touch #hudweather { white-space: nowrap; }
+body.touch #hudweather .wl { display: none; }
+body.touch #clock { min-width: 0; }
+body.touch #t-menu {
+  display: block; margin-left: auto; min-width: 44px; min-height: 44px; padding: 4px 14px; font: inherit; font-size: 16px;
+  color: #ffe29a; background: #2b3a55; border: 1px solid #6b82b3; border-radius: 8px; cursor: pointer;
+}
+body.touch.menu-open #t-menu { background: #3d5380; }
+body.touch #hudmenu {
+  display: none; position: fixed; z-index: 30; left: max(8px, var(--sal)); right: max(8px, var(--sar));
+  top: calc(var(--sat) + 58px); max-height: calc(100dvh - var(--sat) - var(--sab) - 72px); overflow-y: auto;
+  grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; background: rgba(10, 14, 22, .96);
+  border: 1px solid #6b82b3; border-radius: 10px; touch-action: pan-y;
+}
+body.touch.menu-open #hudmenu { display: grid; }
+body.touch #hudmenu button, body.touch #hudmenu select { min-height: 48px; font-size: 16px; padding: 6px 10px; border-radius: 8px; }
+body.touch #hudmenu select { grid-column: 1 / 2; background: #2b3a55; color: #fff; border: 1px solid #4a5f88; min-width: 0; }
+body.touch #stats { grid-column: 1 / -1; order: -1; font-size: 14px; line-height: 1.6; }
+body.touch #toast { top: calc(var(--sat) + 62px); max-width: 92vw; font-size: 16px; text-align: center; }
+body.touch #sched {
+  top: calc(var(--sat) + 58px); left: max(8px, var(--sal)); right: max(8px, var(--sar)); width: auto; max-height: calc(100dvh - var(--sat) - var(--sab) - 80px);
+  overflow: auto; font-size: 14px; touch-action: pan-y pan-x;
+}
+body.touch #sched td { padding: 3px 6px; }
+body.touch #titlecard { font-size: 28px; letter-spacing: 8px; }
+
+/* 虚拟摇杆（左下）与操作键（右下） */
+body.touch #touch { display: block; position: absolute; inset: 0; z-index: 18; pointer-events: none; }
+body.touch.ui-blocked #touch { display: none; }
+#joy {
+  position: absolute; left: calc(max(16px, var(--sal)) + 6px); bottom: calc(max(16px, var(--sab)) + 6px);
+  width: 140px; height: 140px; border-radius: 50%; pointer-events: auto; touch-action: none;
+  background: rgba(255, 255, 255, .07); border: 2px solid rgba(255, 226, 154, .4);
+}
+#joy::before { content: ''; position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed rgba(255, 226, 154, .25); }
+#joy.on { background: rgba(255, 255, 255, .14); border-color: rgba(255, 226, 154, .8); }
+#joy-knob { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(255, 226, 154, .5); border: 2px solid #ffe29a; }
+#tact { position: absolute; right: calc(max(14px, var(--sar)) + 4px); bottom: calc(max(14px, var(--sab)) + 6px); width: 176px; height: 176px; }
+.tbtn { touch-action: none; }
+#tact .tbtn {
+  position: absolute; pointer-events: auto; padding: 0; font: inherit; font-weight: 700; color: #ffe29a; line-height: 1.1;
+  background: rgba(20, 26, 40, .78); border: 2px solid rgba(255, 226, 154, .6); border-radius: 50%; -webkit-user-select: none; user-select: none;
+}
+#tact .big { right: 0; bottom: 0; width: 96px; height: 96px; font-size: 20px; }
+#tact .small { width: 58px; height: 58px; font-size: 16px; }
+#t-wardrobe { right: 108px; bottom: 6px; }
+#t-follow { right: 6px; bottom: 108px; opacity: .45; }
+body.can-follow #t-follow { opacity: 1; }
+body.can-act #t-act { background: #b5793a; border-color: #ffd08a; color: #fff; box-shadow: 0 0 18px rgba(255, 208, 138, .8); }
+#tact .tbtn:active { transform: scale(.94); }
+body.touch #prompt { bottom: calc(max(16px, var(--sab)) + 176px); max-width: 88vw; font-size: 16px; padding: 6px 14px; text-align: center; }
+
+/* 对话：底部抽屉式，立绘站在对话框上方 */
+body.touch #dialog {
+  left: 0; right: 0; bottom: 0; transform: none; width: auto; height: auto; max-height: 60dvh; overflow: visible;
+  border-width: 2px 0 0 0; border-radius: 14px 14px 0 0;
+}
+body.touch #dialog .tx { position: relative; left: auto; right: auto; top: auto; bottom: auto; max-height: 60dvh; overflow-y: auto; touch-action: pan-y; padding: 12px max(16px, var(--sar)) calc(12px + var(--sab)) max(16px, var(--sal)); }
+body.touch #dlg-name { font-size: 18px; }
+body.touch #dlg-text { font-size: 17px; line-height: 1.7; min-height: 3.4em; flex: none; }
+body.touch #dlg-meta { font-size: 14px; min-height: 0; margin-top: 6px; line-height: 1.5; }
+body.touch #dlg-hint { font-size: 14px; margin-top: 6px; }
+body.touch #dlg-choices button { min-height: 48px; font-size: 16px; padding: 8px 12px; border-radius: 8px; }
+body.touch #dialog .pl, body.touch #dialog .pr { bottom: 100%; width: 150px; height: 150px; pointer-events: none; }
+body.touch #dialog .pl { left: max(4px, var(--sal)); } body.touch #dialog .pr { right: max(4px, var(--sar)); }
+body.touch #dlg-pl > div { transform: scale(.47); transform-origin: top center; }
+body.touch #npc-portrait { transform: scale(.62); transform-origin: bottom center; }
+body.touch #dialog .dim { opacity: .55; }
+
+/* 衣橱：全屏 */
+body.touch #wardrobe {
+  inset: 0; border: 0; border-radius: 0; font-size: 16px; touch-action: pan-y;
+  padding: calc(var(--sat) + 8px) max(12px, var(--sar)) calc(var(--sab) + 14px) max(12px, var(--sal));
+}
+body.touch #wardrobe h3 { font-size: 18px; margin: 0 56px 8px 0; min-height: 44px; display: flex; align-items: center; }
+body.touch #wd-close { position: fixed; right: max(10px, var(--sar)); top: calc(var(--sat) + 6px); min-height: 44px; min-width: 56px; z-index: 5; }
+body.touch #wardrobe button { min-height: 44px; min-width: 44px; padding: 6px 12px; font-size: 16px; border-radius: 8px; margin: 3px; }
+body.touch #wardrobe .row { flex-direction: column; gap: 10px; }
+body.touch #wd-doll { width: 100%; height: 280px; }
+body.touch #wd-doll > div { transform: scale(.48); transform-origin: top center; }
+body.touch #wardrobe .slot b { display: block; width: auto; margin-top: 6px; }
+body.touch #wd-stats { overflow-x: auto; touch-action: pan-x pan-y; }
+body.touch #wardrobe table { font-size: 14px; }
+
+/* 战斗：全屏，大按钮 */
+body.touch .bt-box {
+  width: 100vw; height: 100%; height: 100dvh; border: 0; border-radius: 0; gap: 8px;
+  padding: max(8px, var(--sat)) max(10px, var(--sar)) max(8px, var(--sab)) max(10px, var(--sal));
+}
+body.touch .bt-title { font-size: 18px; }
+body.touch .bt-card { min-width: 0; flex: 1 1 150px; padding: 6px 8px; font-size: 15px; }
+body.touch .bar { height: 17px; } body.touch .bar span { font-size: 12px; top: 0; }
+body.touch .bt-card small { font-size: 13px; }
+body.touch .bt-log { font-size: 16px; line-height: 1.55; min-height: 80px; touch-action: pan-y; }
+body.touch .bt-skills { gap: 8px; }
+body.touch .bt-skills button { min-height: 48px; min-width: 44px; font-size: 16px; padding: 8px 12px; border-radius: 8px; flex: 1 1 42%; }
+body.touch .bt-result { font-size: 16px; } body.touch .bt-result button { min-height: 48px; min-width: 88px; font-size: 16px; margin: 6px 0 0; }
+
+/* 横屏（矮屏）：布局更紧凑 */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch #hud { padding-top: max(4px, var(--sat)); padding-bottom: 4px; }
+  body.touch #prompt { bottom: calc(max(16px, var(--sab)) + 8px); left: 50%; }
+  body.touch #dialog { max-height: 72dvh; }
+  body.touch #dialog .tx { max-height: 72dvh; padding-top: 8px; }
+  body.touch #dialog .pl, body.touch #dialog .pr { height: 96px; width: 100px; }
+  body.touch #dlg-pl > div { transform: scale(.3); }
+  body.touch #npc-portrait { transform: scale(.4); }
+  body.touch #wardrobe .row { flex-direction: row; }
+  body.touch #wd-doll { width: 150px; flex: none; }
+  body.touch .bt-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 6px 10px; }
+  body.touch .bt-title { grid-column: 1 / -1; font-size: 16px; }
+  body.touch .bt-enemies { grid-column: 1; grid-row: 2; }
+  body.touch .bt-allies { grid-column: 1; grid-row: 3; align-content: start; }
+  body.touch .bt-log { grid-column: 2; grid-row: 2 / 4; min-height: 0; font-size: 15px; }
+  body.touch .bt-skills { grid-column: 1 / -1; grid-row: 4; min-height: 0; }
+  body.touch .bt-skills button { flex: 1 1 22%; min-height: 44px; padding: 4px 8px; }
+  body.touch .bt-result { grid-column: 1 / -1; grid-row: 5; }
+}

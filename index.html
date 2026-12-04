@@ -2,7 +2,11 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#fbeef3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#21121b" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>月下问道</title>
@@ -945,6 +949,48 @@
         font-size: 0.88rem;
         margin-top: 20px;
       }
+
+      /* ---------- 手机端适配 ---------- */
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+      body { touch-action: manipulation; overscroll-behavior-y: none; -webkit-touch-callout: none; }
+      .scene, .scene-text, .world-body, .panel-note, input, textarea { -webkit-touch-callout: default; }
+      button, .choice-btn, .map-entry, .petal { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      .wrap {
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 32px));
+      }
+
+      /* 外门地图入口 */
+      .map-entry {
+        display: flex; align-items: center; gap: 14px; min-height: 64px;
+        margin: 0 0 22px; padding: 12px 18px; text-decoration: none; color: var(--ink);
+        background: linear-gradient(135deg, var(--accent-soft) 0%, var(--btn-bg) 100%);
+        border: 1.5px solid var(--accent); border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(140, 20, 64, 0.12);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .map-entry:hover, .map-entry:focus-visible { box-shadow: 0 8px 22px rgba(140, 20, 64, 0.22); outline: none; transform: translateY(-1px); }
+      .map-entry:active { transform: scale(0.99); }
+      .map-entry-icon { flex: none; font-size: 1.9rem; line-height: 1; }
+      .map-entry-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.5; }
+      .map-entry-title { font-family: "Ma Shan Zheng", "Noto Serif SC", serif; font-size: 1.45rem; letter-spacing: 0.1em; color: var(--accent-strong); }
+      .map-entry-sub { font-size: 1rem; color: var(--ink-soft); }
+      .map-entry-go { margin-left: auto; flex: none; font-size: 1.6rem; color: var(--accent); }
+
+      @media (pointer: coarse), (max-width: 600px) {
+        .card { padding: 26px 18px 24px; }
+        .loc-chip, .score-chip, .world-body, .save-slot-meta, .save-msg, .panel-note, .stat-fx, .item-fx, .tl-meta,
+        .quest-desc, .time-strip, .cast-bio, .cast-person, .cast-alone, .foot-note, .pager-info, .slot-piece, .slot-head,
+        .save-btn, .save-mini, .pick-btn, .chip-btn, .pager-btn, .gift-btn, .pager-jump, .tl-link, .cast-scene, .look-cap, .doll-cap,
+        details.tale p, .end-extra p, .stars { font-size: 1rem; }
+        .choice-num, .choice-btn .gain, .worn-tag, .cast-label, .echo-label { font-size: 0.9rem; }
+        .save-btn, .save-mini, .pick-btn, .chip-btn, .pager-btn, .gift-btn, .pager-jump, .tl-link { min-height: 44px; min-width: 44px; }
+        .tl-link { display: inline-flex; align-items: center; }
+        .search-input { font-size: 1rem; min-height: 44px; }   /* 16px 以上，iOS 聚焦输入框时不会自动放大页面 */
+        .choice-btn { padding: 14px 16px; }
+      }
     </style>
   </head>
   <body>
@@ -975,6 +1021,14 @@
             <path d="M12 22C10 18 10 14 12 11C14 14 14 18 12 22Z" fill="var(--petal-deep)"/>
           </svg>
         </div>
+        <a class="map-entry" href="./map/" aria-label="进入外门地图">
+          <span class="map-entry-icon" aria-hidden="true">🏯</span>
+          <span class="map-entry-text">
+            <span class="map-entry-title">进入外门地图</span>
+            <span class="map-entry-sub">青云宗外门 · 昼夜日程 · 手机可玩</span>
+          </span>
+          <span class="map-entry-go" aria-hidden="true">›</span>
+        </a>
         <div id="stage"></div>
       </main>
 

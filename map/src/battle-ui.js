@@ -56,7 +56,7 @@ export function runBattleUI(b, { title = '战斗', realmName = (id) => id } = {}
     const msg = res.result === 'win' ? `胜利！修为 +${res.xp}${res.drops?.length ? '，获得 ' + res.drops.join('、') : ''}（${res.rounds} 回合，剩余气血 ${res.hpLeft}）`
       : res.result === 'flee' ? `逃跑成功。怪物 ${res.graceSec} 秒内不会再追。` : `战败……将在外门居所醒来，推进到下一个时段；灵石 −${Math.round(res.lingshiLoss * 100)}%，心境 ${res.xinjing}。`;
     const r = $('bt-result'); r.style.display = 'block'; r.className = 'bt-result ' + res.result;
-    r.innerHTML = `<div>${msg}</div><button id="bt-ok">继续 (空格)</button>`;
+    r.innerHTML = `<div>${msg}</div><button id="bt-ok">${document.body.classList.contains('touch') ? '继续' : '继续 (空格)'}</button>`;
     const go = () => { window.removeEventListener('keydown', onSpace); root.style.display = 'none'; root.innerHTML = ''; resolveFn({ res, battle: b }); };
     const onSpace = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go(); } };
     $('bt-ok').onclick = go; setTimeout(() => window.addEventListener('keydown', onSpace), 150);
