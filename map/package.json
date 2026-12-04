@@ -6,7 +6,8 @@
  "scripts": {
   "serve": "python3 -m http.server 8123",
   "gen": "python3 tools/gen_assets.py",
-  "test": "node tools/test_schedule.mjs",
+  "test": "node tools/test_schedule.mjs && node tools/test_battle.mjs && node tools/test_battle_gate.mjs && node tools/test_save.mjs && node tools/test_interiors.mjs",
+  "gen:interiors": "python3 tools/gen_interiors.py",
   "shoot": "node tools/shoot.mjs"
  },
  "keywords": [],
