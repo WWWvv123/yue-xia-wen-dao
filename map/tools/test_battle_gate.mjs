@@ -1,0 +1,18 @@
+import fs from 'fs'; import { checkTrigger, bossBattleOpts } from '../src/battle-gate.js';
+const ok = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+const p = process.argv[2] || new URL('../../data/story/chapter1_nodes.json', import.meta.url);
+const nodes = JSON.parse(fs.readFileSync(p)).nodes; const n19 = nodes.find((n) => n.id === '1-9');
+const before = ['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7'], all = [...before, '1-8'];
+const at = { tile: n19.trigger.tile };
+ok(checkTrigger(n19, { ...at, day: 13, period: 'night', done: all }).ok, '1-9：第 13 日夜、1-8 完成 → 触发');
+ok(!checkTrigger(n19, { ...at, day: 13, period: 'noon', done: all }).ok, '1-9：白天不触发');
+ok(!checkTrigger(n19, { ...at, day: 12, period: 'night', done: all }).ok, '1-9：第 12 日不触发');
+ok(!checkTrigger(n19, { ...at, day: 13, period: 'night', done: before }).ok, '1-9：缺 1-8 不触发');
+ok(!checkTrigger(n19, { tile: [5, 5], day: 13, period: 'night', done: all }).ok, '1-9：不在藏书阁二楼不触发');
+const e = checkTrigger(n19, { ...at, day: 6, period: 'night', done: ['1-1', '1-2'], flags: { wen_exposed: true } });
+ok(e.ok && e.early, '1-9：揭穿温行之后第 6 日夜提前触发');
+ok(!checkTrigger(n19, { ...at, day: 5, period: 'night', flags: { wen_exposed: true } }).ok, '1-9：揭穿也要第 6 日起');
+ok(!checkTrigger(n19, { ...at, day: 7, period: 'morning', flags: { wen_exposed: true } }).ok, '1-9：提前也只限夜晚');
+ok(!checkTrigger(n19, { ...at, day: 14, period: 'night', done: [...all, '1-9'] }).ok, '1-9：打过不再触发');
+const o = bossBattleOpts(n19, { ...at, day: 6, period: 'night', flags: { wen_exposed: true } });
+ok(o && o.monsterId === 'wen_xingzhi_boss' && o.earlyReveal === true, '首领战参数：wen_xingzhi_boss + earlyReveal');

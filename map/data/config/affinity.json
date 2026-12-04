@@ -1,0 +1,249 @@
+{
+  "version": 2,
+  "range": [
+    -300,
+    300
+  ],
+  "heartEvery": 60,
+  "stages": [
+    {
+      "min": -300,
+      "max": -61,
+      "name": "敌视"
+    },
+    {
+      "min": -60,
+      "max": 59,
+      "name": "陌生",
+      "hearts": 0
+    },
+    {
+      "min": 60,
+      "max": 119,
+      "name": "相识",
+      "hearts": 1
+    },
+    {
+      "min": 120,
+      "max": 179,
+      "name": "朋友",
+      "hearts": 2
+    },
+    {
+      "min": 180,
+      "max": 239,
+      "name": "知己",
+      "hearts": 3
+    },
+    {
+      "min": 240,
+      "max": 299,
+      "name": "至交",
+      "hearts": 4
+    },
+    {
+      "min": 300,
+      "max": 300,
+      "name": "道侣",
+      "hearts": 5,
+      "requiresStory": true,
+      "adultOnly": true
+    }
+  ],
+  "order": [
+    "关系",
+    "好感",
+    "性格"
+  ],
+  "dims": [
+    "清雅",
+    "华贵",
+    "飒爽",
+    "妩媚",
+    "素朴"
+  ],
+  "styles": [
+    "宗门",
+    "宴会",
+    "出行",
+    "夜行",
+    "居家"
+  ],
+  "formula": "base*(1+charm/100)*aesthetic*occasion*qi",
+  "charm": {
+    "dimsTotalDivisor": 5,
+    "realmBonus": {
+      "练气": 0,
+      "筑基": 10
+    },
+    "onePieceWeight": 2
+  },
+  "aesthetic": {
+    "likedDimsSum>=30": 1.3,
+    "likedDimsSum>=20": 1.1,
+    "dislikedStyle": 0.6,
+    "note": "likedDimsSum 为全身喜欢两维之和；连衣裙/连体泳装按 2 件计权重"
+  },
+  "occasion": {
+    "match": 1.15,
+    "none": 1.0
+  },
+  "qi": {
+    "same": 1.2,
+    "clash": 0.8,
+    "neutral": 1.0
+  },
+  "actions": {
+    "talk": 6,
+    "giftLiked": 15,
+    "giftNormal": 5,
+    "giftDisliked": -10,
+    "encounter": 4,
+    "scheduleTask": 20,
+    "storyRange": [
+      -60,
+      60
+    ]
+  },
+  "dailyCapPerNpc": 30,
+  "decay": {
+    "when": "chapterEnd",
+    "neutralBand": [
+      -60,
+      59
+    ],
+    "byHearts": {
+      "1": 15,
+      "2": 15,
+      "3": 10,
+      "4": 5,
+      "5": 5
+    }
+  },
+  "personalities": {
+    "重情": {
+      "decayMul": 0.5,
+      "offend": -20
+    },
+    "记仇": {
+      "decayMul": 1.0,
+      "offendMul": 2,
+      "negativeNoDecay": true
+    },
+    "利己": {
+      "decayMul": 1.5,
+      "expensiveGiftMul": 1.5,
+      "cheapGiftMul": 0.5,
+      "offend": -20
+    }
+  },
+  "npcs": [
+    {
+      "id": "shen_qingwu",
+      "name": "沈清梧",
+      "relation": "同门",
+      "personality": "重情",
+      "likes": [
+        "清雅",
+        "飒爽"
+      ],
+      "dislikes": "宴会",
+      "qi": "木",
+      "initial": 30,
+      "arcs": [
+        120,
+        180,
+        240
+      ]
+    },
+    {
+      "id": "su_xiaohe",
+      "name": "苏小禾",
+      "relation": "好友",
+      "personality": "重情",
+      "likes": [
+        "素朴",
+        "清雅"
+      ],
+      "dislikes": "夜行",
+      "qi": "水",
+      "initial": 90,
+      "arcs": [
+        120,
+        180,
+        240
+      ]
+    },
+    {
+      "id": "ye_guichen",
+      "name": "叶归尘",
+      "relation": "陌生",
+      "personality": "利己",
+      "likes": [
+        "华贵",
+        "妩媚"
+      ],
+      "dislikes": "宗门",
+      "qi": "太阴",
+      "initial": 0,
+      "arcs": [
+        120,
+        180,
+        240
+      ]
+    },
+    {
+      "id": "liu_zhanglao",
+      "name": "刘长老",
+      "relation": "师长",
+      "personality": "重情",
+      "likes": [
+        "素朴",
+        "清雅"
+      ],
+      "dislikes": "出行",
+      "qi": "土",
+      "initial": 60,
+      "romanceable": false
+    },
+    {
+      "id": "wen_xingzhi",
+      "name": "温行之",
+      "relation": "师长(伪装)",
+      "personality": "记仇",
+      "likes": [
+        "华贵",
+        "清雅"
+      ],
+      "dislikes": "夜行",
+      "qi": "血月",
+      "displayQi": "火",
+      "initial": 60,
+      "afterReveal": {
+        "relation": "仇人",
+        "affinity": -300
+      },
+      "trackingCaught": {
+        "affinity": -30,
+        "advanceBossDays": 1
+      }
+    }
+  ],
+  "outfitStyle": {
+    "countSlots": [
+      "上装",
+      "下装",
+      "连衣裙",
+      "外套",
+      "披风",
+      "内衣",
+      "泳装"
+    ],
+    "ignoreSlots": [
+      "鞋",
+      "饰品"
+    ],
+    "rule": "某风格标签在计入部件中权重占比 ≥ 50% 才算整身风格；讨厌判定只看整身风格",
+    "onePieceWeight": 2
+  }
+}
