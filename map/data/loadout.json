@@ -1,0 +1,7 @@
+{"_doc":"战斗配置（月下占位）：林晚开局配置与同伴配置。数值/公式全在 data/config/*.json 与 src/battle-core.js（小胡桃）。林晚练气3：武技1+灵技2。同伴境界取自 story/npcs.json 的 realm 字段。",
+ "player":{"realm":"lianqi3","xinfa":"yinqi","skills":["qingyun_sanci","jinfeng_jue","houtu_huti"],"weapon":{"id":"jian1"},"lingshi":100,"xinjing":50},
+ "companions":{
+  "shen_qingwu":{"realm":"lianqi8","skills":["qingyun_sanci","qingteng_fu"]},
+  "su_xiaohe":{"realm":"lianqi5","skills":["yuehua_huxin","qingxin_yin"]},
+  "ye_guichen":{"realm":"lianqi9","skills":["taiyin_ningpo","yueying_liuguang"]}},
+ "heartsToFollow":120}

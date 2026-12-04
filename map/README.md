@@ -75,3 +75,37 @@ python3 -m http.server 8123
 - 天气/满月只是数据开关（满月=每 15 日第 8 日，占位），没有视觉特效（夜间/雨天只有色调叠加）。
 - 野狐只有「看见→追→碰到→钩子」，无先手判定（偷袭/被偷袭），视野是圆形不是扇形。
 - 已用无头 Chrome（swiftshader）验证；未在手机/触屏上测。
+
+---
+
+## 迭代 2：剧情数据 / 战斗 UI / 碰撞
+
+**运行**（静态服务器根目录需能同时访问 `map/` 与 `data/story/`，即仓库根目录）：
+`cd <repo> && python3 -m http.server 8000` → `http://localhost:8000/map/index.html`
+
+### 剧情数据（`src/story.js` 适配层）
+- 启动时尝试读取 `../data/story/{npcs,chapter1_nodes,chapter1_dialogue}.json`（番番 `feat/story-ch1`，**不拷贝进本分支**）；任一缺失或解析失败 → 自动降级到 `map/data/fallback/` 与 `map/data/npcs.json`，状态栏显示「剧情:story / fallback」。降级模式下浏览器控制台会有 `../data/story/*` 的 404（预期，不是 bug）。
+- NPC id 与 `data/config/affinity.json` 一致（shen_qingwu / su_xiaohe / ye_guichen / liu_zhanglao / wen_xingzhi / zhao_yan）。story 的地点 id（如 `houshan_shijie`）经 `LOCMAP` 映射为地图 id；`when`（storyBetween/storyAfter/everyNDays/affinity）转换为 schedule.js 的条件。
+- 节点引擎：按 `chapter1_nodes.json` 顺序，走到节点地点的入口格触发；1-1 夜里走上 (30,8)；1-2 第 2 日早晨长老院。支持 choices/after/effects、`variants`（1-7 fail/success）、`companionLines`（1-8）。未知说话人 id 使用降级头像/名字；`lin_wan`/旁白使用分层衣橱立绘。
+- 1-1 结束后触发教学战（偷袭，山道野狐，`monsters.json: firstBattleAmbush`）。
+
+### 战斗（只做 UI/场景；规则全在小胡桃的 `src/battle-core.js`，未修改）
+- `src/battle-ui.js`：DOM 浮层，敌我卡片（气血/灵气条、状态）、技能按钮（含灵气消耗/冷却/五行）、战报、结算；快捷键 1–9 / F 逃跑 / 空格继续。
+- 先手：由接触方向决定——从怪物正面接触 = 玩家先手，从侧面/背后 = 被偷袭（`ambushed`），玩家主动撞上背对的怪 = 偷袭成功（`ambush`）。逃跑成功后怪物 3 秒内不追。
+- 战败：黑屏 → 外门居所 (30,34) 醒来，灵石 −10%、心境 −5，时间推进到下一时段；气血恢复比例按时段结算。
+- 怪物击败后该时段不再出现，下一夜重生。
+- 邀请同行：F 键（好感 ≥120 即 ≥2 心且可攻略者），同伴加入战斗（`data/loadout.json`）。
+
+### 碰撞
+NPC 与玩家、NPC 与 NPC 之间有简单的占位避让（等待 → 重新寻路 → 6 秒后穿过）。不是完整的群体寻路。
+
+### 测试
+- `node tools/test_schedule.mjs`（10 项）、`node tools/test_battle.mjs`（小胡桃，16 项）
+- `node tools/test_ui.mjs [URL] [前缀]`：无头 Chrome 端到端（剧情触发 → 教学战胜利/克制、逃跑、战败醒来、怪物重生、同伴参战、NPC 不穿人、温行之后墙路线、1-2 选项、控制台错误）。story 模式与降级模式均通过。截图见 `screens/10_*`–`22_*`。
+
+### 已知限制
+- 离屏节点（1-6 青石镇、1-8 剑冢）无地图实体，自动完成为占位，剧情只能通过调试下拉「播放节点」查看。
+- 1-9 Boss 在藏书阁二楼格触发，未强制要求夜间/第 6 日后；Boss 战的战前对白按 story 文本播放。
+- 教学战理论上可败（败则按战败流程）。
+- NPC 立绘是放大后的小精灵，不是正式立绘；衣橱立绘仅林晚。
+- 碰撞为近似实现；极端拥堵时 NPC 会在 6 秒后穿过。
