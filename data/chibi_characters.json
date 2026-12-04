@@ -1,13 +1,23 @@
 {
- "_doc": "7 位角色的 Q版/立绘 参数卡（全部成年人）。颜色为 RGB 数组。由 map/tools/gen_chibi.py 读取并生成 assets/sprites、assets/portraits。番番的人设卡到位后，只改这个文件再跑 `python3 map/tools/gen_chibi.py` 即可。字段：skin 肤色；hair{color,style,bangs,side}；face{kind f/m,eye 瞳色,mood,brow,wrinkles}；outfit{kind,top,skirt,coat,trousers,sash,collar,trim,cuff,boots,hem_y,hem_w,sleeve_wide,…}；acc[{t,color}] 配饰。age 为设定年龄。provenance: 林晚取自衣橱默认立绘（月白鹤氅/灰蓝上襦/浅樱裙）的取色；NPC 取自 map/data/npcs.json 的年龄/身份 + 剧情大纲人设，待人设卡替换。",
- "source": {
-  "linwan": "衣橱默认立绘取色（2026-12-04）",
-  "others": "剧情大纲人设 + 旧 32×40 小人配色（待番番人设卡）"
- },
+ "_doc": "7 位角色的 Q版/立绘 参数卡（全部成年人）。颜色为 RGB 数组。由 map/tools/gen_chibi.py 读取并生成 assets/sprites、assets/portraits；运行时对话也读 expressions（设定卡表情键→半身像差分）。字段：skin 肤色；hair{color,style,bangs,side,tail}；face{kind f/m,eye 瞳色,mood 默认表情,brow,wrinkles}；outfit{kind,top,skirt,coat,trousers,sash,collar,trim,cuff,boots,hem_y,hem_w,sleeve_wide…}；acc[{t,color}] 配饰；expressions{设定卡表情键: 渲染表情}。",
+ "source": "颜色/配饰/发型取自 角色设定卡 v1（origin/feat/story-cards ef4198b：docs/角色设定卡_v1.md、data/story/character_cards.json，PR #7）；hex 原值：林晚 发#1E2230 袍#6E8291/#2F3A44，赵砚 发#4A3426 袍#6E8291/#8C6A3E，沈清梧 发#14141A 袍#26364A/#B8C4CC，苏小禾 发#7A4E2E 褂#E8C792/#C0453A，叶归尘 发#3A3A40(+#DCDCE4) 袍#E6E8F0/#4B3A60，刘长老 发#C8C6C0 袍#6B5440/#3E5A4A，温行之 发#1A1820 袍#EFE6D4/#9C7B5A(反派#7A1E26)。林晚的粉花+耳坠是玩家侧要求的常驻配饰（立绘取色），不在设定卡内。",
+ "moods": [
+  "calm",
+  "soft",
+  "squint",
+  "stern",
+  "surprised",
+  "sad",
+  "smirk",
+  "blush",
+  "blank",
+  "villain"
+ ],
  "characters": {
   "linwan": {
    "name": "林晚",
    "age": 24,
+   "card": "lin_wan",
    "skin": [
     249,
     219,
@@ -15,66 +25,73 @@
    ],
    "hair": {
     "color": [
-     62,
-     64,
-     74
+     30,
+     34,
+     48
     ],
-    "style": "long_straight",
-    "bangs": "part"
+    "style": "low_ponytail",
+    "bangs": "part",
+    "side": 4
    },
    "face": {
     "kind": "f",
     "eye": [
-     132,
+     74,
      80,
-     84
+     96
     ],
     "mood": "calm"
    },
    "outfit": {
-    "kind": "layered",
+    "kind": "jinzhuang",
     "top": [
-     188,
-     200,
-     214
+     110,
+     130,
+     145
     ],
     "skirt": [
-     245,
-     205,
-     211
+     110,
+     130,
+     145
     ],
-    "coat": [
-     245,
-     240,
-     238
+    "trousers": [
+     47,
+     58,
+     68
     ],
     "sash": [
-     158,
-     172,
-     192
+     47,
+     58,
+     68
     ],
     "collar": [
-     236,
-     238,
-     245
-    ],
-    "sleeve_wide": 2.4,
-    "boots": [
-     238,
-     240,
-     248
-    ],
-    "legs": [
-     249,
-     219,
-     208
+     47,
+     58,
+     68
     ],
     "trim": [
-     236,
-     238,
-     245
+     47,
+     58,
+     68
     ],
-    "coat_hem": 68.5
+    "cuff": [
+     47,
+     58,
+     68
+    ],
+    "sleeve": [
+     110,
+     130,
+     145
+    ],
+    "hem_y": 60,
+    "hem_w": 9.4,
+    "boots": [
+     52,
+     50,
+     58
+    ],
+    "knot": false
    },
    "acc": [
     {
@@ -92,109 +109,253 @@
       150,
       178
      ]
+    },
+    {
+     "t": "bells",
+     "n": 1,
+     "color": [
+      222,
+      184,
+      90
+     ]
     }
    ],
+   "expressions": {
+    "neutral": "calm",
+    "smile": "smirk",
+    "annoyed": "stern",
+    "surprised": "surprised",
+    "sad": "sad",
+    "resolve": "stern",
+    "blush": "blush"
+   },
    "id": "linwan"
+  },
+  "zhao": {
+   "name": "赵砚",
+   "age": 27,
+   "card": "zhao_yan",
+   "skin": [
+    243,
+    213,
+    195
+   ],
+   "hair": {
+    "color": [
+     74,
+     52,
+     38
+    ],
+    "style": "short_topknot",
+    "bangs": "short",
+    "side": 1.5
+   },
+   "face": {
+    "kind": "m",
+    "eye": [
+     107,
+     74,
+     50
+    ],
+    "mood": "blank"
+   },
+   "outfit": {
+    "kind": "jinzhuang",
+    "top": [
+     110,
+     130,
+     145
+    ],
+    "skirt": [
+     110,
+     130,
+     145
+    ],
+    "trousers": [
+     58,
+     70,
+     80
+    ],
+    "sash": [
+     140,
+     106,
+     62
+    ],
+    "collar": [
+     220,
+     224,
+     230
+    ],
+    "trim": [
+     220,
+     224,
+     230
+    ],
+    "cuff": [
+     140,
+     106,
+     62
+    ],
+    "sleeve": [
+     110,
+     130,
+     145
+    ],
+    "hem_y": 60,
+    "hem_w": 9.8,
+    "boots": [
+     52,
+     48,
+     58
+    ]
+   },
+   "acc": [
+    {
+     "t": "cape",
+     "color": [
+      140,
+      106,
+      62
+     ]
+    },
+    {
+     "t": "bells",
+     "n": 4,
+     "color": [
+      222,
+      184,
+      90
+     ]
+    }
+   ],
+   "expressions": {
+    "neutral": "blank",
+    "smile": "soft",
+    "confused": "sad",
+    "scared": "surprised",
+    "relieved": "soft"
+   },
+   "id": "zhao"
   },
   "shen": {
    "name": "沈清梧",
    "age": 26,
+   "card": "shen_qingwu",
    "skin": [
-    246,
-    216,
-    200
+    249,
+    219,
+    208
    ],
    "hair": {
     "color": [
-     44,
-     52,
-     72
+     20,
+     20,
+     26
     ],
     "style": "high_ponytail",
-    "bangs": "swept"
+    "bangs": "none",
+    "side": 2,
+    "tail": 26
    },
    "face": {
     "kind": "f",
     "eye": [
-     64,
-     76,
-     98
+     32,
+     32,
+     40
     ],
     "mood": "calm"
    },
    "outfit": {
     "kind": "jinzhuang",
     "top": [
-     60,
-     98,
-     90
+     38,
+     54,
+     74
     ],
     "skirt": [
-     60,
-     98,
-     90
+     38,
+     54,
+     74
     ],
     "trousers": [
-     44,
-     58,
-     66
+     28,
+     39,
+     51
     ],
     "sash": [
-     196,
-     62,
-     72
+     28,
+     39,
+     51
     ],
     "collar": [
-     222,
-     224,
-     206
+     184,
+     196,
+     204
     ],
     "trim": [
-     222,
-     224,
-     206
-    ],
-    "hem_y": 62.5,
-    "hem_w": 9.6,
-    "boots": [
-     48,
-     44,
-     56
+     184,
+     196,
+     204
     ],
     "cuff": [
-     206,
-     208,
-     190
+     184,
+     196,
+     204
     ],
     "sleeve": [
-     60,
-     98,
-     90
+     38,
+     54,
+     74
+    ],
+    "hem_y": 62,
+    "hem_w": 9.6,
+    "boots": [
+     40,
+     40,
+     48
     ]
    },
    "acc": [
     {
-     "t": "hair_tie",
+     "t": "crown",
      "color": [
-      200,
-      56,
-      70
+      184,
+      196,
+      204
      ]
     },
     {
-     "t": "sword",
+     "t": "token",
      "color": [
-      64,
-      66,
-      88
+      184,
+      196,
+      204
+     ]
+    },
+    {
+     "t": "umbrella",
+     "color": [
+      47,
+      90,
+      68
      ]
     }
    ],
+   "expressions": {
+    "neutral": "calm",
+    "stern": "stern",
+    "smile": "soft",
+    "flustered": "blush",
+    "worried": "sad",
+    "angry": "stern"
+   },
    "id": "shen"
   },
   "su": {
    "name": "苏小禾",
    "age": 23,
+   "card": "su_xiaohe",
    "skin": [
     250,
     222,
@@ -202,56 +363,62 @@
    ],
    "hair": {
     "color": [
-     142,
-     88,
-     58
+     122,
+     78,
+     46
     ],
-    "style": "side_bun",
-    "bangs": "part"
+    "style": "short_braids",
+    "bangs": "part",
+    "side": 5
    },
    "face": {
     "kind": "f",
     "eye": [
-     112,
-     72,
-     52
+     176,
+     122,
+     58
     ],
     "mood": "soft"
    },
    "outfit": {
     "kind": "apron",
     "top": [
-     238,
-     174,
-     122
+     232,
+     199,
+     146
     ],
     "skirt": [
-     222,
-     150,
-     108
+     217,
+     176,
+     112
     ],
     "apron": [
-     252,
      248,
-     238
+     240,
+     226
     ],
     "sash": [
-     190,
-     112,
-     78
+     192,
+     69,
+     58
     ],
     "collar": [
      255,
-     242,
-     206
+     244,
+     216
     ],
     "trim": [
      255,
-     242,
-     206
+     244,
+     216
     ],
-    "hem_y": 67,
-    "hem_w": 10.6,
+    "cuff": [
+     255,
+     244,
+     216
+    ],
+    "hem_y": 66,
+    "hem_w": 10.4,
     "boots": [
      116,
      88,
@@ -262,46 +429,58 @@
      244,
      236
     ],
-    "cuff": [
-     255,
-     242,
-     206
-    ],
     "knot": true
    },
    "acc": [
     {
-     "t": "headband",
+     "t": "bag",
      "color": [
-      138,
-      204,
-      182
+      170,
+      118,
+      70
+     ]
+    },
+    {
+     "t": "pen",
+     "color": [
+      60,
+      44,
+      40
      ]
     },
     {
      "t": "earring",
      "color": [
-      255,
-      236,
-      200
+      192,
+      69,
+      58
      ]
     }
    ],
+   "expressions": {
+    "neutral": "soft",
+    "grin": "squint",
+    "pout": "blush",
+    "gossip": "smirk",
+    "worried": "sad",
+    "teary": "sad"
+   },
    "id": "su"
   },
   "ye": {
    "name": "叶归尘",
    "age": 34,
+   "card": "ye_guichen",
    "skin": [
-    244,
-    214,
-    196
+    243,
+    213,
+    195
    ],
    "hair": {
     "color": [
-     60,
-     42,
-     66
+     58,
+     58,
+     64
     ],
     "style": "halfup_long",
     "bangs": "swept",
@@ -310,70 +489,106 @@
    "face": {
     "kind": "m",
     "eye": [
-     92,
-     62,
-     96
-    ],
-    "mood": "smile"
-   },
-   "outfit": {
-    "kind": "robe",
-    "top": [
-     114,
-     74,
+     138,
+     126,
      154
     ],
+    "mood": "squint"
+   },
+   "outfit": {
+    "kind": "layered",
+    "top": [
+     75,
+     58,
+     96
+    ],
+    "skirt": [
+     75,
+     58,
+     96
+    ],
+    "coat": [
+     230,
+     232,
+     240
+    ],
     "sash": [
-     236,
-     198,
-     92
+     75,
+     58,
+     96
     ],
     "collar": [
-     240,
-     204,
-     100
+     75,
+     58,
+     96
     ],
     "trim": [
-     240,
+     75,
+     58,
+     96
+    ],
+    "cuff": [
+     200,
      204,
-     100
+     220
     ],
     "sleeve_wide": 2.4,
-    "cuff": [
-     240,
-     204,
-     100
-    ],
     "boots": [
-     56,
-     42,
-     66
+     60,
+     50,
+     76
     ],
-    "hem_w": 11.6
+    "coat_hem": 69,
+    "hem_w": 11.4,
+    "legs": [
+     60,
+     50,
+     76
+    ]
    },
    "acc": [
     {
-     "t": "jade_guan",
+     "t": "strand",
      "color": [
-      236,
-      198,
-      92
+      220,
+      220,
+      228
+     ]
+    },
+    {
+     "t": "fan",
+     "color": [
+      245,
+      242,
+      235
      ]
     },
     {
      "t": "pendant",
      "color": [
-      170,
       214,
-      196
-     ]
+      228,
+      214
+     ],
+     "shape": "crescent"
+    },
+    {
+     "t": "red_thread"
     }
    ],
+   "expressions": {
+    "neutral": "squint",
+    "smirk": "smirk",
+    "serious": "calm",
+    "teasing": "smirk",
+    "melancholy": "sad"
+   },
    "id": "ye"
   },
   "liu": {
    "name": "刘长老",
    "age": 62,
+   "card": "liu_zhanglao",
    "skin": [
     236,
     206,
@@ -381,9 +596,9 @@
    ],
    "hair": {
     "color": [
-     236,
-     236,
-     242
+     200,
+     198,
+     192
     ],
     "style": "daoji",
     "bangs": "none",
@@ -392,50 +607,50 @@
    "face": {
     "kind": "m",
     "eye": [
-     84,
-     74,
-     66
+     140,
+     122,
+     80
     ],
     "mood": "calm",
     "brow": [
-     230,
-     230,
-     236
+     216,
+     214,
+     208
     ],
     "wrinkles": true
    },
    "outfit": {
     "kind": "robe",
     "top": [
-     140,
-     114,
-     84
+     107,
+     84,
+     64
     ],
     "sash": [
-     98,
-     76,
-     56
+     62,
+     90,
+     74
     ],
     "collar": [
-     204,
-     184,
-     124
+     62,
+     90,
+     74
     ],
     "trim": [
-     204,
-     184,
-     124
+     62,
+     90,
+     74
     ],
     "sleeve_wide": 2.0,
     "cuff": [
-     204,
-     184,
-     124
+     62,
+     90,
+     74
     ],
     "boots": [
-     80,
-     64,
-     52
+     70,
+     56,
+     48
     ],
     "hem_w": 11.4
    },
@@ -443,36 +658,65 @@
     {
      "t": "beard",
      "color": [
-      242,
-      242,
-      246
+      200,
+      198,
+      192
      ],
      "len": 8
     },
     {
-     "t": "staff",
+     "t": "pin",
+     "color": [
+      150,
+      100,
+      60
+     ],
+     "tassel": [
+      150,
+      100,
+      60
+     ]
+    },
+    {
+     "t": "teacup",
      "color": [
       128,
-      92,
-      62
+      70,
+      78
+     ]
+    },
+    {
+     "t": "ledger",
+     "color": [
+      120,
+      84,
+      60
      ]
     }
    ],
+   "expressions": {
+    "neutral": "calm",
+    "smile": "squint",
+    "grave": "stern",
+    "sigh": "sad",
+    "tender": "soft"
+   },
    "id": "liu"
   },
   "wen": {
    "name": "温行之",
    "age": 41,
+   "card": "wen_xingzhi",
    "skin": [
-    242,
-    212,
-    194
+    243,
+    213,
+    195
    ],
    "hair": {
     "color": [
-     46,
-     46,
-     58
+     26,
+     24,
+     32
     ],
     "style": "guan",
     "bangs": "none",
@@ -481,46 +725,52 @@
    "face": {
     "kind": "m",
     "eye": [
-     62,
-     66,
-     74
+     42,
+     38,
+     48
     ],
-    "mood": "soft"
+    "mood": "soft",
+    "droop": true
    },
    "outfit": {
     "kind": "robe",
     "top": [
-     100,
-     114,
-     134
+     239,
+     230,
+     212
     ],
     "sash": [
-     66,
-     76,
-     92
+     156,
+     123,
+     90
     ],
     "collar": [
-     190,
-     180,
-     130
+     156,
+     123,
+     90
     ],
     "trim": [
-     190,
-     180,
-     130
+     156,
+     123,
+     90
     ],
     "sleeve_wide": 1.2,
     "cuff": [
-     190,
-     180,
-     130
+     156,
+     123,
+     90
     ],
     "boots": [
-     54,
-     56,
-     66
+     80,
+     64,
+     52
     ],
-    "hem_w": 10.8
+    "hem_w": 10.8,
+    "villain": [
+     122,
+     30,
+     38
+    ]
    },
    "acc": [
     {
@@ -534,118 +784,28 @@
     {
      "t": "goatee",
      "color": [
-      52,
-      50,
-      62
+      26,
+      24,
+      32
      ]
     },
     {
-     "t": "pendant",
+     "t": "pill_case",
      "color": [
-      160,
-      208,
-      190
-     ]
-    },
-    {
-     "t": "gourd",
-     "color": [
-      214,
-      144,
-      74
+      120,
+      70,
+      52
      ]
     }
    ],
+   "expressions": {
+    "neutral": "soft",
+    "kind": "squint",
+    "concerned": "sad",
+    "cold": "stern",
+    "villain": "villain"
+   },
    "id": "wen"
-  },
-  "zhao": {
-   "name": "赵砚",
-   "age": 28,
-   "skin": [
-    244,
-    214,
-    196
-   ],
-   "hair": {
-    "color": [
-     64,
-     52,
-     44
-    ],
-    "style": "short_tail",
-    "bangs": "short",
-    "side": 1.5
-   },
-   "face": {
-    "kind": "m",
-    "eye": [
-     66,
-     54,
-     52
-    ],
-    "mood": "blank"
-   },
-   "outfit": {
-    "kind": "jinzhuang",
-    "top": [
-     152,
-     156,
-     178
-    ],
-    "skirt": [
-     152,
-     156,
-     178
-    ],
-    "trousers": [
-     92,
-     94,
-     112
-    ],
-    "sash": [
-     112,
-     90,
-     70
-    ],
-    "collar": [
-     224,
-     226,
-     236
-    ],
-    "trim": [
-     224,
-     226,
-     236
-    ],
-    "hem_y": 62.5,
-    "hem_w": 9.8,
-    "boots": [
-     52,
-     48,
-     58
-    ],
-    "cuff": [
-     112,
-     90,
-     70
-    ],
-    "sleeve": [
-     152,
-     156,
-     178
-    ]
-   },
-   "acc": [
-    {
-     "t": "sword",
-     "color": [
-      80,
-      82,
-      100
-     ]
-    }
-   ],
-   "id": "zhao"
   }
  }
 }

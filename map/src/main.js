@@ -6,7 +6,7 @@ import { runBattleUI } from './battle-ui.js';
 import { findTriggerable, bossBattleOpts } from './battle-gate.js';
 import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
 import { Appearance } from './appearance.js';
-import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust } from './chibi.js';
+import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust, loadChibiChars, moodOf } from './chibi.js';
 import { createHairPicker } from './hair-picker.js';
 
 const TS = 32, FEET = 24;                       // 一格 32px；脚底在格内 y+24
@@ -31,6 +31,7 @@ const warns = [];
 const npcData = useStory ? adaptNpcs(sNpcs, npcLocal, nodesData.nodes, (w) => warns.push(w)) : npcLocal;
 const battleCfg = { realms: realmsCfg, elements: elementsCfg, skills: skillsCfg, weapons: weaponsCfg, monsters: mons };
 const wardrobe = await Wardrobe.load();
+const chibiChars = await loadChibiChars();       // 7 位角色参数卡 + 表情键映射
 const appearance = await Appearance.load();       // 发型/发色（data/hair.json；localStorage: yxwd.appearance）
 for (const n of npcData.npcs) {
   const a = aff.npcs.find((x) => x.id === n.id);
@@ -103,12 +104,18 @@ const uiBlocked = () => dialogOpen || battleOpen || $('wardrobe').style.display 
 let dialogOpen = false, battleOpen = false, dlgState = null;
 const npcByDef = (id) => scene?.npcs.find((n) => n.def.id === id);
 // 对话半身像（Q版）：说话人显示自己的脸。NPC=assets/portraits/bust_*.png；林晚=按发型/发色合成
-const npcPortrait = (sprite, filter) => { $('npc-portrait').style.cssText = npcBustCss(sprite, filter); };
-appearance.onChange(() => { if (dialogOpen) mountLinBust(appearance, $('dlg-pl')); });
+const npcPortrait = (sprite, filter, mood) => { $('npc-portrait').style.cssText = npcBustCss(sprite, filter, mood); };
+let linMood = null, exprOn = false;
+appearance.onChange(() => { if (dialogOpen) mountLinBust(appearance, $('dlg-pl'), linMood); });
+// 表情差分：设定卡表情键 → 半身像（剧情行 expr 字段；调试：__yx.setExpr('lin_wan'|npc sprite, key)）
+function setBustExpr(who, key) {
+  if (who === 'lin_wan' || who === 'linwan') { linMood = moodOf(chibiChars, 'linwan', key); mountLinBust(appearance, $('dlg-pl'), linMood); }
+  else { const sp = who; npcPortrait(sp, undefined, moodOf(chibiChars, sp, key)); }
+}
 function openDialog(lines, npc, opts = {}) {
   dialogOpen = true; dlgState = { lines, i: 0, npc, choices: opts.choices || null, onEnd: opts.onEnd, meta: opts.meta !== false && !!npc, cur: npc };
   $('dialog').style.display = 'block'; $('dlg-choices').style.display = 'none';
-  mountLinBust(appearance, $('dlg-pl'));
+  linMood = null; exprOn = false; mountLinBust(appearance, $('dlg-pl'));
   $('dlg-pr').style.display = npc ? 'flex' : 'none'; if (npc) npcPortrait(npc.def.sprite);
   showLine();
 }
@@ -121,6 +128,10 @@ function showLine() {
     else if (l.sp === 'mirror_woman') { st.cur = { def: { name: l.s, sprite: 'linwan' } }; $('dlg-pr').style.display = 'flex'; npcPortrait('linwan', 'invert(1) hue-rotate(200deg) opacity(.85)'); }
   }
   $('dlg-name').textContent = l.s || ''; $('dlg-text').textContent = l.t;
+  if (l.expr || exprOn) {      // 表情差分（可选字段 expr）：说话人换表情，另一方/无 expr 的行回到默认表情
+    exprOn = !!l.expr; const isLin = l.sp === 'lin_wan' || l.s === '林晚', sp = st.cur && st.cur.def && st.cur.def.sprite;
+    setBustExpr('lin_wan', isLin ? l.expr : null); if (sp && l.sp !== 'mirror_woman') setBustExpr(sp, isLin ? null : l.expr);
+  }
   $('dlg-text').style.fontStyle = l.sp === 'stage' ? 'italic' : 'normal'; $('dlg-text').style.color = l.sp === 'stage' ? '#b9c3de' : '#fff';
   const spk = l.sp === 'lin_wan' || l.s === '林晚';
   $('dlg-pl').classList.toggle('dim', !spk); $('dlg-pr').classList.toggle('dim', spk || !st.cur || l.s !== st.cur.def.name);
@@ -250,6 +261,7 @@ const wd = {
 };
 $('wd-close').onclick = () => wd.close();
 const hp = createHairPicker(appearance, { canOpen: () => !(dialogOpen || battleOpen) });
+window.openHairPicker = () => hp.open();      // 供房间内「衣柜」交互点调用（feat/interiors）：打开发型面板；外观只读写 localStorage yxwd.appearance
 $('b-hair').onclick = () => hp.toggle();
 
 // ---------------- 战斗（界面 + 与地图的衔接；规则全部在 battle-core.js）----------------
@@ -686,7 +698,7 @@ window.__yx = {
   talkTo(id) { scene.talk(scene.npcs.find((n) => n.def.id === id)); },
   advance() { advanceDialog(); }, openWardrobe() { wd.open(); }, closeWardrobe() { wd.close(); },
   freeze(v) { state.frozen = v; },
-  appearance: () => ({ ...appearance.state }), setHair(style, color) { appearance.set({ hairStyle: style, hairColor: color }); }, openHair() { hp.open(); }, closeHair() { hp.close(); },
+  A: appearance, appearance: () => ({ ...appearance.state }), setHair(style, color, tips) { appearance.set({ hairStyle: style, hairColor: color, ...(tips !== undefined ? { hairTips: tips } : {}) }); }, setExpr: setBustExpr, chibiChars, openHair() { hp.open(); }, closeHair() { hp.close(); },
   playNode(id, opts) { playScene(nodes.find((n) => n.id === id), opts); },
   startFight(o) { return startBattle(o); },
   contactFox(i = 0, fs) { scene.contact(scene.foxes[i], fs); },

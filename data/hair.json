@@ -1,10 +1,11 @@
 {
- "_doc": "发型/发色共享数据（月下问道）。发型与发色分开选：styles 给出每种发型的「后发(back，在身体后面)/前发(front，在脸上面)」两层发片，colors 是染色色表。发片是灰度图，运行时『灰度×色相』（multiply）染色，和衣橱 _dye 同一思路。files 的路径相对于各前端自己的素材根（地图：map/assets/）。选择保存在 localStorage 的 storageKey，值为 {v:1, hairStyle, hairColor}，地图小人/对话半身像与衣橱立绘读同一个 key。",
+ "_doc": "发型/发色共享数据（月下问道）。发型与发色分开选：styles 给出每种发型的「后发(back，在身体后面)/前发(front，在脸上面)」两层发片，colors 是染色色表。发片是灰度图，运行时『灰度×色相』（multiply）染色，和衣橱 _dye 同一思路。files 的路径相对于各前端自己的素材根（地图：map/assets/）。选择保存在 localStorage 的 storageKey，值为 {v:1, hairStyle, hairColor, hairTips}（hairTips 为空或 \"silver\"），地图小人/对话半身像与衣橱立绘读同一个 key。",
  "version": 1,
  "storageKey": "yxwd.appearance",
  "default": {
-  "hairStyle": "long_straight",
-  "hairColor": "wuhei"
+  "hairStyle": "low_ponytail",
+  "hairColor": "moheilan",
+  "hairTips": ""
  },
  "tintBaseGray": 225,
  "layers": [
@@ -17,7 +18,7 @@
   {
    "id": "long_straight",
    "name": "长直",
-   "desc": "及腰长直发，中分刘海，温婉利落（林晚默认）",
+   "desc": "及腰长直发，中分刘海，温婉利落",
    "chibi": {
     "back": "chibi/hair/long_straight_back.png",
     "front": "chibi/hair/long_straight_front.png"
@@ -121,9 +122,51 @@
     "front": null,
     "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
    }
+  },
+  {
+   "id": "low_ponytail",
+   "name": "低马尾",
+   "desc": "发绳束在颈后的低马尾，额前碎刘海，左侧留一缕鬓发（设定卡：林晚默认）",
+   "chibi": {
+    "back": "chibi/hair/low_ponytail_back.png",
+    "front": "chibi/hair/low_ponytail_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/low_ponytail_back.png",
+    "front": "portraits/hair/low_ponytail_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
+  },
+  {
+   "id": "half_loose",
+   "name": "半披发",
+   "desc": "上半头发挽成木簪小发髻，其余披在背后（设定卡：林晚居家/宴会）",
+   "chibi": {
+    "back": "chibi/hair/half_loose_back.png",
+    "front": "chibi/hair/half_loose_front.png"
+   },
+   "bust": {
+    "back": "portraits/hair/half_loose_back.png",
+    "front": "portraits/hair/half_loose_front.png"
+   },
+   "doll": {
+    "back": null,
+    "front": null,
+    "_note": "全身衣橱立绘的前/后发图层，待 feat/nikki-layered 衣橱接入（560×1120 同画布）"
+   }
   }
  ],
  "colors": [
+  {
+   "id": "moheilan",
+   "name": "墨黑蓝调",
+   "hex": "#1E2230",
+   "group": "natural"
+  },
   {
    "id": "wuhei",
    "name": "乌黑",
@@ -282,6 +325,28 @@
   "size": [
    256,
    256
-  ]
+  ],
+  "bodyMoods": {
+   "blush": "portraits/linwan_body_blush.png",
+   "sad": "portraits/linwan_body_sad.png",
+   "smirk": "portraits/linwan_body_smirk.png",
+   "stern": "portraits/linwan_body_stern.png",
+   "surprised": "portraits/linwan_body_surprised.png"
+  },
+  "_note": "bodyMoods: 林晚半身像表情差分（设定卡表情键 → 渲染表情，见 data/chibi_characters.json 的 expressions）；缺省(calm)用 body"
+ },
+ "tips": [
+  {
+   "id": "silver",
+   "name": "银发梢",
+   "desc": "太阴觉醒后发梢泛银白（设定卡 moon 变体 #C9D3E6）；是发色的附加选项，不是发型",
+   "hex": "#C9D3E6"
+  }
+ ],
+ "tipsFade": {
+  "chibiFromY": 38,
+  "chibiFade": 4,
+  "bustFromY": 200,
+  "bustFade": 20
  }
 }

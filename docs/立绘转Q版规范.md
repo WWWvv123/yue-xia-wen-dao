@@ -25,7 +25,7 @@
 
 | 角色 | 年龄 | 发型 | 发色 | 衣服主色 | 款式 | 发饰/配饰 | 表情 |
 |---|---|---|---|---|---|---|---|
-| 林晚 | 24 | 长直 | `#3E404A` | `#BCC8D6` / `#F5CDD3` / 外袍 `#F5F0EE` | 月白鹤氅 + 灰蓝上襦 + 浅樱长裙 | 粉花、耳坠 | calm |
+| 林晚 | 24 | 低马尾（设定卡默认） | `#1E2230` | 青灰外门弟子袍 `#6E8291` + 束腰/长裤 `#2F3A44` | 粉花、耳坠（玩家侧常驻）、腰间巡夜铃 | calm |
 | 沈清梧 | 26 | 高马尾 | `#2C3448` | `#3C625A` | 劲装（束腰 + 长裤 + 靴） | 发绳、佩剑 | calm |
 | 苏小禾 | 23 | 侧低髻 | `#8E583A` | `#EEAE7A` / `#DE966C` | 短襦 + 围裙 | 发带、耳坠 | soft |
 | 叶归尘 | 34 | 半束长发 | `#3C2A42` | `#724A9A` | 宽袖长袍 | 玉冠、玉佩 | smile |
@@ -33,7 +33,7 @@
 | 温行之 | 41 | 玉冠束发 | `#2E2E3A` | `#647286` | 宽袖长袍 | 玉冠、山羊须、玉佩、丹药葫芦 | soft |
 | 赵砚 | 28 | 低短马尾 | `#40342C` | `#989CB2` | 劲装（束腰 + 长裤 + 靴） | 佩剑 | blank |
 
-> 林晚的**发型/发色是玩家可换的**（见 §5），表中为默认：长直发 + 粉花 + 耳坠。
+> 林晚的**发型/发色是玩家可换的**（见 §5），表中为设定卡默认：低马尾 + 墨黑蓝调 + 粉花 + 耳坠 + 巡夜铃。
 
 ## 3. 行走图规范
 
@@ -61,5 +61,17 @@
 
 ```bash
 python3 map/tools/gen_chibi.py        # 读 data/chibi_characters.json，输出 sprites / portraits / chibi
-node map/tools/test_chibi.mjs         # Playwright：图集规格、6 种发型×染色、同步、持久化、说话人半身像
+node map/tools/test_chibi.mjs         # Playwright：图集规格、8 种发型×染色×银发梢×表情差分、同步、持久化、说话人半身像
 ```
+
+
+## 7. 与「角色设定卡 v1」对齐（PR #7，`origin/feat/story-cards` ef4198b）
+
+- **数据来源**：`docs/角色设定卡_v1.md`、`data/story/character_cards.json`（只读取值，本分支未合并该分支）。`data/chibi_characters.json` 的 `source` 字段记录了每个 hex 的原值。
+- **已落实到 Q版/半身像/立绘占位**：7 人的发色 hex、衣服主色/点缀色 hex、瞳色 hex、发型、标志配饰：
+  林晚 低马尾+巡夜铃；赵砚 小发髻+土黄短披肩+巡夜铃×4（比林晚多三个）；沈清梧 高马尾（长及腰）+银冠+执法令牌+墨绿油纸伞；苏小禾 齐肩短发+两侧小红绳麻花辫+斜挎布包+耳后毛笔；叶归尘 半束发+右脸侧银白一缕+折扇+裂月牙玉佩+手腕红线；刘长老 道髻木簪+长须+紫砂茶杯+名册；温行之 玉冠+两鬓垂发+短须+丹药匣。
+- **发型清单（8）**：长直、高马尾、双髻、盘发、披发、短发 + **低马尾**（林晚默认）+ **半披发**（木簪小发髻，设定卡 `bun`）。`low_ponytail`/`half_loose` 与前六种同一套前/后发片机制。
+- **银发梢**不是发型，是发色的附加选项（`data/hair.json` → `tips`，`#C9D3E6`，设定卡 `moon`）：运行时把发片下端（下巴线以下）换成发梢色并渐变过渡，存 `yxwd.appearance.hairTips`（空 / `silver`），小人与半身像同步。
+- **表情差分**：设定卡每个角色的表情键（neutral/smile/annoyed…）映射到 10 种渲染表情（calm/soft/squint/stern/surprised/sad/smirk/blush/blank/villain），在 `chibi_characters.json` 的 `expressions` 里。NPC 取 `portraits/bust_{id}_{mood}.png`，林晚只换身体层 `portraits/linwan_body_{mood}.png`。剧情行可加可选字段 `"expr":"smile"`（设定卡表情键）；缺省/无字段 = 默认表情；调试：`__yx.setExpr('lin_wan'|'shen'…, key)`。
+- **本次未做**（需要新图层/状态，留待后续）：林晚「断剑鞘」（1-2 后背负，需按剧情进度开关的配饰层）、林晚觉醒瞳孔淡银、赵砚掌心月牙灼痕的手部差分、温行之右手暗红玉扳指、反派形态内衬暗红（`villainHex` 已记录在 JSON，`villain` 表情只换红瞳）、苏小禾/赵砚的体态差异（踮脚/缩肩）。
+- **接入点**：其它面板（如房间内衣柜）调用 `window.openHairPicker()` 即可打开发型面板；外观只读写 `localStorage['yxwd.appearance']`，不碰存档 key。

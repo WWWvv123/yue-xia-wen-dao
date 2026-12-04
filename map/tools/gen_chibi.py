@@ -19,7 +19,7 @@ A = f'{R}/assets'
 for d in ('sprites', 'chibi/hair', 'portraits/hair'): os.makedirs(f'{A}/{d}', exist_ok=True)
 FW, FH = 64, 80
 VIEWS = ['down', 'left', 'right', 'up']
-HAIR_STYLES = ['long_straight', 'high_ponytail', 'twin_buns', 'updo', 'loose_wavy', 'short_bob']
+HAIR_STYLES = ['long_straight', 'high_ponytail', 'twin_buns', 'updo', 'loose_wavy', 'short_bob', 'low_ponytail', 'half_loose']
 
 def sheet_layers(spec, hair=None, mono=False):
     """返回 {layer: 192×320 sheet}"""
@@ -35,6 +35,11 @@ def compose(layers, order=('back', 'body', 'front', 'acc')):
     base = Image.new('RGBA', layers['body'].size, (0, 0, 0, 0))
     for k in order: base.alpha_composite(layers[k])
     return base
+
+import copy
+def moods_of(spec):
+    d = spec['face']['mood']
+    return sorted({m for m in spec.get('expressions', {}).values() if m != d})
 
 BUST_BOX = (10, 2, 54, 46)      # 设计坐标 u：头 + 肩（半身像裁切框）
 
@@ -56,6 +61,9 @@ if __name__ == '__main__':
         lay = sheet_layers(spec)
         compose(lay).save(f'{A}/sprites/{k}.png')
         b = bust_from(spec); compose(b).save(f'{A}/portraits/bust_{k}.png')
+        for m in moods_of(spec):          # 表情差分：bust_{id}_{mood}.png（设定卡表情键 → 渲染表情 见 expressions）
+            sp2 = copy.deepcopy(spec); sp2['face']['mood'] = m
+            compose(bust_from(sp2)).save(f'{A}/portraits/bust_{k}_{m}.png')
     # ---- 林晚：分层（身体 / 配饰 / 每种发型的前后发片）
     spec = CHARS['linwan']
     lay = sheet_layers(spec, mono=False)
@@ -63,6 +71,9 @@ if __name__ == '__main__':
     compose(lay).save(f'{A}/sprites/linwan.png')         # 默认外观烘焙版（兜底）
     bl = bust_from(spec); bl['body'].save(f'{A}/portraits/linwan_body.png'); bl['acc'].save(f'{A}/portraits/linwan_acc.png')
     compose(bl).save(f'{A}/portraits/bust_linwan.png')
+    for m in moods_of(spec):              # 林晚：每种表情只换身体层（含脸），发片/配饰层共用
+        sp2 = copy.deepcopy(spec); sp2['face']['mood'] = m
+        bust_from(sp2)['body'].save(f'{A}/portraits/linwan_body_{m}.png')
     for st in HAIR_STYLES:
         hl = sheet_layers(spec, hair=st, mono=True)
         hl['back'].save(f'{A}/chibi/hair/{st}_back.png'); hl['front'].save(f'{A}/chibi/hair/{st}_front.png')

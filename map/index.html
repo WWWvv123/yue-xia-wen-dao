@@ -37,7 +37,9 @@
 #hp-styles{display:flex;flex-wrap:wrap;gap:8px}.hp-style{display:flex;flex-direction:column;align-items:center;gap:2px;background:#2b3a55;color:#fff;border:2px solid #4a5f88;border-radius:8px;padding:4px 6px;cursor:pointer;font:inherit;min-width:76px}
 .hp-style canvas{width:56px;height:56px}.hp-style.on,.hp-sw.on{border-color:#ffd08a;box-shadow:0 0 8px #ffd08a}
 #hp-colors{display:flex;flex-wrap:wrap;gap:8px}.hp-grp{width:100%;font-size:12px;color:#9aa6c4}.hp-sw{width:36px;height:36px;border-radius:50%;border:2px solid #4a5f88;cursor:pointer;padding:0}
+#hp-tips{display:flex;gap:8px}.hp-tip{display:flex;align-items:center;gap:6px;background:#2b3a55;color:#fff;border:2px solid #4a5f88;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}.hp-tip i{width:16px;height:16px;border-radius:50%;border:1px solid #fff8}.hp-tip.on{border-color:#ffd08a;box-shadow:0 0 8px #ffd08a}
 #hp-note{font-size:12px;color:#8a95ad}
+@media (max-width:640px){#hairpicker{inset:44px 8px 8px 8px;padding:10px}#hp-preview{width:100%;box-sizing:border-box;justify-content:center;padding:6px}#hp-bust{width:132px;height:132px}#hp-walk{width:84px;height:105px}.hp-row{gap:6px}.hp-style canvas{width:44px;height:44px}.hp-style{padding:4px 5px;font-size:12px}#hp-styles{gap:6px}.hp-sw{width:32px;height:32px}#hp-colors{gap:6px}.hp-h{margin:5px 0 3px}}
 
 #battle{position:absolute;inset:0;background:rgba(6,8,16,.82);z-index:60;display:none}
 .bt-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,96vw);height:min(680px,94vh);background:#121828;border:2px solid #8aa0d0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -83,7 +85,7 @@
   <div class="row"><div id="wd-doll"></div><div style="flex:1"><div id="wd-presets"></div><div id="wd-slots"></div><div id="wd-stats"></div></div></div></div>
 <div id="hairpicker" class="scroll-ok"><button id="hp-close">关闭 (H)</button><h3>发型 · 发色</h3>
   <div class="hp-row"><div id="hp-preview"><canvas id="hp-bust" width="256" height="256"></canvas><canvas id="hp-walk" width="64" height="80"></canvas></div>
-    <div class="hp-sections"><div class="hp-h">发型</div><div id="hp-styles"></div><div class="hp-h">发色</div><div id="hp-colors"></div><p id="hp-note"></p></div></div></div>
+    <div class="hp-sections"><div class="hp-h">发型</div><div id="hp-styles"></div><div class="hp-h">发色</div><div id="hp-colors"></div><div class="hp-h">发梢（觉醒后）</div><div id="hp-tips"></div><p id="hp-note"></p></div></div></div>
 <script src="vendor/phaser.min.js"></script>
 <script type="module" src="src/main.js"></script>
 </body></html>

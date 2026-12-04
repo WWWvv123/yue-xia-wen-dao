@@ -25,7 +25,13 @@ export function createHairPicker(appearance, { canOpen = () => true } = {}) {
           b.onclick = () => { A.set({ hairColor: c.id }); hp.render(); }; cl.appendChild(b);
         }
       }
-      $('hp-note').textContent = `当前：${A.style(st.hairStyle).name} · ${A.color(st.hairColor).name}。发型与发色分开选；后发在身体后面、前发在脸上面；已保存（yxwd.appearance）。`;
+      const tl = $('hp-tips'); tl.innerHTML = '';
+      for (const t of [{ id: '', name: '无', hex: null }, ...(A.d.tips || [])]) {
+        const b = document.createElement('button'); b.className = 'hp-tip' + ((st.hairTips || '') === t.id ? ' on' : ''); b.dataset.tips = t.id; b.title = t.desc || t.name; b.setAttribute('aria-label', t.name);
+        if (t.hex) { const i = document.createElement('i'); i.style.background = t.hex; b.appendChild(i); } b.appendChild(document.createTextNode(t.name));
+        b.onclick = () => { A.set({ hairTips: t.id }); hp.render(); }; tl.appendChild(b);
+      }
+      $('hp-note').textContent = `当前：${A.style(st.hairStyle).name} · ${A.color(st.hairColor).name}${st.hairTips ? ' · ' + A.tipsOpt(st.hairTips).name : ''}。发型、发色、发梢分开选；后发在身体后面、前发在脸上面；已保存（yxwd.appearance）。`;
     },
   };
   $('hp-close').onclick = () => hp.close();

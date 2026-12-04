@@ -22,8 +22,15 @@ export function rebuildPlayerTex(scene, player, appearance) {
   if (old) { DIRS.forEach((d) => scene.anims.remove(`${old}-${d}`)); scene.textures.remove(old); }
 }
 
-// 对话半身像：说话人显示自己的脸。NPC=烘焙图；林晚=appearance 合成（随发型/发色）
-export function npcBustCss(sprite, filter) {
-  return `width:210px;height:210px;background-image:url(assets/portraits/bust_${sprite}.png);background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:${filter || 'none'}`;
+// 对话半身像：说话人显示自己的脸。NPC=烘焙图；林晚=appearance 合成（随发型/发色/发梢）。
+// 表情差分：设定卡的表情键（neutral/smile/annoyed…）经 data/chibi_characters.json 的 expressions 映射到渲染表情，
+// NPC 取 bust_{id}_{mood}.png，林晚换身体层 linwan_body_{mood}.png。剧情行可加 "expr":"smile"（缺省=默认表情）。
+export async function loadChibiChars(url = '../data/chibi_characters.json') { return fetch(url).then((r) => r.json()); }
+export function moodOf(chars, sprite, key) {
+  const c = chars && chars.characters[sprite]; if (!c || !key) return null;
+  const m = c.expressions && c.expressions[key]; return m && m !== c.face.mood ? m : null;
 }
-export function mountLinBust(appearance, el) { el.innerHTML = ''; el.appendChild(appearance.bustCanvas()); }
+export function npcBustCss(sprite, filter, mood) {
+  return `width:210px;height:210px;background-image:url(assets/portraits/bust_${sprite}${mood ? '_' + mood : ''}.png);background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:${filter || 'none'}`;
+}
+export function mountLinBust(appearance, el, mood) { el.innerHTML = ''; el.appendChild(appearance.bustCanvas(null, null, undefined, mood)); }
