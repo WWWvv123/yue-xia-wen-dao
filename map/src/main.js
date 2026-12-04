@@ -3,6 +3,7 @@ import * as S from './schedule.js';
 import { Wardrobe, DIMS } from './wardrobe.js';
 import * as B from './battle-core.js';
 import { runBattleUI } from './battle-ui.js';
+import { findTriggerable, bossBattleOpts } from './battle-gate.js';
 import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
 
 const TS = 32, FEET = 24;                       // 一格 32px；脚底在格内 y+24
@@ -208,7 +209,8 @@ function playScene(n, opts = {}) {
     const after = () => { if (sc.end) applyEffects(sc.end); completeNode(n); };
     const bossId = n.effects?.boss, tut = n.effects?.tutorialBattle;
     if (bossId) {
-      startBattle({ monsterId: `${bossId}_boss`, firstStrike: 'front', earlyReveal: !!state.flags.wen_exposed, title: '温行之' }).then((r) => {
+      const bo = bossBattleOpts(n, { day: day(), period: period(), tile: [Math.floor(scene.player.x / TS), Math.floor(scene.player.y / TS)], done: new Set(state.nodesDone), flags: state.flags });
+      startBattle({ ...(bo || { monsterId: `${bossId}_boss`, firstStrike: 'front', earlyReveal: !!state.flags.wen_exposed }), title: '温行之' }).then((r) => {
         if (r.result === 'win') { const rest = sc.after ? sLines(sc.after) : []; if (rest.length) openDialog(rest, null, { onEnd: after }); else after(); }
       });
     } else if (tut) {
@@ -549,7 +551,16 @@ class MapScene extends Phaser.Scene {
   }
   // 剧情节点：按 chapter1_nodes.json 顺序，走到该节点地点的入口格触发（loc 在其他地图的节点占位自动完成）
   checkNodes() {
-    const n = nodes.find((x) => !nodeDone(x)); if (!n) return;
+    const n0 = nodes.find((x) => !nodeDone(x)); if (!n0) return;
+    if (nodes.some((x) => x.trigger)) {
+      // 有 trigger 字段的剧情数据：统一走 battle-gate（时段/最早日/前置/格子；1-9 揭穿后第 6 日起可提前）
+      if (String(n0.loc).startsWith('offmap')) { completeNode(n0, '（场景在相邻地图，原型占位自动完成）'); return; }
+      const ctx = { day: day(), period: period(), tile: [Math.floor(this.player.x / TS), Math.floor(this.player.y / TS)], done: new Set(state.nodesDone), flags: state.flags };
+      const hit = findTriggerable(nodes.filter((x) => !nodeDone(x)), ctx);
+      if (hit) { if (hit.early) log(`节点 ${hit.node.id} 提前触发（揭穿温行之）`, 'ev'); playScene(hit.node); }
+      return;
+    }
+    const n = n0;   // 降级数据（无 trigger）：沿用旧的顺序触发
     const dOk = day() >= n.day, sOk = !n.slot || day() > n.day || period() === n.slot;
     if (!dOk || !sOk) return;
     if (String(n.loc).startsWith('offmap')) { completeNode(n, '（场景在相邻地图，原型占位自动完成）'); return; }
