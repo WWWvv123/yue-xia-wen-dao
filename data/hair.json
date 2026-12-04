@@ -343,6 +343,11 @@
    "hex": "#C9D3E6"
   }
  ],
+ "fallback": {
+  "_note": "预烘焙的默认小人（192×320 四向×3帧）与半身像（256×256）。合成自检不过的设备（画布不可靠）改用它们，保证不会出现残缺的小人。由 map/tools/bake_fallback.mjs 生成，改了默认发型/底模后要重新烘焙。",
+  "sheet": "chibi/fallback/linwan_sheet.png",
+  "bust": "chibi/fallback/linwan_bust.png"
+ },
  "tipsFade": {
   "chibiFromY": 38,
   "chibiFade": 4,

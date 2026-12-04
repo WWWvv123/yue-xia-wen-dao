@@ -139,6 +139,7 @@ for (const [name, vp] of [['竖屏 390×844', { width: 390, height: 844 }], ['�
     await page.waitForTimeout(500);
   }
   ok(await page.evaluate(() => document.getElementById('battle').style.display !== 'block'), '轻点“继续”关闭战斗');
+  await page.evaluate(() => { __scene.foxes.forEach((f) => f.s.destroy()); __scene.foxes = []; });   // 清掉野狐：免得它们在接下来的等待里又贴上来开战，把后面的菜单测试挡住（偶发的计时问题）
   await page.waitForTimeout(2800);
 
   // 菜单键
@@ -199,7 +200,7 @@ for (const [name, vp, mob] of [['首页 竖屏 390×844', { width: 390, height: 
   const { ctx, page, errs } = await open(vp, mob, ROOT);
   await page.waitForTimeout(1500);
   const info = await page.evaluate(() => { const a = document.querySelector('a.map-entry'); const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), w: r.width, h: r.height, vis: r.width > 0, hs: document.scrollingElement.scrollWidth <= innerWidth + 1, vm: document.querySelector('meta[name=viewport]').content }; });
-  ok(info.vis && info.href === './map/' && info.h >= 44, `首页有“进入外门地图”入口 (${Math.round(info.w)}×${Math.round(info.h)}) → ${info.href}`);
+  ok(info.vis && /^\.\/map\/(\?v=[0-9a-f]+)?$/.test(info.href) && info.h >= 44, `首页有“进入外门地图”入口 (${Math.round(info.w)}×${Math.round(info.h)}) → ${info.href}`);
   ok(info.hs, '首页无横向溢出');
   ok(/user-scalable=no/.test(info.vm) && /viewport-fit=cover/.test(info.vm), '首页 viewport meta');
   ok(await page.evaluate(() => getComputedStyle(document.body).touchAction === 'manipulation'), '首页 touch-action:manipulation（禁双击缩放）');

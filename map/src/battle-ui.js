@@ -1,5 +1,5 @@
 // 回合制战斗界面（DOM 覆盖层）。逻辑全部在 battle-core.js（小胡桃），这里只负责显示和输入。
-import * as B from './battle-core.js';
+import * as B from './battle-core.js?v=71888d3b3f';
 
 const $ = (id) => document.getElementById(id);
 const hpBar = (v, max, cls) => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, (v / max) * 100))}%"></i><span>${Math.max(0, Math.round(v))}/${max}</span></div>`;

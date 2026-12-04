@@ -160,3 +160,15 @@ NPC 与玩家、NPC 与 NPC 之间有简单的占位避让（等待 → 重新�
 - 室内暂时不放 NPC（刘长老在长老院、温行之夜里在二楼都还是外门门口的位置）；以后可以按 NPC 的 `locId` 把人放进对应室内图。
 - 1-9 首领战、二楼锁门等剧情仍在外门门口格触发，没有搬进二楼。
 - 战败醒来仍在外门居所门口 (30,34)，不是房间里的床上。
+
+## 缓存版本号（改了 map 下的代码 / 资源后必须做）
+手机浏览器会缓存脚本和图片，更新后可能新旧文件混用。所有 script / import / 资源请求都带 `?v=<版本>`：
+
+```bash
+python3 map/tools/stamp_version.py          # 重新计算版本号并写入 map/index.html、map/src/*.js 的 import、根 index.html 的入口链接
+python3 map/tools/stamp_version.py --check  # 只检查是否最新
+```
+版本号是 map/src、map/assets、map/data、map/vendor、mobile.css、根 data/ 的内容哈希。新增 fetch / 加载资源时请用 `src/ver.js` 的 `V(url)` 包一层。
+
+## 林晚小人合成与兜底
+林晚的小人/半身像在 `src/appearance.js` 里用纯 JS 像素运算合成（不依赖 canvas 的多层 drawImage / multiply），合成后自检；自检不过的设备改用预烘焙的默认小人（`assets/chibi/fallback/`，由 `tools/bake_fallback.mjs` 生成，改默认发型或底模后要重烘焙）。回归测试：`node tools/test_mobile_chibi.mjs`。

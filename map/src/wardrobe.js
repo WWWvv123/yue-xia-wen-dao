@@ -1,5 +1,6 @@
 // 分层换装模块：直接使用 nikki-std 的标准（560×1120 同画布图层，按 z 排序叠放，无任何对位参数）。
 // 数据：assets/wardrobe/items.json（slots/items/presets）+ data/wardrobe_styles.json（五维/风格/气机，占位）。
+import { V } from './ver.js?v=71888d3b3f';
 const DIMS = ['清雅', '华贵', '飒爽', '妩媚', '素朴'];
 export class Wardrobe {
   constructor(items, styles, base) {
@@ -9,7 +10,7 @@ export class Wardrobe {
     catch { this.preset('樱粉襦裙配鹤氅', true); }
   }
   static async load(base = 'assets/wardrobe/', stylesUrl = 'data/wardrobe_styles.json') {
-    const [it, st] = await Promise.all([fetch(base + 'items.json').then((r) => r.json()), fetch(stylesUrl).then((r) => r.json())]);
+    const [it, st] = await Promise.all([fetch(V(base + 'items.json')).then((r) => r.json()), fetch(V(stylesUrl)).then((r) => r.json())]);
     return new Wardrobe(it, st, base);
   }
   onChange(fn) { this.listeners.push(fn); }
@@ -34,7 +35,7 @@ export class Wardrobe {
     const box = document.createElement('div');
     box.style.cssText = `position:relative;width:${width}px;height:${width * 2}px;flex:none`;
     for (const [n, z] of this.layers()) {
-      const im = new Image(); im.src = `${this.base}layers/${n}.png`; im.draggable = false;
+      const im = new Image(); im.src = V(`${this.base}layers/${n}.png`); im.draggable = false;
       im.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;z-index:${z};pointer-events:none`;
       box.appendChild(im);
     }

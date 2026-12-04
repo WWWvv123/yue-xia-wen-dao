@@ -1,22 +1,23 @@
-import { aStar } from './pathfind.js';
-import * as S from './schedule.js';
-import { Wardrobe, DIMS } from './wardrobe.js';
-import * as B from './battle-core.js';
-import { runBattleUI } from './battle-ui.js';
-import { findTriggerable, bossBattleOpts } from './battle-gate.js';
-import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
-import { Appearance } from './appearance.js';
-import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust, loadChibiChars, moodOf } from './chibi.js';
-import { createHairPicker } from './hair-picker.js';
-import { Interiors } from './interiors.js';
-import { isTouch, dpr, joy, initTouch } from './touch.js';
+import { aStar } from './pathfind.js?v=71888d3b3f';
+import * as S from './schedule.js?v=71888d3b3f';
+import { Wardrobe, DIMS } from './wardrobe.js?v=71888d3b3f';
+import * as B from './battle-core.js?v=71888d3b3f';
+import { runBattleUI } from './battle-ui.js?v=71888d3b3f';
+import { findTriggerable, bossBattleOpts } from './battle-gate.js?v=71888d3b3f';
+import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js?v=71888d3b3f';
+import { Appearance } from './appearance.js?v=71888d3b3f';
+import { V } from './ver.js?v=71888d3b3f';
+import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust, loadChibiChars, moodOf } from './chibi.js?v=71888d3b3f';
+import { createHairPicker } from './hair-picker.js?v=71888d3b3f';
+import { Interiors } from './interiors.js?v=71888d3b3f';
+import { isTouch, dpr, joy, initTouch } from './touch.js?v=71888d3b3f';
 
 const TS = 32, FEET = 24;                       // 一格 32px；脚底在格内 y+24
 const q = new URLSearchParams(location.search);
 const CLOCK_SPEED = +(q.get('speed') || 6);      // 现实 1 秒 = 游戏 6 分钟
 const $ = (id) => document.getElementById(id);
-const getJSON = (u) => fetch(u).then((r) => r.json());
-const tryJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const getJSON = (u) => fetch(V(u)).then((r) => r.json());
+const tryJSON = (u) => fetch(V(u)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const prop = (o, n) => (o.properties || []).find((p) => p.name === n)?.value;
 
 // ---------------- 数据加载（story 优先，缺失则用地图自带降级数据）----------------
@@ -321,10 +322,11 @@ async function applyDefeat(res, comps) {
 class MapScene extends Phaser.Scene {
   constructor() { super('map'); }
   preload() {
-    this.load.tilemapTiledJSON('map', 'assets/tiles/waimen.json');
-    this.load.image('tiles', 'assets/tiles/tileset.png');
-    for (const k of npcData.npcs.map((n) => n.sprite)) this.load.spritesheet(k, `assets/sprites/${k}.png`, { frameWidth: 64, frameHeight: 80 });
-    this.load.image('fox', 'assets/sprites/fox.png');
+    this.load.tilemapTiledJSON('map', V('assets/tiles/waimen.json'));
+    this.load.image('tiles', V('assets/tiles/tileset.png'));
+    for (const k of npcData.npcs.map((n) => n.sprite)) this.load.spritesheet(k, V(`assets/sprites/${k}.png`), { frameWidth: 64, frameHeight: 80 });
+    const fbs = appearance.d.fallback && appearance.d.fallback.sheet; if (fbs) this.load.spritesheet('linwan_fb', V('assets/' + fbs), { frameWidth: 64, frameHeight: 80 });   // 预烘焙默认林晚（合成自检不过时用）
+    this.load.image('fox', V('assets/sprites/fox.png'));
     IC.preload(this);
   }
   create() {
