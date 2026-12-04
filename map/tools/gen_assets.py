@@ -219,6 +219,11 @@ def sheet(path, hair, robe, skin=(250,220,190), trim=None, hairstyle='long', ext
     im.save(path)
 def crown(d,ox,oy,dirn): d.rectangle([ox+12,oy+1,ox+19,oy+3],fill=(230,230,245))
 S = f'{R}/assets/sprites/'
+# 注意：下面 7 张 32×40 像素小人已被 tools/gen_chibi.py 的 64×80 Q版小人取代（见 docs/立绘转Q版规范.md）。
+# 仅当 LEGACY_SPRITES=1 才重新生成旧版，默认不覆盖。
+import os as _os
+if _os.environ.get('LEGACY_SPRITES') != '1':
+    sheet = lambda *a, **k: None
 sheet(S+'linwan.png',(52,40,56),(240,238,228),trim=(120,150,200),extra=crown)
 sheet(S+'shen.png',(40,50,70),(60,92,84),trim=(220,220,200))
 sheet(S+'su.png',(140,84,56),(236,170,120),trim=(255,240,200),hairstyle='bun')

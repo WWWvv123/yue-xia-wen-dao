@@ -5,6 +5,9 @@ import * as B from './battle-core.js';
 import { runBattleUI } from './battle-ui.js';
 import { findTriggerable, bossBattleOpts } from './battle-gate.js';
 import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
+import { Appearance } from './appearance.js';
+import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust, loadChibiChars, moodOf } from './chibi.js';
+import { createHairPicker } from './hair-picker.js';
 import { Interiors } from './interiors.js';
 import { isTouch, dpr, joy, initTouch } from './touch.js';
 
@@ -30,6 +33,8 @@ const warns = [];
 const npcData = useStory ? adaptNpcs(sNpcs, npcLocal, nodesData.nodes, (w) => warns.push(w)) : npcLocal;
 const battleCfg = { realms: realmsCfg, elements: elementsCfg, skills: skillsCfg, weapons: weaponsCfg, monsters: mons };
 const wardrobe = await Wardrobe.load();
+const chibiChars = await loadChibiChars();       // 7 位角色参数卡 + 表情键映射
+const appearance = await Appearance.load();       // 发型/发色（data/hair.json；localStorage: yxwd.appearance）
 const interiorData = await Interiors.load(getJSON);     // 室内图（data/interiors.json）
 for (const n of npcData.npcs) {
   const a = aff.npcs.find((x) => x.id === n.id);
@@ -102,19 +107,24 @@ function renderSched() {
   const rows = scene.npcs.map((n) => `<tr><td>${n.def.name}${n.follow ? '（同行）' : ''}</td><td>${n.tableName}</td><td>${n.visible ? (n.path.length ? '→' : '') : '（不在图上）'}${n.locName}</td><td>${heartsText(state.affection[n.def.id])} ${state.affection[n.def.id]}</td></tr>`).join('');
   $('sched').innerHTML = `<b>NPC 日程（优先级 ${npcData.priority.join(' > ')}）</b><table><tr><td>NPC</td><td>当前日程表</td><td>位置</td><td>好感</td></tr>${rows}</table>`;
 }
-const uiBlocked = () => dialogOpen || battleOpen || $('wardrobe').style.display === 'block';
+const uiBlocked = () => dialogOpen || battleOpen || $('wardrobe').style.display === 'block' || $('hairpicker').style.display === 'block';
 
 // ---------------- 对话 / 剧情场景 ----------------
 let dialogOpen = false, battleOpen = false, dlgState = null;
 const npcByDef = (id) => scene?.npcs.find((n) => n.def.id === id);
-const npcPortrait = (sprite, filter) => {
-  const el = $('npc-portrait');
-  el.style.cssText = `width:192px;height:240px;background-image:url(assets/sprites/${sprite}.png);background-size:576px 960px;background-position:0 0;image-rendering:pixelated;margin-bottom:6px;filter:${filter || 'none'}`;
-};
+// 对话半身像（Q版）：说话人显示自己的脸。NPC=assets/portraits/bust_*.png；林晚=按发型/发色合成
+const npcPortrait = (sprite, filter, mood) => { $('npc-portrait').style.cssText = npcBustCss(sprite, filter, mood); };
+let linMood = null, exprOn = false;
+appearance.onChange(() => { if (dialogOpen) mountLinBust(appearance, $('dlg-pl'), linMood); });
+// 表情差分：设定卡表情键 → 半身像（剧情行 expr 字段；调试：__yx.setExpr('lin_wan'|npc sprite, key)）
+function setBustExpr(who, key) {
+  if (who === 'lin_wan' || who === 'linwan') { linMood = moodOf(chibiChars, 'linwan', key); mountLinBust(appearance, $('dlg-pl'), linMood); }
+  else { const sp = who; npcPortrait(sp, undefined, moodOf(chibiChars, sp, key)); }
+}
 function openDialog(lines, npc, opts = {}) {
   dialogOpen = true; dlgState = { lines, i: 0, npc, choices: opts.choices || null, onEnd: opts.onEnd, meta: opts.meta !== false && !!npc, cur: npc };
   $('dialog').style.display = 'block'; $('dlg-choices').style.display = 'none';
-  wardrobe.mount($('dlg-pl'), 320);
+  linMood = null; exprOn = false; mountLinBust(appearance, $('dlg-pl'));
   $('dlg-pr').style.display = npc ? 'flex' : 'none'; if (npc) npcPortrait(npc.def.sprite);
   showLine();
 }
@@ -127,6 +137,10 @@ function showLine() {
     else if (l.sp === 'mirror_woman') { st.cur = { def: { name: l.s, sprite: 'linwan' } }; $('dlg-pr').style.display = 'flex'; npcPortrait('linwan', 'invert(1) hue-rotate(200deg) opacity(.85)'); }
   }
   $('dlg-name').textContent = l.s || ''; $('dlg-text').textContent = l.t;
+  if (l.expr || exprOn) {      // 表情差分（可选字段 expr）：说话人换表情，另一方/无 expr 的行回到默认表情
+    exprOn = !!l.expr; const isLin = l.sp === 'lin_wan' || l.s === '林晚', sp = st.cur && st.cur.def && st.cur.def.sprite;
+    setBustExpr('lin_wan', isLin ? l.expr : null); if (sp && l.sp !== 'mirror_woman') setBustExpr(sp, isLin ? null : l.expr);
+  }
   $('dlg-text').style.fontStyle = l.sp === 'stage' ? 'italic' : 'normal'; $('dlg-text').style.color = l.sp === 'stage' ? '#b9c3de' : '#fff';
   const spk = l.sp === 'lin_wan' || l.s === '林晚';
   $('dlg-pl').classList.toggle('dim', !spk); $('dlg-pr').classList.toggle('dim', spk || !st.cur || l.s !== st.cur.def.name);
@@ -255,6 +269,9 @@ const wd = {
   },
 };
 $('wd-close').onclick = () => wd.close();
+const hp = createHairPicker(appearance, { canOpen: () => !(dialogOpen || battleOpen) });
+window.openHairPicker = () => hp.open();      // 供房间内「衣柜」交互点调用（feat/interiors）：打开发型面板；外观只读写 localStorage yxwd.appearance
+$('b-hair').onclick = () => hp.toggle();
 
 // ---------------- 战斗（界面 + 与地图的衔接；规则全部在 battle-core.js）----------------
 async function startBattle({ monsterId, firstStrike = 'front', realm, title, earlyReveal, seed, playerHpPct }) {
@@ -306,7 +323,7 @@ class MapScene extends Phaser.Scene {
   preload() {
     this.load.tilemapTiledJSON('map', 'assets/tiles/waimen.json');
     this.load.image('tiles', 'assets/tiles/tileset.png');
-    for (const k of ['linwan', ...npcData.npcs.map((n) => n.sprite)]) this.load.spritesheet(k, `assets/sprites/${k}.png`, { frameWidth: 32, frameHeight: 40 });
+    for (const k of npcData.npcs.map((n) => n.sprite)) this.load.spritesheet(k, `assets/sprites/${k}.png`, { frameWidth: 64, frameHeight: 80 });
     this.load.image('fox', 'assets/sprites/fox.png');
     IC.preload(this);
   }
@@ -318,27 +335,28 @@ class MapScene extends Phaser.Scene {
     const lblStyle = { fontFamily: 'Noto Sans CJK SC, sans-serif', fontSize: '14px', color: '#fff', stroke: '#101828', strokeThickness: 4 };
     const roofLbl = { watch: [0, -2.4], elder: [0, -2.4], library: [0, -2.4], enforce: [0, -2.4], pill: [0, -2.4], canteen: [0, -2.4], dorm: [0, -2.4], plaza: [0, -2.8], steps: [0, -1.5], moon_cliff: [0, -1], gate: [0, 1.2], trail: [-3, 0] };
     for (const id in roofLbl) { const L = LOC[id]; outerDeco.push(this.add.text((L.x + roofLbl[id][0] + .5) * TS, (L.y + roofLbl[id][1] + .5) * TS, id === 'gate' ? '山门 ▼ 青石镇' : id === 'trail' ? '后山道口 ▶' : L.name, lblStyle).setOrigin(0.5).setDepth(9000)); }
-    const mkAnim = (k) => ['down', 'left', 'right', 'up'].forEach((d, r) => this.anims.create({ key: `${k}-${d}`, frames: [1, 0, 2, 0].map((c) => ({ key: k, frame: r * 3 + c })), frameRate: 8, repeat: -1 }));
-    ['linwan', ...npcData.npcs.map((n) => n.sprite)].forEach(mkAnim);
+    setupNpcTextures(this, npcData.npcs.map((n) => n.sprite));   // Q版：NPC 图集线性过滤 + 四向动画（林晚的由 rebuildPlayerTex 合成）
     const sp = tileOf(layer('spawns').objects[0]);
-    this.player = { sprite: this.add.sprite(0, 0, 'linwan', 0).setOrigin(0.5, 1), dir: 'down', path: [], x: sp.x * TS + 16, y: sp.y * TS + FEET, blockT: 0, goal: null };
+    this.player = { tex: null, sprite: this.add.sprite(0, 0, npcData.npcs[0].sprite, 0).setOrigin(0.5, SPR_OY).setScale(SPR_SCALE), dir: 'down', path: [], x: sp.x * TS + 16, y: sp.y * TS + FEET, blockT: 0, goal: null };
     this.marker = this.add.circle(0, 0, 6, 0xffe29a, .8).setDepth(8000).setVisible(false);
     this.npcs = npcData.npcs.map((def) => {
-      const sprite = this.add.sprite(0, 0, def.sprite, 0).setOrigin(0.5, 1);
+      const sprite = this.add.sprite(0, 0, def.sprite, 0).setOrigin(0.5, SPR_OY).setScale(SPR_SCALE);
       const label = this.add.text(0, 0, def.name, { fontFamily: 'Noto Sans CJK SC', fontSize: '12px', color: '#ffe29a', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(9500);
       return { def, sprite, label, x: 0, y: 0, path: [], visible: false, dir: 'down', locId: def.home, locName: '', tableName: '', tableId: '', hideOnArrive: false, wait: 0, ghost: 0, follow: false, dest: null, repathT: 0 };
     });
+    rebuildPlayerTex(this, this.player, appearance); appearance.onChange(() => rebuildPlayerTex(this, this.player, appearance));
     this.foxes = [];
     this.excl = this.add.text(0, 0, '！', { fontSize: '18px', color: '#ff5555', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(9600).setVisible(false);
     this.cameras.main.setBounds(0, 0, W * TS, H * TS).setZoom(baseZoom() * dpr()).startFollow(this.player.sprite, true, 0.15, 0.15);
     this.cameras.main.roundPixels = true;
     this.scale.on('resize', () => this.cameras.main.setZoom(baseZoom() * dpr()));
-    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,C,T,TAB,F,ONE,TWO');
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,C,T,TAB,F,H,ONE,TWO');
     this.input.keyboard.addCapture('TAB,SPACE,UP,DOWN,LEFT,RIGHT');
     for (const k of ['E', 'SPACE', 'ENTER']) this.keys[k].on('down', () => this.onAction());
     this.keys.ONE.on('down', () => dialogOpen && dlgState.choices && pickChoice(0));
     this.keys.TWO.on('down', () => dialogOpen && dlgState.choices && pickChoice(1));
     this.keys.C.on('down', () => wd.toggle());
+    this.keys.H.on('down', () => hp.toggle());
     this.keys.T.on('down', () => !uiBlocked() && skipPeriod());
     this.keys.F.on('down', () => !uiBlocked() && this.toggleFollow());
     this.keys.TAB.on('down', () => $('b-sched').click());
@@ -464,7 +482,7 @@ class MapScene extends Phaser.Scene {
       pl.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
     }
     this.player.moving = moving;
-    if (moving) pl.sprite.anims.play(`linwan-${pl.dir}`, true); else { pl.sprite.anims.stop(); pl.sprite.setFrame(['down', 'left', 'right', 'up'].indexOf(pl.dir) * 3); }
+    if (moving) pl.sprite.anims.play(`${pl.tex}-${pl.dir}`, true); else { pl.sprite.anims.stop(); pl.sprite.setFrame(['down', 'left', 'right', 'up'].indexOf(pl.dir) * 3); }
   }
   moveNpc(n, dt) {
     n.sprite.setVisible(n.visible && !IC.indoors); n.label.setVisible(n.visible && !IC.indoors);
@@ -497,7 +515,7 @@ class MapScene extends Phaser.Scene {
     }
     n.moving = moving;
     if (moving) n.sprite.anims.play(`${key}-${n.dir}`, true); else { n.sprite.anims.stop(); n.sprite.setFrame(['down', 'left', 'right', 'up'].indexOf(n.dir) * 3); }
-    n.sprite.setPosition(n.x, n.y).setDepth(n.y); n.label.setPosition(n.x, n.y - 42);
+    n.sprite.setPosition(n.x, n.y).setDepth(n.y); n.label.setPosition(n.x, n.y - 56);
   }
   reroute(n) {
     const obst = this.obstTiles(n); let dest = n.dest;
@@ -736,6 +754,7 @@ window.__yx = {
   talkTo(id) { scene.talk(scene.npcs.find((n) => n.def.id === id)); },
   advance() { advanceDialog(); }, openWardrobe() { wd.open(); }, closeWardrobe() { wd.close(); },
   freeze(v) { state.frozen = v; },
+  A: appearance, appearance: () => ({ ...appearance.state }), setHair(style, color, tips) { appearance.set({ hairStyle: style, hairColor: color, ...(tips !== undefined ? { hairTips: tips } : {}) }); }, setExpr: setBustExpr, chibiChars, openHair() { hp.open(); }, closeHair() { hp.close(); },
   playNode(id, opts) { playScene(nodes.find((n) => n.id === id), opts); },
   startFight(o) { return startBattle(o); },
   contactFox(i = 0, fs) { scene.contact(scene.foxes[i], fs); },
