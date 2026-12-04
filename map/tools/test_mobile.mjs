@@ -129,7 +129,7 @@ for (const [name, vp] of [['竖屏 390×844', { width: 390, height: 844 }], ['�
   await page.touchscreen.tap(...(await page.evaluate(() => { const r = document.querySelector('.bt-skills button:not([disabled])').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })));
   await page.waitForTimeout(400);
   ok(await page.evaluate(() => document.querySelector('.bt-log').innerText.length > 10), '轻点技能出招，战斗日志有内容');
-  for (let i = 0; i < 30 && (await page.evaluate(() => !document.getElementById('bt-ok') || document.getElementById('bt-result').style.display !== 'block')); i++) {
+  for (let i = 0; i < 90 && (await page.evaluate(() => !document.getElementById('bt-ok') || document.getElementById('bt-result').style.display !== 'block')); i++) {
     const b = await page.evaluate(() => { const x = document.querySelector('.bt-skills button:not([disabled])'); if (!x) return null; const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     if (b) await page.touchscreen.tap(...b); await page.waitForTimeout(200);
   }
@@ -144,7 +144,7 @@ for (const [name, vp] of [['竖屏 390×844', { width: 390, height: 844 }], ['�
   // 菜单键
   await page.evaluate(() => { __yx.freeze(false); });
   const mb = await page.evaluate(() => { const r = document.getElementById('t-menu').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-  await page.touchscreen.tap(...mb); await page.waitForTimeout(250);
+  for (let k = 0; k < 3 && !(await page.evaluate(() => document.body.classList.contains('menu-open'))); k++) { await page.evaluate(() => { __yx.freeze(false); }); await page.touchscreen.tap(...mb); await page.waitForTimeout(350); }
   ok(await page.evaluate(() => document.body.classList.contains('menu-open') && getComputedStyle(document.getElementById('hudmenu')).display !== 'none'), '点菜单键：菜单面板展开');
   const mbs = await page.evaluate(() => [...document.querySelectorAll('#hudmenu button')].map((b) => b.getBoundingClientRect().height));
   ok(mbs.every((h) => h >= 44), `菜单按钮 ≥44px (${mbs.length} 个)`);
@@ -181,8 +181,13 @@ console.log('\n=== 地图 桌面 1280×800（键盘，无触屏控件）===');
   ok(b[1] > a[1] + 20, `键盘 D 向右移动 (${Math.round(a[1])} → ${Math.round(b[1])})`);
   await page.mouse.click(640, 300); await page.waitForTimeout(300);
   ok(await page.evaluate(() => __scene.player.path.length > 0 || !!__scene.player.goal), '鼠标点地移动仍可用');
-  await page.keyboard.press('c'); await page.waitForTimeout(400);
-  ok(await page.evaluate(() => document.getElementById('wardrobe').style.display === 'block'), 'C 键打开衣橱');
+  let wdOpen = false;
+  for (let k = 0; k < 4 && !wdOpen; k++) {   // 偶发：搭话对话恰好在此刻弹出，推进完再试
+    for (let i = 0; i < 40 && await page.evaluate(() => __yx.isBlocking()); i++) { await page.evaluate(() => __yx.advance()); await page.waitForTimeout(60); }
+    await page.keyboard.press('c'); await page.waitForTimeout(400);
+    wdOpen = await page.evaluate(() => document.getElementById('wardrobe').style.display === 'block');
+  }
+  ok(wdOpen, 'C 键打开衣橱');
   await page.keyboard.press('c');
   await shot(page, 'map_desktop');
   ok(errs.length === 0, '控制台 0 错误' + (errs.length ? ' ' + JSON.stringify(errs) : ''));

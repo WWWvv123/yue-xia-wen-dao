@@ -1,0 +1,103 @@
+
+=== 地图 竖屏 390×844 ===
+ok   触屏界面已启用（body.touch）
+ok   摇杆 / 交互键 / 菜单键可见
+ok   触屏按钮 ≥44px
+ok   HUD 菜单存在
+ok   画布 CSS 尺寸贴合视口 (390×844 vs 390×844)
+ok   画布按 DPR 放大绘制 (780px 内部宽, dpr=3)
+ok   页面不可滚动 [0,0,true,true]
+ok   viewport meta：width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover
+ok   touch-action:none / overscroll-behavior:none
+ok   按住摇杆：摇杆高亮
+ok   摇杆向右：玩家 [26,26] → [32,26]
+ok   松手即停
+ok   点地移动：玩家走向点击格 → [27,26] 目标 {"x":27,"y":26}
+ok   靠近 NPC：交互键高亮（交谈）
+ok   点交互键：对话框打开
+ok   对话中摇杆/按钮隐藏
+ok   对话文字 ≥16px
+ok   对话框在屏内 0,631,390,213
+ok   轻点对话框可逐句推进并结束
+ok   夜晚 (30,8) 触发 1-1 剧情对话
+ok   选项按钮 ≥44px 高 (48,48)
+ok   轻点选项生效
+ok   战斗界面打开
+ok   战斗框在屏内 0,0,390,844
+ok   技能按钮 ≥44px 且全部可见 (5 个)
+ok   轻点技能出招，战斗日志有内容
+ok   轻点“继续”关闭战斗
+ok   点菜单键：菜单面板展开
+ok   菜单按钮 ≥44px (8 个)
+ok   菜单 → 衣橱 打开（菜单自动收起）
+ok   衣橱适配屏宽，关闭键 ≥44px
+ok   关闭衣橱
+ok   旋转后画布跟随视口 (844,390,844,390)
+ok   控制台 0 错误
+
+=== 地图 横屏 844×390 ===
+ok   触屏界面已启用（body.touch）
+ok   摇杆 / 交互键 / 菜单键可见
+ok   触屏按钮 ≥44px
+ok   HUD 菜单存在
+ok   画布 CSS 尺寸贴合视口 (844×390 vs 844×390)
+ok   画布按 DPR 放大绘制 (1688px 内部宽, dpr=3)
+ok   页面不可滚动 [0,0,true,true]
+ok   viewport meta：width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover
+ok   touch-action:none / overscroll-behavior:none
+ok   按住摇杆：摇杆高亮
+ok   摇杆向右：玩家 [26,26] → [32,26]
+ok   松手即停
+ok   点地移动：玩家走向点击格 → [28,26] 目标 {"x":28,"y":26}
+ok   靠近 NPC：交互键高亮（交谈）
+ok   点交互键：对话框打开
+ok   对话中摇杆/按钮隐藏
+ok   对话文字 ≥16px
+ok   对话框在屏内 0,223,844,167
+ok   轻点对话框可逐句推进并结束
+ok   夜晚 (30,8) 触发 1-1 剧情对话
+ok   选项按钮 ≥44px 高 (48,48)
+ok   轻点选项生效
+ok   战斗界面打开
+ok   战斗框在屏内 0,0,844,390
+ok   技能按钮 ≥44px 且全部可见 (5 个)
+ok   轻点技能出招，战斗日志有内容
+ok   轻点“继续”关闭战斗
+ok   点菜单键：菜单面板展开
+ok   菜单按钮 ≥44px (8 个)
+ok   菜单 → 衣橱 打开（菜单自动收起）
+ok   衣橱适配屏宽，关闭键 ≥44px
+ok   关闭衣橱
+ok   旋转后画布跟随视口 (390,844,390,844)
+ok   控制台 0 错误
+
+=== 地图 桌面 1280×800（键盘，无触屏控件）===
+ok   桌面：无 body.touch
+ok   桌面：触屏控件隐藏
+ok   桌面：HUD 按钮仍在顶栏
+ok   桌面：操作提示保留
+ok   键盘 D 向右移动 (848 → 955)
+ok   鼠标点地移动仍可用
+ok   C 键打开衣橱
+ok   控制台 0 错误
+
+=== 首页 竖屏 390×844 ===
+ok   首页有“进入外门地图”入口 (320×109) → ./map/
+ok   首页无横向溢出
+ok   首页 viewport meta
+ok   首页 touch-action:manipulation（禁双击缩放）
+ok   首页正文/选项字号 ≥16px (18.24,16.8,16)
+ok   点入口跳到 /map/：http://127.0.0.1:8841/map/
+ok   地图页加载完成
+ok   控制台 0 错误
+
+=== 首页 桌面 1280×800 ===
+ok   首页有“进入外门地图”入口 (558×85) → ./map/
+ok   首页无横向溢出
+ok   首页 viewport meta
+ok   首页 touch-action:manipulation（禁双击缩放）
+ok   点入口跳到 /map/：http://127.0.0.1:8841/map/
+ok   地图页加载完成
+ok   控制台 0 错误
+
+全部通过
