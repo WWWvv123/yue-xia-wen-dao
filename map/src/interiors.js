@@ -1,8 +1,9 @@
 // 室内场景控制器（Phaser 侧）。外门图仍由 main.js 的 MapScene 负责；本模块在同一个场景里叠加 5 张室内图，
 // 切换时只换"当前地图"（显示哪组图层、玩家用哪张碰撞网格、相机边界），NPC 日程照旧在外门坐标里跑（室内时隐藏）。
 // 纯逻辑在 maps.js / save.js。
-import * as M from './maps.js';
-import * as SV from './save.js';
+import { V } from './ver.js?v=71888d3b3f';
+import * as M from './maps.js?v=71888d3b3f';
+import * as SV from './save.js?v=71888d3b3f';
 
 const TS = M.TS, FEET = 24;
 const Tl = (x, y) => ({ x: x * TS + 16, y: y * TS + FEET });
@@ -38,8 +39,8 @@ export class Interiors {
 
   // ---- Phaser ----
   preload(scene) {
-    scene.load.image('itiles', 'assets/tiles/interior.png');
-    for (const id in this.reg.maps) scene.load.tilemapTiledJSON('in_' + id, this.reg.maps[id].file);
+    scene.load.image('itiles', V('assets/tiles/interior.png'));
+    for (const id in this.reg.maps) scene.load.tilemapTiledJSON('in_' + id, V(this.reg.maps[id].file));
   }
   create(scene, outerLayers, outerDeco) {
     this.scene = scene; this.outerLayers = outerLayers; this.outerDeco = outerDeco;
