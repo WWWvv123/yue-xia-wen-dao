@@ -1,0 +1,33 @@
+{
+  "perf": [
+    {
+      "ready": "1",
+      "itemCount": 217,
+      "mem": {
+        "usedMB": 5.2,
+        "totalMB": 7.29
+      },
+      "fps": 60,
+      "searchMs": 2.3,
+      "filterMs": 0.7999999998137355,
+      "lastFilterMs": 0.6999999992549419,
+      "label": "200",
+      "loadSec": 0.767
+    },
+    {
+      "ready": "1",
+      "itemCount": 2217,
+      "mem": {
+        "usedMB": 13.01,
+        "totalMB": 21.44
+      },
+      "fps": 60,
+      "searchMs": 6.1,
+      "filterMs": 4.2999999998137355,
+      "lastFilterMs": 6.2999999998137355,
+      "label": "2000",
+      "loadSec": 0.773
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1874 @@
+{
+ "version": 2,
+ "canvas": {
+  "w": 560,
+  "h": 1120
+ },
+ "bases": {
+  "female": {
+   "name": "女底模（旧版 base-female 衍生，成年女性官方底模待重绘）",
+   "body": "body",
+   "head": "head_front",
+   "head_z": 90,
+   "body_z": 10,
+   "dir": "assets/nikki/female/layers"
+  },
+  "male": {
+   "name": "男底模（base-male 衍生）",
+   "body": "body",
+   "head": "head_front",
+   "head_z": 90,
+   "body_z": 10,
+   "dir": "assets/nikki/male/layers"
+  }
+ },
+ "slots": {
+  "occupancy": [
+   "top",
+   "bottom",
+   "outer",
+   "inner",
+   "shoes",
+   "acc"
+  ],
+  "z": {
+   "outer_back": 5,
+   "body": 10,
+   "under": 13,
+   "swim": 14,
+   "shoes": 20,
+   "bottom": 25,
+   "skirt": 30,
+   "top": 40,
+   "outer": 60,
+   "outer_front": 62,
+   "head_front": 90,
+   "acc": 95
+  }
+ },
+ "dims": [
+  "清雅",
+  "华贵",
+  "飒爽",
+  "妩媚",
+  "素朴"
+ ],
+ "tags": [
+  "宗门",
+  "宴会",
+  "出行",
+  "夜行",
+  "居家"
+ ],
+ "qi": [
+  "金",
+  "木",
+  "水",
+  "火",
+  "土",
+  "太阴",
+  "血月"
+ ],
+ "items": {
+  "top_p002": {
+   "name": "备用女弟子上衣",
+   "sex": "female",
+   "group": "top",
+   "occupies": [
+    "top"
+   ],
+   "layers": [
+    {
+     "id": "top_p002",
+     "z": 40
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 1,
+    "飒爽": 2,
+    "妩媚": 1,
+    "素朴": 7
+   },
+   "tags": [
+    "宗门",
+    "居家"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "top_p002"
+    ]
+   },
+   "kind": "top",
+   "aesthetic": [
+    "素朴",
+    "清雅"
+   ],
+   "palette": {
+    "family": "天水",
+    "hex": [
+     "#B7C6D4",
+     "#F4F0E8",
+     "#E2B6B8"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4",
+     "default": true
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    },
+    {
+     "name": "浅樱",
+     "swatch": "qianying",
+     "hex": "#E2B6B8"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "trousers",
+     "skirt",
+     "outer",
+     "shoes",
+     "acc",
+     "under"
+    ],
+    "tags": [
+     "宗门",
+     "居家",
+     "出行"
+    ],
+    "aesthetic": [
+     "素朴",
+     "清雅"
+    ],
+    "items": [
+     "bottom_p033",
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "incompatible": []
+   },
+   "fit": {
+    "waistY": null
+   }
+  },
+  "skirt_p015": {
+   "name": "浅樱襦裙",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "skirt_p015",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 3,
+    "飒爽": 0,
+    "妩媚": 4,
+    "素朴": 2
+   },
+   "tags": [
+    "宴会",
+    "出行"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "skirt_p015"
+    ]
+   },
+   "kind": "skirt",
+   "aesthetic": [
+    "清雅",
+    "妩媚"
+   ],
+   "palette": {
+    "family": "浅樱",
+    "hex": [
+     "#E2B6B8",
+     "#B7C6D4",
+     "#F4F0E8"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "浅樱",
+     "swatch": "qianying",
+     "hex": "#E2B6B8",
+     "default": true
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "top",
+     "dress",
+     "outer",
+     "shoes",
+     "acc",
+     "under",
+     "swim"
+    ],
+    "tags": [
+     "宴会",
+     "出行"
+    ],
+    "aesthetic": [
+     "清雅",
+     "妩媚"
+    ],
+    "items": [
+     "dress_sakura",
+     "outer_p092",
+     "cape_p090",
+     "acc_crown"
+    ],
+    "incompatible": [
+     "bottom_p033",
+     "sw_sarong"
+    ]
+   },
+   "fit": {
+    "waistY": 410,
+    "hemY": 1030,
+    "length": "长"
+   }
+  },
+  "bottom_p033": {
+   "name": "素绫宽裤",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "bottom_p033",
+     "z": 25
+    }
+   ],
+   "dims": {
+    "清雅": 4,
+    "华贵": 0,
+    "飒爽": 5,
+    "妩媚": 0,
+    "素朴": 7
+   },
+   "tags": [
+    "出行",
+    "宗门"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "bottom_p033"
+    ]
+   },
+   "kind": "trousers",
+   "aesthetic": [
+    "素朴",
+    "飒爽"
+   ],
+   "palette": {
+    "family": "牙白",
+    "hex": [
+     "#E6DCD0",
+     "#3C3D42",
+     "#B7C6D4"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "牙白",
+     "swatch": "yabai",
+     "hex": "#E6DCD0",
+     "default": true
+    },
+    {
+     "name": "墨灰",
+     "swatch": "mohui",
+     "hex": "#3C3D42"
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "top",
+     "outer",
+     "shoes",
+     "acc",
+     "under"
+    ],
+    "tags": [
+     "出行",
+     "宗门"
+    ],
+    "aesthetic": [
+     "素朴",
+     "飒爽"
+    ],
+    "items": [
+     "top_p002",
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "skirt_p015",
+     "sw_sarong",
+     "sw_one",
+     "sw_bik"
+    ]
+   },
+   "fit": {
+    "waistY": 410,
+    "hemY": 1019,
+    "length": "长"
+   }
+  },
+  "dress_sakura": {
+   "name": "樱粉襦裙套装（上襦+裙）",
+   "sex": "female",
+   "group": "dress",
+   "occupies": [
+    "top",
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "top_p002",
+     "z": 40
+    },
+    {
+     "id": "skirt_p015",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 3,
+    "飒爽": 0,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "宴会",
+    "出行"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "top_p002",
+     "skirt_p015"
+    ]
+   },
+   "desc": "连身/套装类：同时占用上衣和下装，穿上时会脱下它们，反之亦然",
+   "kind": "dress",
+   "aesthetic": [
+    "清雅"
+   ],
+   "palette": {
+    "family": "浅樱",
+    "hex": [
+     "#E2B6B8",
+     "#B7C6D4",
+     "#F4F0E8"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "樱粉",
+     "swatch": "qianying",
+     "default": true,
+     "layers": {
+      "top_p002": "#B7C6D4",
+      "skirt_p015": "#E2B6B8"
+     }
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "outer",
+     "shoes",
+     "acc"
+    ],
+    "tags": [
+     "宴会",
+     "出行"
+    ],
+    "aesthetic": [
+     "清雅",
+     "妩媚"
+    ],
+    "items": [
+     "outer_p092",
+     "cape_p090",
+     "acc_crown",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "top_p002",
+     "skirt_p015",
+     "bottom_p033"
+    ]
+   },
+   "fit": {
+    "waistY": 410,
+    "hemY": 1030,
+    "length": "长"
+   }
+  },
+  "shoes_yl": {
+   "name": "月白云履",
+   "sex": "female",
+   "group": "shoes",
+   "occupies": [
+    "shoes"
+   ],
+   "layers": [
+    {
+     "id": "shoes_yl",
+     "z": 20
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 2,
+    "飒爽": 1,
+    "妩媚": 1,
+    "素朴": 4
+   },
+   "tags": [
+    "宗门",
+    "出行"
+   ],
+   "qi": null,
+   "kind": "shoes",
+   "aesthetic": [
+    "清雅",
+    "素朴"
+   ],
+   "palette": {
+    "family": "月白",
+    "hex": [
+     "#F4F0E8",
+     "#C9CDD6",
+     "#3C3D42"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8",
+     "default": true
+    },
+    {
+     "name": "银辉",
+     "swatch": "yinhui",
+     "hex": "#C9CDD6"
+    },
+    {
+     "name": "墨灰",
+     "swatch": "mohui",
+     "hex": "#3C3D42"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "top",
+     "skirt",
+     "trousers",
+     "dress",
+     "outer",
+     "under",
+     "swim",
+     "sarong"
+    ],
+    "tags": [
+     "宗门",
+     "出行"
+    ],
+    "aesthetic": [
+     "清雅",
+     "素朴"
+    ],
+    "items": [],
+    "incompatible": []
+   },
+   "dye": {
+    "layers": [
+     "shoes_yl"
+    ]
+   }
+  },
+  "outer_p092": {
+   "name": "鹤氅（广袖外袍）",
+   "sex": "female",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "outer_p092",
+     "z": 60
+    }
+   ],
+   "dims": {
+    "清雅": 8,
+    "华贵": 5,
+    "飒爽": 2,
+    "妩媚": 0,
+    "素朴": 2
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "木",
+   "dye": {
+    "layers": [
+     "outer_p092"
+    ]
+   },
+   "kind": "outer",
+   "aesthetic": [
+    "清雅"
+   ],
+   "palette": {
+    "family": "月白",
+    "hex": [
+     "#F4F0E8",
+     "#B7C6D4",
+     "#A8B59A"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8",
+     "default": true
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    },
+    {
+     "name": "浅荷",
+     "swatch": "qianhe",
+     "hex": "#A8B59A"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "top",
+     "skirt",
+     "trousers",
+     "dress",
+     "under",
+     "swim",
+     "shoes",
+     "acc"
+    ],
+    "tags": [
+     "宗门",
+     "宴会"
+    ],
+    "aesthetic": [
+     "清雅",
+     "华贵"
+    ],
+    "items": [
+     "dress_sakura",
+     "bottom_p033",
+     "acc_crown",
+     "uw_lace"
+    ],
+    "incompatible": []
+   }
+  },
+  "cape_p090": {
+   "name": "月华披风（前后两层）",
+   "sex": "female",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "cape_p090_back",
+     "z": 5
+    },
+    {
+     "id": "cape_p090_front",
+     "z": 62
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 7,
+    "飒爽": 2,
+    "妩媚": 3,
+    "素朴": 0
+   },
+   "tags": [
+    "宴会",
+    "夜行"
+   ],
+   "qi": "太阴",
+   "kind": "outer",
+   "aesthetic": [
+    "华贵",
+    "清雅"
+   ],
+   "palette": {
+    "family": "银辉",
+    "hex": [
+     "#C9CDD6",
+     "#B7C6D4",
+     "#3E5A6A"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "银辉",
+     "swatch": "yinhui",
+     "hex": "#C9CDD6",
+     "default": true
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    },
+    {
+     "name": "黛青",
+     "swatch": "daiqing",
+     "hex": "#3E5A6A"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "dress",
+     "top",
+     "skirt",
+     "shoes",
+     "acc"
+    ],
+    "tags": [
+     "宴会",
+     "夜行"
+    ],
+    "aesthetic": [
+     "华贵",
+     "清雅"
+    ],
+    "items": [
+     "dress_sakura",
+     "acc_crown",
+     "uw_moon"
+    ],
+    "incompatible": []
+   },
+   "dye": {
+    "layers": [
+     "cape_p090_back"
+    ]
+   }
+  },
+  "uw_dudou": {
+   "name": "樱粉肚兜睡衣套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_dudou",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 0,
+    "飒爽": 0,
+    "妩媚": 6,
+    "素朴": 3
+   },
+   "tags": [
+    "居家"
+   ],
+   "qi": "木",
+   "kind": "under",
+   "aesthetic": [
+    "妩媚"
+   ],
+   "palette": {
+    "family": "浅樱",
+    "hex": [
+     "#E2B6B8",
+     "#F4F0E8",
+     "#C27575"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "浅樱",
+     "swatch": "qianying",
+     "hex": "#E2B6B8",
+     "default": true
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    },
+    {
+     "name": "绯霞",
+     "swatch": "feixia",
+     "hex": "#C27575"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "shoes",
+     "outer"
+    ],
+    "tags": [
+     "居家"
+    ],
+    "aesthetic": [
+     "妩媚",
+     "素朴"
+    ],
+    "items": [
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "sw_one",
+     "sw_bik"
+    ]
+   },
+   "dye": {
+    "layers": [
+     "uw_dudou"
+    ]
+   }
+  },
+  "uw_moon": {
+   "name": "月白绣月套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_moon",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 2,
+    "飒爽": 0,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "居家",
+    "夜行"
+   ],
+   "qi": "太阴",
+   "kind": "under",
+   "aesthetic": [
+    "清雅"
+   ],
+   "palette": {
+    "family": "月白",
+    "hex": [
+     "#F4F0E8",
+     "#B7C6D4",
+     "#C9CDD6"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8",
+     "default": true
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    },
+    {
+     "name": "银辉",
+     "swatch": "yinhui",
+     "hex": "#C9CDD6"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "shoes",
+     "outer"
+    ],
+    "tags": [
+     "居家",
+     "夜行"
+    ],
+    "aesthetic": [
+     "清雅"
+    ],
+    "items": [
+     "cape_p090",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "sw_one",
+     "sw_bik"
+    ]
+   },
+   "dye": {
+    "layers": [
+     "uw_moon"
+    ]
+   }
+  },
+  "uw_lace": {
+   "name": "象牙蕾丝套",
+   "sex": "female",
+   "group": "under",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "uw_lace",
+     "z": 13
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 4,
+    "飒爽": 0,
+    "妩媚": 8,
+    "素朴": 1
+   },
+   "tags": [
+    "居家",
+    "夜行"
+   ],
+   "qi": null,
+   "kind": "under",
+   "aesthetic": [
+    "妩媚"
+   ],
+   "palette": {
+    "family": "牙白",
+    "hex": [
+     "#E6DCD0",
+     "#E2B6B8",
+     "#B7C6D4"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "牙白",
+     "swatch": "yabai",
+     "hex": "#E6DCD0",
+     "default": true
+    },
+    {
+     "name": "浅樱",
+     "swatch": "qianying",
+     "hex": "#E2B6B8"
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "shoes",
+     "outer"
+    ],
+    "tags": [
+     "居家",
+     "夜行"
+    ],
+    "aesthetic": [
+     "妩媚",
+     "华贵"
+    ],
+    "items": [
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "sw_one",
+     "sw_bik"
+    ]
+   },
+   "dye": {
+    "layers": [
+     "uw_lace"
+    ]
+   }
+  },
+  "sw_one": {
+   "name": "荷叶连体泳装",
+   "sex": "female",
+   "group": "swim",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "sw_one",
+     "z": 14
+    }
+   ],
+   "dims": {
+    "清雅": 4,
+    "华贵": 1,
+    "飒爽": 2,
+    "妩媚": 2,
+    "素朴": 6
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "水",
+   "kind": "swim",
+   "aesthetic": [
+    "素朴",
+    "清雅"
+   ],
+   "palette": {
+    "family": "浅荷",
+    "hex": [
+     "#A8B59A",
+     "#B7C6D4",
+     "#F4F0E8"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "浅荷",
+     "swatch": "qianhe",
+     "hex": "#A8B59A",
+     "default": true
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "sarong",
+     "shoes",
+     "outer"
+    ],
+    "tags": [
+     "出行"
+    ],
+    "aesthetic": [
+     "素朴",
+     "清雅"
+    ],
+    "items": [
+     "sw_sarong",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "uw_dudou",
+     "uw_moon",
+     "uw_lace",
+     "bottom_p033"
+    ]
+   },
+   "dye": {
+    "layers": [
+     "sw_one"
+    ]
+   }
+  },
+  "sw_bik": {
+   "name": "珊瑚两件式泳装",
+   "sex": "female",
+   "group": "swim",
+   "occupies": [
+    "inner"
+   ],
+   "layers": [
+    {
+     "id": "sw_bik",
+     "z": 14
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 2,
+    "飒爽": 4,
+    "妩媚": 6,
+    "素朴": 2
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "火",
+   "kind": "swim",
+   "aesthetic": [
+    "妩媚",
+    "飒爽"
+   ],
+   "palette": {
+    "family": "绯霞",
+    "hex": [
+     "#C27575",
+     "#A8B59A",
+     "#B7C6D4"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "绯霞",
+     "swatch": "feixia",
+     "hex": "#C27575",
+     "default": true
+    },
+    {
+     "name": "浅荷",
+     "swatch": "qianhe",
+     "hex": "#A8B59A"
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "sarong",
+     "shoes",
+     "outer"
+    ],
+    "tags": [
+     "出行"
+    ],
+    "aesthetic": [
+     "妩媚",
+     "飒爽"
+    ],
+    "items": [
+     "sw_sarong",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "uw_dudou",
+     "uw_moon",
+     "uw_lace",
+     "bottom_p033"
+    ]
+   },
+   "dye": {
+    "layers": [
+     "sw_bik"
+    ]
+   }
+  },
+  "sw_sarong": {
+   "name": "海浪纱笼（围裙）",
+   "sex": "female",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "sw_sarong",
+     "z": 30
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 3,
+    "飒爽": 1,
+    "妩媚": 3,
+    "素朴": 3
+   },
+   "tags": [
+    "出行"
+   ],
+   "qi": "水",
+   "kind": "sarong",
+   "aesthetic": [
+    "清雅",
+    "华贵"
+   ],
+   "palette": {
+    "family": "天水",
+    "hex": [
+     "#B7C6D4",
+     "#A8B59A",
+     "#F4F0E8"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4",
+     "default": true
+    },
+    {
+     "name": "浅荷",
+     "swatch": "qianhe",
+     "hex": "#A8B59A"
+    },
+    {
+     "name": "月白",
+     "swatch": "yuebai",
+     "hex": "#F4F0E8"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "swim",
+     "shoes"
+    ],
+    "tags": [
+     "出行"
+    ],
+    "aesthetic": [
+     "清雅"
+    ],
+    "items": [
+     "sw_bik",
+     "sw_one",
+     "shoes_yl"
+    ],
+    "incompatible": [
+     "bottom_p033",
+     "skirt_p015"
+    ]
+   },
+   "fit": {
+    "waistY": 410,
+    "hemY": 898,
+    "length": "中"
+   },
+   "dye": {
+    "layers": [
+     "sw_sarong"
+    ]
+   }
+  },
+  "acc_crown": {
+   "name": "束发银冠",
+   "sex": "female",
+   "group": "acc",
+   "occupies": [
+    "acc"
+   ],
+   "layers": [
+    {
+     "id": "acc_crown",
+     "z": 95
+    }
+   ],
+   "dims": {
+    "清雅": 5,
+    "华贵": 7,
+    "飒爽": 2,
+    "妩媚": 1,
+    "素朴": 0
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "太阴",
+   "kind": "acc",
+   "aesthetic": [
+    "华贵",
+    "清雅"
+   ],
+   "palette": {
+    "family": "银辉",
+    "hex": [
+     "#C9CDD6",
+     "#C9B07A"
+    ]
+   },
+   "colorways": [],
+   "compatibleWith": {
+    "kinds": [
+     "dress",
+     "outer",
+     "top",
+     "skirt"
+    ],
+    "tags": [
+     "宗门",
+     "宴会"
+    ],
+    "aesthetic": [
+     "华贵",
+     "清雅"
+    ],
+    "items": [
+     "dress_sakura",
+     "outer_p092",
+     "cape_p090"
+    ],
+    "incompatible": []
+   }
+  },
+  "m_robe": {
+   "name": "云纹道袍（前后两层）",
+   "sex": "male",
+   "group": "outer",
+   "occupies": [
+    "outer"
+   ],
+   "layers": [
+    {
+     "id": "m_robe_back",
+     "z": 5
+    },
+    {
+     "id": "m_robe_front",
+     "z": 60
+    }
+   ],
+   "dims": {
+    "清雅": 6,
+    "华贵": 5,
+    "飒爽": 4,
+    "妩媚": 0,
+    "素朴": 2
+   },
+   "tags": [
+    "宗门",
+    "宴会"
+   ],
+   "qi": "水",
+   "dye": {
+    "layers": [
+     "m_robe_front",
+     "m_robe_back"
+    ]
+   },
+   "kind": "outer",
+   "aesthetic": [
+    "清雅",
+    "华贵"
+   ],
+   "palette": {
+    "family": "黛青",
+    "hex": [
+     "#3E5A6A",
+     "#3C3D42",
+     "#B7C6D4"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "黛青",
+     "swatch": "daiqing",
+     "hex": "#3E5A6A",
+     "default": true
+    },
+    {
+     "name": "墨灰",
+     "swatch": "mohui",
+     "hex": "#3C3D42"
+    },
+    {
+     "name": "天水",
+     "swatch": "tianshui",
+     "hex": "#B7C6D4"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "trousers",
+     "shoes"
+    ],
+    "tags": [
+     "宗门",
+     "宴会"
+    ],
+    "aesthetic": [
+     "清雅",
+     "华贵"
+    ],
+    "items": [
+     "m_trousers",
+     "m_boots"
+    ],
+    "incompatible": []
+   }
+  },
+  "m_trousers": {
+   "name": "玄色长裤",
+   "sex": "male",
+   "group": "bottom",
+   "occupies": [
+    "bottom"
+   ],
+   "layers": [
+    {
+     "id": "m_trousers",
+     "z": 25
+    }
+   ],
+   "dims": {
+    "清雅": 2,
+    "华贵": 1,
+    "飒爽": 6,
+    "妩媚": 0,
+    "素朴": 6
+   },
+   "tags": [
+    "出行",
+    "夜行"
+   ],
+   "qi": null,
+   "dye": {
+    "layers": [
+     "m_trousers"
+    ]
+   },
+   "kind": "trousers",
+   "aesthetic": [
+    "素朴",
+    "飒爽"
+   ],
+   "palette": {
+    "family": "墨灰",
+    "hex": [
+     "#3C3D42",
+     "#3E5A6A",
+     "#D5D2CB"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "墨灰",
+     "swatch": "mohui",
+     "hex": "#3C3D42",
+     "default": true
+    },
+    {
+     "name": "黛青",
+     "swatch": "daiqing",
+     "hex": "#3E5A6A"
+    },
+    {
+     "name": "云灰",
+     "swatch": "yunghui",
+     "hex": "#D5D2CB"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "outer",
+     "shoes"
+    ],
+    "tags": [
+     "出行",
+     "夜行"
+    ],
+    "aesthetic": [
+     "飒爽",
+     "素朴"
+    ],
+    "items": [
+     "m_robe",
+     "m_boots"
+    ],
+    "incompatible": []
+   },
+   "fit": {
+    "waistY": 534,
+    "hemY": 1012,
+    "length": "长"
+   }
+  },
+  "m_boots": {
+   "name": "黑革短靴",
+   "sex": "male",
+   "group": "shoes",
+   "occupies": [
+    "shoes"
+   ],
+   "layers": [
+    {
+     "id": "m_boots",
+     "z": 20
+    }
+   ],
+   "dims": {
+    "清雅": 1,
+    "华贵": 2,
+    "飒爽": 7,
+    "妩媚": 0,
+    "素朴": 4
+   },
+   "tags": [
+    "出行",
+    "夜行"
+   ],
+   "qi": null,
+   "kind": "shoes",
+   "aesthetic": [
+    "飒爽"
+   ],
+   "palette": {
+    "family": "玄黑",
+    "hex": [
+     "#1A1B1E",
+     "#3C3D42",
+     "#3E5A6A"
+    ]
+   },
+   "colorways": [
+    {
+     "name": "玄黑",
+     "swatch": "xuanhei",
+     "hex": "#1A1B1E",
+     "default": true
+    },
+    {
+     "name": "墨灰",
+     "swatch": "mohui",
+     "hex": "#3C3D42"
+    },
+    {
+     "name": "黛青",
+     "swatch": "daiqing",
+     "hex": "#3E5A6A"
+    }
+   ],
+   "compatibleWith": {
+    "kinds": [
+     "outer",
+     "trousers"
+    ],
+    "tags": [
+     "出行",
+     "夜行"
+    ],
+    "aesthetic": [
+     "飒爽"
+    ],
+    "items": [
+     "m_robe",
+     "m_trousers"
+    ],
+    "incompatible": []
+   },
+   "dye": {
+    "layers": [
+     "m_boots"
+    ]
+   }
+  }
+ },
+ "presets": {
+  "female": {
+   "宗门·守山便装": {
+    "items": [
+     "top_p002",
+     "bottom_p033",
+     "shoes_yl"
+    ],
+    "style": "宗门"
+   },
+   "宗门·鹤氅长裤": {
+    "items": [
+     "bottom_p033",
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "style": "宗门"
+   },
+   "宗门·弟子常服": {
+    "items": [
+     "top_p002",
+     "bottom_p033",
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "style": "宗门"
+   },
+   "宴会·樱粉配鹤氅": {
+    "items": [
+     "dress_sakura",
+     "outer_p092",
+     "shoes_yl",
+     "acc_crown"
+    ],
+    "style": "宴会"
+   },
+   "宴会·月华赴宴": {
+    "items": [
+     "dress_sakura",
+     "cape_p090",
+     "shoes_yl",
+     "acc_crown"
+    ],
+    "style": "宴会"
+   },
+   "宴会·月白礼服": {
+    "items": [
+     "dress_sakura",
+     "outer_p092",
+     "shoes_yl",
+     "acc_crown"
+    ],
+    "style": "宴会",
+    "colorways": {
+     "dress_sakura": "月白",
+     "outer_p092": "月白"
+    }
+   },
+   "出行·山道便装": {
+    "items": [
+     "top_p002",
+     "bottom_p033",
+     "shoes_yl"
+    ],
+    "style": "出行",
+    "colorways": {
+     "top_p002": "天水",
+     "bottom_p033": "牙白"
+    }
+   },
+   "出行·海边纱笼": {
+    "items": [
+     "sw_bik",
+     "sw_sarong",
+     "shoes_yl"
+    ],
+    "style": "出行"
+   },
+   "出行·荷叶泳装": {
+    "items": [
+     "sw_one"
+    ],
+    "style": "出行"
+   },
+   "夜行·月华披风": {
+    "items": [
+     "dress_sakura",
+     "cape_p090",
+     "acc_crown"
+    ],
+    "style": "夜行",
+    "colorways": {
+     "cape_p090": "黛青",
+     "dress_sakura": "天水"
+    }
+   },
+   "夜行·月白绣月": {
+    "items": [
+     "uw_moon"
+    ],
+    "style": "夜行"
+   },
+   "居家·樱粉睡衣": {
+    "items": [
+     "uw_dudou"
+    ],
+    "style": "居家"
+   },
+   "居家·月白绣月": {
+    "items": [
+     "uw_moon"
+    ],
+    "style": "居家"
+   },
+   "居家·蕾丝配鹤氅": {
+    "items": [
+     "uw_lace",
+     "outer_p092",
+     "shoes_yl"
+    ],
+    "style": "居家"
+   },
+   "只看底模": {
+    "items": [],
+    "style": null
+   }
+  },
+  "male": {
+   "宗门·玄衣远行": {
+    "items": [
+     "m_trousers",
+     "m_boots",
+     "m_robe"
+    ],
+    "style": "宗门"
+   },
+   "宗门·青袍闲修": {
+    "items": [
+     "m_trousers",
+     "m_boots",
+     "m_robe"
+    ],
+    "style": "宗门",
+    "colorways": {
+     "m_robe": "天水"
+    }
+   },
+   "宴会·黛青赴会": {
+    "items": [
+     "m_robe",
+     "m_trousers"
+    ],
+    "style": "宴会"
+   },
+   "宴会·墨袍夜宴": {
+    "items": [
+     "m_robe",
+     "m_trousers"
+    ],
+    "style": "宴会",
+    "colorways": {
+     "m_robe": "墨灰",
+     "m_trousers": "墨灰"
+    }
+   },
+   "出行·便装远行": {
+    "items": [
+     "m_trousers",
+     "m_boots"
+    ],
+    "style": "出行"
+   },
+   "出行·青袍出行": {
+    "items": [
+     "m_robe",
+     "m_trousers",
+     "m_boots"
+    ],
+    "style": "出行",
+    "colorways": {
+     "m_robe": "天水"
+    }
+   },
+   "夜行·墨衣夜行": {
+    "items": [
+     "m_robe",
+     "m_trousers",
+     "m_boots"
+    ],
+    "style": "夜行",
+    "colorways": {
+     "m_robe": "墨灰",
+     "m_trousers": "墨灰"
+    }
+   },
+   "夜行·玄靴夜路": {
+    "items": [
+     "m_trousers",
+     "m_boots"
+    ],
+    "style": "夜行"
+   },
+   "居家·道袍闲居": {
+    "items": [
+     "m_robe"
+    ],
+    "style": "居家"
+   },
+   "居家·青袍散修": {
+    "items": [
+     "m_robe"
+    ],
+    "style": "居家",
+    "colorways": {
+     "m_robe": "天水"
+    }
+   },
+   "只看底模": {
+    "items": [],
+    "style": null
+   }
+  }
+ },
+ "paletteRef": "palette.json",
+ "fit": {
+  "female": {
+   "waistY": 410,
+   "lengthTiers": {
+    "短": {
+     "hemY": 570,
+     "note": "内衣短裤、泳装下沿"
+    },
+    "中": {
+     "hemY": 900,
+     "note": "纱笼，过膝至小腿"
+    },
+    "长": {
+     "hemY": 1020,
+     "note": "襦裙、宽裤，及踝、略盖鞋面"
+    }
+   }
+  },
+  "male": {
+   "waistY": 534,
+   "lengthTiers": {
+    "长": {
+     "hemY": 1012,
+     "note": "长裤及踝"
+    },
+    "靴": {
+     "hemY": 1081,
+     "note": "短靴"
+    }
+   }
+  }
+ },
+ "exclusivity": {
+  "occupy": "占同一 occupies 槽位的衣装互斥：穿上时自动脱下冲突件，并弹出简短提示。",
+  "kinds": {
+   "skirt": {
+    "mutexKinds": [
+     "trousers",
+     "sarong",
+     "dress"
+    ],
+    "reason": "裙/襦裙与长裤、纱笼不能同穿"
+   },
+   "trousers": {
+    "mutexKinds": [
+     "skirt",
+     "sarong",
+     "dress",
+     "swim"
+    ],
+    "reason": "长裤与裙、纱笼、泳装不能同穿"
+   },
+   "sarong": {
+    "mutexKinds": [
+     "trousers",
+     "skirt",
+     "dress"
+    ],
+    "reason": "纱笼与长裤、裙不能同穿"
+   },
+   "dress": {
+    "mutexKinds": [
+     "top",
+     "skirt",
+     "trousers",
+     "sarong"
+    ],
+    "reason": "连身/套装与上衣、下装不能同穿"
+   },
+   "swim": {
+    "mutexKinds": [
+     "under",
+     "trousers"
+    ],
+    "reason": "泳装与内衣互斥；与长裤互斥（可配纱笼或长裙作罩衫）"
+   },
+   "under": {
+    "mutexKinds": [
+     "swim"
+    ],
+    "reason": "内衣与泳装互斥"
+   }
+  },
+  "allowed": [
+   "外袍/披风可以罩在泳装或睡衣外面",
+   "鞋在泳装上是可选的（不自动脱下）",
+   "内衣可以穿在上衣/下装里面",
+   "发饰不参与互斥"
+  ]
+ },
+ "wardrobeGroups": [
+  "按部位",
+  "按风格",
+  "按套装"
+ ],
+ "slotLabels": {
+  "outer": "外搭",
+  "dress": "连身/套装",
+  "top": "上衣",
+  "bottom": "下装（裤/裙）",
+  "under": "内衣（睡衣套）",
+  "swim": "泳装",
+  "shoes": "鞋",
+  "acc": "发饰"
+ },
+ "presetAliases": {
+  "守山便装": "宗门·守山便装",
+  "樱粉襦裙配鹤氅": "宴会·樱粉配鹤氅",
+  "月华披风": "宴会·月华赴宴",
+  "鹤氅长裤": "宗门·鹤氅长裤",
+  "睡衣": "居家·樱粉睡衣",
+  "蕾丝睡衣配鹤氅": "居家·蕾丝配鹤氅",
+  "海边": "出行·海边纱笼",
+  "荷叶泳装": "出行·荷叶泳装",
+  "玄衣远行": "宗门·玄衣远行",
+  "道袍闲居": "居家·道袍闲居",
+  "便装": "出行·便装远行"
+ }
+}
