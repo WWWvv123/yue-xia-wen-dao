@@ -109,3 +109,54 @@ NPC 与玩家、NPC 与 NPC 之间有简单的占位避让（等待 → 重新�
 - 教学战理论上可败（败则按战败流程）。
 - NPC 立绘是放大后的小精灵，不是正式立绘；衣橱立绘仅林晚。
 - 碰撞为近似实现；极端拥堵时 NPC 会在 6 秒后穿过。
+
+## 迭代 3：可进入的室内场景 + 地图存档（小胡桃，`feat/interiors`）
+
+和外门图在**同一个 MapScene** 里：外门图层照旧，5 张室内图层预先建好、默认隐藏；进门只切换"当前地图"（显示哪组图层、玩家用哪张碰撞网格、相机边界）。NPC 日程、怪物、剧情节点仍在外门坐标里跑，人在室内时 NPC/野狐隐藏，同行的同伴在门外等，出门时站到门口下方。
+
+### 地图
+
+| id | 名称 | 尺寸 | 出生点 | 门 | 交互点（`interact` 层：id / kind） |
+|---|---|---|---|---|---|
+| `library_f1` | 藏书阁·一楼 | 18×13 | `from_outer` (8,11)↑，`from_f2` (15,2)↓ | 出口 (8,12) → 外门 (28,15)；楼梯 (15,1)(16,1) → 二楼 | library_desk/desk、missing_pages/bookshelf、shelf_f1、scroll_rack |
+| `library_f2` | 藏书阁·二楼 | 18×12 | `from_f1` (15,2)↓ | 楼梯 (15,1)(16,1) → 一楼（二楼没有对外的门） | sealed_case/sealed（禁书柜）、reading_table、shelf_f2、railing |
+| `dorm` | 外门居所·林晚的房间 | 14×11 | `from_outer` (6,9)↑，`bed` (2,2) | 出口 (6,10) → 外门 (30,34) | bed/bed（气血回满）、wardrobe/wardrobe（打开衣橱）、writing_desk、tea_table |
+| `elder` | 长老院 | 16×12 | `from_outer` (8,10)↑ | 出口 (8,11) → 外门 (8,14) | elder_desk/desk、incense、painting、elder_scrolls |
+| `canteen` | 膳堂 | 18×12 | `from_outer` (8,10)↑ | 出口 (8,11) → 外门 (10,34) | food_counter/food（气血 +30%）、notice、dining_table |
+
+文件：`assets/tiles/interiors/<id>.json`（Tiled，图层 `ground`、`objects`（碰撞：tileset 里带 `collides` 的 gid）、对象层 `spawns`（id/facing）、`doors`（矩形；`to`=地图 id 或 `outer`，`spawn` 或 `toX/toY/facing`）、`interact`（点；id/kind/text））。tileset `assets/tiles/interior.png`（32 格 × 32px，程序绘制，配色沿用外门）。改图改 `tools/gen_interiors.py` 里的 ASCII 布局后 `python3 tools/gen_interiors.py`（脚本自带可达性自检）；**不会改 waimen.json / tileset.png**。
+
+交互：E 查看，弹一句文字（复用现有对话框）；同时发 `yxwd:interact {map,id,kind}` 事件并设 `flags.seen_<map>_<id>`，剧情/UI 以后可以按 id 接。
+
+### 外门入口（`data/interiors.json` 的 `entrances`）
+
+| 建筑 | 门口格 door | 门内一格 threshold | 进入后 |
+|---|---|---|---|
+| 藏书阁 | (28,15) | (28,14) | library_f1 (8,11) |
+| 外门居所 | (30,34) | (30,33) | dorm (6,9) |
+| 长老院 | (8,14) | (8,13) | elder (8,10) |
+| 膳堂 | (10,34) | (10,33) | canteen (8,10) |
+
+进门规则：站在 threshold 向上走顶到屋檐，或站在 door 向上被人挡住（夜里温行之站在藏书阁 (28,14) 时）；点击建筑本体会自动走到门口进门。**只踩上 threshold 不会进门**，所以居所门内那一排（受害者房 (28,33)/(29,33)/(32,33)、屋顶梯子 (31,33)）和藏书阁二楼锁门 (28,14) 的旧触发都还在。出门：踩到室内的出口格，回到外门的 door 格、面朝下。切图后要先松开方向键才能继续走（防止按住键又走回去）。剧情节点的触发格都在门口（半径 1），进门前就会先触发。
+
+### 存档
+
+- `localStorage['yxwd.save.v1']`，纯逻辑在 `src/save.js`（`makeSave / parseSave / validateSave / applySave / readSave / writeSave / clearSave`）。
+- **每次切图自动存档**；启动时有存档就读档（位置、朝向、状态）。坏档/旧版本号会被忽略（控制台 warn），地图 id 未知、坐标越界或站在墙里会回落到外门出生点。
+- 格式：
+```json
+{ "v": 1, "savedAt": 1764800000000, "map": "dorm", "pos": { "x": 6, "y": 9 }, "facing": "up", "day": 3, "period": "night",
+  "state": { "t": 4020, "weather": "sunny", "flags": {}, "affection": {}, "gainedToday": {}, "talkedDay": {}, "realm": "...", "xp": 0,
+             "lingshi": 100, "xinjing": 50, "hpPct": 1, "items": [], "followers": [], "battles": 0, "nodesDone": [] } }
+```
+  日和时段都由 `state.t` 决定，`day/period` 只是方便看。穿搭仍在 `localStorage['yxwd.outfit']`（衣橱原有）。
+- URL 参数：`?newgame=1` 清档开新局，`?nosave=1` 不读也不写档。调试：`__yx.save() / readSave() / loadSave() / clearSave() / mapId() / enter('dorm')`。
+
+### 测试
+- `node tools/test_save.mjs`（22 项）、`node tools/test_interiors.mjs`（57 项，门/出生点/交互点/入口与外门一致/可达性/进门规则）；`npm test` 跑全部 node 测试。
+- `node tools/test_interiors_ui.mjs [URL] [截图目录]`：无头 Chrome 走一遍 4 个入口、楼梯、出门、交互、刷新读档、点击进门、`?nosave/?newgame`，检查控制台无错误。截图见 `screens/interiors/`。
+
+### 已知限制
+- 室内暂时不放 NPC（刘长老在长老院、温行之夜里在二楼都还是外门门口的位置）；以后可以按 NPC 的 `locId` 把人放进对应室内图。
+- 1-9 首领战、二楼锁门等剧情仍在外门门口格触发，没有搬进二楼。
+- 战败醒来仍在外门居所门口 (30,34)，不是房间里的床上。

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>月下问道 · 外门地图原型</title>
-<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10131a">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#10131a;color:#eee;font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:hidden}
 #game{position:absolute;inset:0}
@@ -55,33 +56,46 @@
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:80;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
 #stats{color:#9fd6ff}
 .hidden{display:none}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head><body>
 <div id="game"></div>
 <div id="hud">
-  <span>第 <b id="day">1</b> 日 · <b id="period">晨</b> · <span id="clock">06:00</span></span>
-  <span>天气：<b id="weather">晴</b></span>
-  <button id="b-skip" title="跳到下一个时段 (T)">跳过时段 (T)</button>
-  <button id="b-day" title="直接跳到次日清晨">下一天</button>
-  <button id="b-weather">切换天气</button>
-  <button id="b-wardrobe">衣橱 (C)</button>
-  <button id="b-hair">发型 (H)</button>
-  <button id="b-sched">日程表 (Tab)</button>
-  <button id="b-flag" title="调试：设置剧情标记，解锁山门/后山出口">解锁出口(调试)</button>
-  <button id="b-pause">暂停时钟</button>
-  <select id="node-pick" title="调试：直接播放剧情节点"></select><button id="b-node">播放节点</button>
-  <span id="stats"></span>
+  <span id="hudtime">第 <b id="day">1</b> 日 · <b id="period">晨</b> · <span id="clock">06:00</span></span>
+  <span id="hudweather"><span class="wl">天气：</span><b id="weather">晴</b></span>
+  <button id="t-menu" class="tbtn" aria-label="菜单" aria-expanded="false">☰ 菜单</button>
+  <div id="hudmenu" class="scroll-ok">
+    <button id="b-skip" title="跳到下一个时段 (T)">跳过时段 (T)</button>
+    <button id="b-day" title="直接跳到次日清晨">下一天</button>
+    <button id="b-weather">切换天气</button>
+    <button id="b-wardrobe">衣橱 (C)</button>
+    <button id="b-hair">发型 (H)</button>
+    <button id="b-sched">日程表 (Tab)</button>
+    <button id="b-flag" title="调试：设置剧情标记，解锁山门/后山出口">解锁出口(调试)</button>
+    <button id="b-pause">暂停时钟</button>
+    <select id="node-pick" title="调试：直接播放剧情节点"></select><button id="b-node">播放节点</button>
+    <span id="stats"></span>
+  </div>
 </div>
 <div id="log"></div>
-<div id="help">WASD/方向键 移动 · 点击地面 走过去 · E/空格 对话/调查 · 碰到NPC也会搭话 · C 衣橱 · T 跳时段 · F 邀请/解散同行 · Tab 日程</div>
+<div id="help">WASD/方向键 移动 · 点击地面 走过去 · E/空格 对话/调查 · 碰到NPC也会搭话 · C 衣橱 · H 发型 · T 跳时段 · F 邀请/解散同行 · Tab 日程</div>
+<div id="touch" aria-hidden="false">
+  <div id="joy" role="application" aria-label="虚拟摇杆"><div id="joy-knob"></div></div>
+  <div id="tact">
+    <button id="t-follow" class="tbtn small" aria-label="邀请或解散同行">同行</button>
+    <button id="t-wardrobe" class="tbtn small" aria-label="衣橱">衣橱</button>
+    <button id="t-act" class="tbtn big" aria-label="对话或交互"><span id="t-act-label">交互</span></button>
+  </div>
+</div>
 <div id="battle"></div><div id="titlecard"></div><div id="fade"></div>
 <div id="toast"></div><div id="prompt"></div>
-<div id="sched"></div>
+<div id="sched" class="scroll-ok"></div>
 <div id="dialog">
   <div class="pl" id="dlg-pl"></div>
   <div class="tx"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-meta"></div><div id="dlg-choices"></div><div id="dlg-hint">E / 空格 / 点击 继续</div></div>
   <div class="pr" id="dlg-pr"><div id="npc-portrait"></div></div>
 </div>
-<div id="wardrobe"><button id="wd-close">关闭 (C)</button><h3>衣橱 · 立绘（分层换装，nikki-std 标准）</h3>
+<div id="wardrobe" class="scroll-ok"><button id="wd-close">关闭 (C)</button><h3>衣橱 · 立绘（分层换装，nikki-std 标准）</h3>
   <div class="row"><div id="wd-doll"></div><div style="flex:1"><div id="wd-presets"></div><div id="wd-slots"></div><div id="wd-stats"></div></div></div></div>
 <div id="hairpicker" class="scroll-ok"><button id="hp-close">关闭 (H)</button><h3>发型 · 发色</h3>
   <div class="hp-row"><div id="hp-preview"><canvas id="hp-bust" width="256" height="256"></canvas><canvas id="hp-walk" width="64" height="80"></canvas></div>

@@ -8,6 +8,8 @@ import { adaptNpcs, flagOf, NODE_LOCMAP, sceneLines } from './story.js';
 import { Appearance } from './appearance.js';
 import { SPR_SCALE, SPR_OY, setupNpcTextures, rebuildPlayerTex, npcBustCss, mountLinBust, loadChibiChars, moodOf } from './chibi.js';
 import { createHairPicker } from './hair-picker.js';
+import { Interiors } from './interiors.js';
+import { isTouch, dpr, joy, initTouch } from './touch.js';
 
 const TS = 32, FEET = 24;                       // 一格 32px；脚底在格内 y+24
 const q = new URLSearchParams(location.search);
@@ -33,6 +35,7 @@ const battleCfg = { realms: realmsCfg, elements: elementsCfg, skills: skillsCfg,
 const wardrobe = await Wardrobe.load();
 const chibiChars = await loadChibiChars();       // 7 位角色参数卡 + 表情键映射
 const appearance = await Appearance.load();       // 发型/发色（data/hair.json；localStorage: yxwd.appearance）
+const interiorData = await Interiors.load(getJSON);     // 室内图（data/interiors.json）
 for (const n of npcData.npcs) {
   const a = aff.npcs.find((x) => x.id === n.id);
   if (a) Object.assign(n, { relation: a.relation, personality: a.personality, likes: a.likes, dislikes: a.dislikes, qi: a.qi, initial: a.initial });
@@ -73,6 +76,12 @@ const day = () => S.dayOf(state.t), period = () => S.periodOf(state.t);
 const ctxFor = (npcId) => ({ day: day(), period: period(), weather: state.weather, moon: S.moonPhase(day()), flags: state.flags, affection: state.affection, npcId });
 const ev = (name, detail) => { window.dispatchEvent(new CustomEvent('yxwd:' + name, { detail })); game.events.emit(name, detail); };
 const events = [];
+// 室内 + 存档（src/interiors.js）：启动时若有存档，先把状态写回 state
+const IC = new Interiors(interiorData.reg, interiorData.jsons, { W, H, walkable, spawn: tileOf(layer('spawns').objects[0]) },
+  { state, q, events, ev: (n, d) => ev(n, d), log: (m, c) => log(m, c), toast: (m) => toast(m), dayOf: S.dayOf, periodOf: S.periodOf,
+    openDialog: (lines) => openDialog(lines, null, { meta: false }), openWardrobe: () => wd.open() });
+IC.bootLoad();
+const PW = () => IC.cur;     // 玩家当前所在地图的碰撞网格（外门或室内）；NPC/怪物始终用外门的 walkable
 
 // ---------------- UI ----------------
 function log(msg, cls) { const d = document.createElement('div'); d.textContent = msg; if (cls) d.className = cls; const L = $('log'); L.appendChild(d); while (L.children.length > 7) L.firstChild.remove(); }
@@ -141,8 +150,8 @@ function showLine() {
   if (last && st.choices) {
     ch.style.display = 'flex'; ch.innerHTML = '';
     st.choices.forEach((c, i) => { const b = document.createElement('button'); b.textContent = `${i + 1}. ${c.text}`; b.onclick = (e) => { e.stopPropagation(); pickChoice(i); }; ch.appendChild(b); });
-    $('dlg-hint').textContent = '按 1 / 2 或点击选择';
-  } else { ch.style.display = 'none'; $('dlg-hint').textContent = last ? 'E / 空格 / 点击 结束' : 'E / 空格 / 点击 继续'; }
+    $('dlg-hint').textContent = isTouch() ? '点选项选择' : '按 1 / 2 或点击选择';
+  } else { ch.style.display = 'none'; $('dlg-hint').textContent = isTouch() ? (last ? '轻点 结束 ▾' : '轻点 继续 ▾') : (last ? 'E / 空格 / 点击 结束' : 'E / 空格 / 点击 继续'); }
 }
 function metaHtml(npc) {
   const id = npc.def.id, v = state.affection[id], st = stageOf(v);
@@ -297,6 +306,7 @@ async function applyDefeat(res, comps) {
   $('fade').textContent = '你昏了过去……'; $('fade').style.opacity = 1; await new Promise((r) => setTimeout(r, 400));
   state.lingshi = Math.round(state.lingshi * (1 - res.lingshiLoss)); state.xinjing = Math.max(0, state.xinjing + res.xinjing);
   state.hpPct = 1;
+  if (IC.indoors) IC.setMap('outer', LOC.dorm.x, LOC.dorm.y, 'down', { save: false, reason: 'defeat' });
   const L = LOC.dorm; scene.player.x = L.x * TS + 16; scene.player.y = L.y * TS + FEET; scene.player.path = [];
   if (comps.length) addAffection(comps[0].id, res.companionCarryAffinity);   // 有同伴在场：被背回，同伴好感 +5
   if (res.advanceSlot) skipPeriod();
@@ -315,17 +325,17 @@ class MapScene extends Phaser.Scene {
     this.load.image('tiles', 'assets/tiles/tileset.png');
     for (const k of npcData.npcs.map((n) => n.sprite)) this.load.spritesheet(k, `assets/sprites/${k}.png`, { frameWidth: 64, frameHeight: 80 });
     this.load.image('fox', 'assets/sprites/fox.png');
+    IC.preload(this);
   }
   create() {
     scene = this; window.__scene = this;
     const map = this.make.tilemap({ key: 'map' });
     const ts = map.addTilesetImage('tileset', 'tiles');
-    map.createLayer('ground', ts).setDepth(-2);
-    map.createLayer('objects', ts).setDepth(1);
+    const outerLayers = [map.createLayer('ground', ts).setDepth(-2), map.createLayer('objects', ts).setDepth(1)], outerDeco = [];
     const lblStyle = { fontFamily: 'Noto Sans CJK SC, sans-serif', fontSize: '14px', color: '#fff', stroke: '#101828', strokeThickness: 4 };
     const roofLbl = { watch: [0, -2.4], elder: [0, -2.4], library: [0, -2.4], enforce: [0, -2.4], pill: [0, -2.4], canteen: [0, -2.4], dorm: [0, -2.4], plaza: [0, -2.8], steps: [0, -1.5], moon_cliff: [0, -1], gate: [0, 1.2], trail: [-3, 0] };
-    for (const id in roofLbl) { const L = LOC[id]; this.add.text((L.x + roofLbl[id][0] + .5) * TS, (L.y + roofLbl[id][1] + .5) * TS, id === 'gate' ? '山门 ▼ 青石镇' : id === 'trail' ? '后山道口 ▶' : L.name, lblStyle).setOrigin(0.5).setDepth(9000); }
-    setupNpcTextures(this, npcData.npcs.map((n) => n.sprite));
+    for (const id in roofLbl) { const L = LOC[id]; outerDeco.push(this.add.text((L.x + roofLbl[id][0] + .5) * TS, (L.y + roofLbl[id][1] + .5) * TS, id === 'gate' ? '山门 ▼ 青石镇' : id === 'trail' ? '后山道口 ▶' : L.name, lblStyle).setOrigin(0.5).setDepth(9000)); }
+    setupNpcTextures(this, npcData.npcs.map((n) => n.sprite));   // Q版：NPC 图集线性过滤 + 四向动画（林晚的由 rebuildPlayerTex 合成）
     const sp = tileOf(layer('spawns').objects[0]);
     this.player = { tex: null, sprite: this.add.sprite(0, 0, npcData.npcs[0].sprite, 0).setOrigin(0.5, SPR_OY).setScale(SPR_SCALE), dir: 'down', path: [], x: sp.x * TS + 16, y: sp.y * TS + FEET, blockT: 0, goal: null };
     this.marker = this.add.circle(0, 0, 6, 0xffe29a, .8).setDepth(8000).setVisible(false);
@@ -337,8 +347,9 @@ class MapScene extends Phaser.Scene {
     rebuildPlayerTex(this, this.player, appearance); appearance.onChange(() => rebuildPlayerTex(this, this.player, appearance));
     this.foxes = [];
     this.excl = this.add.text(0, 0, '！', { fontSize: '18px', color: '#ff5555', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(9600).setVisible(false);
-    this.cameras.main.setBounds(0, 0, W * TS, H * TS).setZoom(+(q.get('zoom') || 1.5)).startFollow(this.player.sprite, true, 0.15, 0.15);
+    this.cameras.main.setBounds(0, 0, W * TS, H * TS).setZoom(baseZoom() * dpr()).startFollow(this.player.sprite, true, 0.15, 0.15);
     this.cameras.main.roundPixels = true;
+    this.scale.on('resize', () => this.cameras.main.setZoom(baseZoom() * dpr()));
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,C,T,TAB,F,H,ONE,TWO');
     this.input.keyboard.addCapture('TAB,SPACE,UP,DOWN,LEFT,RIGHT');
     for (const k of ['E', 'SPACE', 'ENTER']) this.keys[k].on('down', () => this.onAction());
@@ -359,6 +370,8 @@ class MapScene extends Phaser.Scene {
     this.bumpCooldown = 0; this.lastPeriod = null; this.lastDay = null; this.exitCool = {};
     this.assignAll(true); this.lastPeriod = period(); this.lastDay = day();
     this.syncFoxes();
+    for (const n of this.npcs) if (state.followers.includes(n.def.id)) { n.follow = true; n.visible = true; n.x = this.player.x; n.y = this.player.y; }
+    IC.create(this, outerLayers, outerDeco);
     log(`进入青云宗外门。晨，守山哨。（剧情数据：${state.storySource}）`);
     if (warns.length) console.warn('story 适配警告', warns);
     const sel = $('node-pick'); sel.innerHTML = nodes.map((n) => `<option value="${n.id}">${n.id} ${n.title}</option>`).join('');
@@ -405,21 +418,25 @@ class MapScene extends Phaser.Scene {
     return out;
   }
   clickMove(tx, ty) {
-    const from = { x: Math.floor(this.player.x / TS), y: Math.floor(this.player.y / TS) };
-    const p = aStar(W, H, walkable, from, { x: tx, y: ty });
-    if (!p) { this.marker.setVisible(false); return; }
-    this.player.path = p.slice(1); this.player.goal = { x: tx, y: ty }; this.marker.setPosition(tx * TS + 16, ty * TS + 16).setVisible(true);
+    const from = { x: Math.floor(this.player.x / TS), y: Math.floor(this.player.y / TS) }, m = PW();
+    const go = (gx, gy) => {
+      const p = aStar(m.W, m.H, m.walkable, from, { x: gx, y: gy });
+      if (!p) return false;
+      this.player.path = p.slice(1); this.player.goal = { x: gx, y: gy }; this.player.enterGoal = null; this.marker.setPosition(gx * TS + 16, gy * TS + 16).setVisible(true); return true;
+    };
+    if (!m.walkable(tx, ty) && IC.clickBuilding(tx, ty, go)) return;     // 点建筑 → 走到门口进门
+    if (!go(tx, ty)) this.marker.setVisible(false);
   }
   // ---- 实体碰撞（玩家 / NPC 互相不穿过；只阻止"靠近"，不会卡死）----
-  others(self) { const o = []; if (self !== this.player) o.push(this.player); for (const n of this.npcs) if (n.visible && n !== self) o.push(n); return o; }
+  others(self) { const o = []; if (IC.indoors) { if (self === this.player) return o; } else if (self !== this.player) o.push(this.player); for (const n of this.npcs) if (n.visible && n !== self) o.push(n); return o; }
   hits(self, nx, ny) {
     const cx = self.x, cy = self.y;
     for (const e of this.others(self)) { const dn = Math.hypot(e.x - nx, e.y - ny); if (dn < 18 && dn < Math.hypot(e.x - cx, e.y - cy)) return e; }
     return null;
   }
-  obstTiles(self) { const s = new Set(); for (const e of this.others(self)) s.add(Math.floor(e.y / TS) * W + Math.floor(e.x / TS)); return s; }
+  obstTiles(self) { const s = new Set(), w = self === this.player ? PW().W : W; for (const e of this.others(self)) s.add(Math.floor(e.y / TS) * w + Math.floor(e.x / TS)); return s; }
   canStand(x, y) {
-    for (const [dx, dy] of [[-8, -6], [8, -6], [-8, 3], [8, 3]]) if (!walkable(Math.floor((x + dx) / TS), Math.floor((y + dy) / TS))) return false;
+    for (const [dx, dy] of [[-8, -6], [8, -6], [-8, 3], [8, 3]]) if (!PW().walkable(Math.floor((x + dx) / TS), Math.floor((y + dy) / TS))) return false;
     return true;
   }
   update(time, delta) {
@@ -429,9 +446,11 @@ class MapScene extends Phaser.Scene {
     this.tint.setFillStyle(p === 'night' ? 0x0a1440 : state.weather === 'rain' ? 0x303840 : 0x000000, p === 'night' ? 0.38 : state.weather === 'rain' ? 0.25 : 0);
     if (p !== this.lastPeriod || d !== this.lastDay) { this.lastPeriod = p; this.lastDay = d; this.onPeriodChange(); }
     if (!uiBlocked()) this.movePlayer(dt, time);
-    if (!battleOpen) { this.npcs.forEach((n) => this.moveNpc(n, dt)); this.updateFoxes(dt, time); }
-    if (!uiBlocked()) { this.checkTriggers(time); this.checkNodes(); this.checkBump(time); this.checkTail(); }
+    if (!battleOpen) { this.npcs.forEach((n) => (!IC.indoors || !n.follow) && this.moveNpc(n, dt)); if (!IC.indoors) this.updateFoxes(dt, time); }
+    if (!uiBlocked() && !IC.indoors) { this.checkTriggers(time); this.checkNodes(); this.checkBump(time); this.checkTail(); }
+    if (!uiBlocked()) IC.update();
     this.updatePrompt();
+    const ub = uiBlocked() || state.frozen; if (ub !== this.lastUb) { this.lastUb = ub; document.body.classList.toggle('ui-blocked', ub); window.dispatchEvent(new Event('yxwd:ui-blocked')); if (ub) document.body.classList.remove('menu-open'); }
     this.player.sprite.setPosition(this.player.x, this.player.y).setDepth(this.player.y);
     this.hudTick = (this.hudTick || 0) + dt; if (this.hudTick > 0.2) { this.hudTick = 0; refreshHud(); }
   }
@@ -439,12 +458,14 @@ class MapScene extends Phaser.Scene {
     const k = this.keys, pl = this.player; const sp = 5 * TS * dt;
     let vx = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0);
     let vy = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0);
-    let moving = false;
+    if (joy.active) { vx = Math.max(-1, Math.min(1, vx + joy.x)); vy = Math.max(-1, Math.min(1, vy + joy.y)); }   // 触屏虚拟摇杆（模拟量，方向连续）
+    let moving = false; pl.pushUp = false;
+    if (pl.keyLock) { if (vx || vy) vx = vy = 0; else pl.keyLock = false; }
     if (vx || vy) {
-      pl.path = []; this.marker.setVisible(false);
+      pl.path = []; pl.enterGoal = null; this.marker.setVisible(false);
       const l = Math.hypot(vx, vy); vx = vx / l * sp; vy = vy / l * sp;
       if (vx && this.canStand(pl.x + vx, pl.y) && !this.hits(pl, pl.x + vx, pl.y)) { pl.x += vx; moving = true; }
-      if (vy && this.canStand(pl.x, pl.y + vy) && !this.hits(pl, pl.x, pl.y + vy)) { pl.y += vy; moving = true; }
+      if (vy && this.canStand(pl.x, pl.y + vy) && !this.hits(pl, pl.x, pl.y + vy)) { pl.y += vy; moving = true; } else if (vy < 0) pl.pushUp = true;   // 向上被挡（进门判定用）
       pl.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 'left' : 'right') : (vy < 0 ? 'up' : 'down');
     } else if (pl.path.length) {
       const n = pl.path[0], tx = n.x * TS + 16, ty = n.y * TS + FEET; const dx = tx - pl.x, dy = ty - pl.y, dist = Math.hypot(dx, dy);
@@ -452,7 +473,7 @@ class MapScene extends Phaser.Scene {
       const hit = dist > 0 ? this.hits(pl, nx, ny) : null;
       if (hit) {
         pl.blockT += dt;
-        if (pl.blockT > 0.5 && pl.goal) { pl.blockT = 0; const p = aStar(W, H, (x, y) => walkable(x, y) && !this.obstTiles(pl).has(y * W + x), { x: Math.floor(pl.x / TS), y: Math.floor(pl.y / TS) }, pl.goal); pl.path = p ? p.slice(1) : []; }
+        if (pl.blockT > 0.5 && pl.goal) { pl.blockT = 0; const m = PW(), ob = this.obstTiles(pl), p = aStar(m.W, m.H, (x, y) => m.walkable(x, y) && !ob.has(y * m.W + x), { x: Math.floor(pl.x / TS), y: Math.floor(pl.y / TS) }, pl.goal); pl.path = p ? p.slice(1) : []; }
       } else {
         pl.blockT = 0;
         if (dist <= sp) { pl.x = tx; pl.y = ty; pl.path.shift(); if (!pl.path.length) this.marker.setVisible(false); } else { pl.x = nx; pl.y = ny; }
@@ -464,7 +485,7 @@ class MapScene extends Phaser.Scene {
     if (moving) pl.sprite.anims.play(`${pl.tex}-${pl.dir}`, true); else { pl.sprite.anims.stop(); pl.sprite.setFrame(['down', 'left', 'right', 'up'].indexOf(pl.dir) * 3); }
   }
   moveNpc(n, dt) {
-    n.sprite.setVisible(n.visible); n.label.setVisible(n.visible);
+    n.sprite.setVisible(n.visible && !IC.indoors); n.label.setVisible(n.visible && !IC.indoors);
     if (!n.visible) return;
     const key = n.def.sprite; let moving = false;
     if (n.follow) {                       // 同行：跟在林晚身后，停在相邻格
@@ -512,6 +533,7 @@ class MapScene extends Phaser.Scene {
   }
   // ---- 交互 ----
   nearestNpc(maxPx) {
+    if (IC.indoors) return null;      // 室内暂不放 NPC（日程仍在外门坐标里跑）
     let best = null, bd = maxPx;
     for (const n of this.npcs) { if (!n.visible) continue; const d = Math.hypot(n.x - this.player.x, n.y - this.player.y); if (d < bd) { bd = d; best = n; } }
     return best;
@@ -524,14 +546,26 @@ class MapScene extends Phaser.Scene {
   }
   updatePrompt() {
     const pr = $('prompt'); if (uiBlocked()) { pr.style.display = 'none'; return; }
+    if (IC.indoors) {   // 室内：同样要更新触屏按钮状态（不能提前返回而漏掉）
+      let m = IC.prompt(); if (m && isTouch()) m = m.replace(/^E /, '');
+      pr.textContent = m; pr.style.display = m ? 'block' : 'none';
+      document.body.classList.toggle('can-act', !!m); document.body.classList.remove('can-follow');
+      $('t-act-label').textContent = m ? '互动' : '交互';
+      return;
+    }
     const n = this.nearestNpc(52), t = this.nearestTrigger('interact', 1.5);
-    const el = n && n.def.romanceable && state.affection[n.def.id] >= loadout.heartsToFollow ? `（F ${n.follow ? '解散同行' : '邀请同行'}）` : '';
-    const msg = n ? `E 与「${n.def.name}」交谈 ${el}` : t ? `E 调查「${t.name}」` : '';
+    const tc = isTouch(), fk = tc ? '同行键' : 'F';
+    const el = n && n.def.romanceable && state.affection[n.def.id] >= loadout.heartsToFollow ? `（${fk} ${n.follow ? '解散同行' : '邀请同行'}）` : '';
+    const msg = n ? `${tc ? '' : 'E '}与「${n.def.name}」交谈 ${el}` : t ? `${tc ? '' : 'E '}调查「${t.name}」` : '';
     pr.textContent = msg; pr.style.display = msg ? 'block' : 'none';
+    document.body.classList.toggle('can-act', !!msg);
+    const nf = this.nearestNpc(96); document.body.classList.toggle('can-follow', !!(nf && nf.def.romanceable));
+    $('t-act-label').textContent = n ? '交谈' : t ? '调查' : '交互';
   }
   onAction() {
     if (dialogOpen) { if (!dlgState.choices) advanceDialog(); return; }
     if (uiBlocked()) return;
+    if (IC.indoors) { IC.act(); return; }
     const n = this.nearestNpc(52); if (n) { this.talk(n); return; }
     const t = this.nearestTrigger('interact', 1.5); if (t) this.fireTrigger(t);
   }
@@ -612,7 +646,7 @@ class MapScene extends Phaser.Scene {
     const spots = [];
     for (let y = Math.ceil(zoneRect.y0); y < zoneRect.y1; y++) for (let x = Math.ceil(zoneRect.x0); x < zoneRect.x1; x++) if (walkable(x, y) && !(Math.abs(x - 30) < 3 && Math.abs(y - 8) < 3)) spots.push({ x, y });
     const rnd = new Phaser.Math.RandomDataGenerator([`fox${day()}`]);
-    for (let i = 0; i < FOXCOUNT; i++) { const s = rnd.pick(spots); const sp = this.add.image(0, 0, 'fox').setOrigin(0.5, 1); this.foxes.push({ s: sp, x: s.x * TS + 16, y: s.y * TS + FEET, home: s, path: [], idle: 0, chase: 0, grace: 0, face: { x: 1, y: 0 } }); }
+    for (let i = 0; i < FOXCOUNT; i++) { const s = rnd.pick(spots); const sp = this.add.image(0, 0, 'fox').setOrigin(0.5, 1).setVisible(!IC.indoors); this.foxes.push({ s: sp, x: s.x * TS + 16, y: s.y * TS + FEET, home: s, path: [], idle: 0, chase: 0, grace: 0, face: { x: 1, y: 0 } }); }
   }
   inZone(x, y) { return x >= zoneRect.x0 && x < zoneRect.x1 && y >= zoneRect.y0 && y < zoneRect.y1; }
   updateFoxes(dt) {
@@ -669,10 +703,32 @@ class MapScene extends Phaser.Scene {
 
 // ---------------- 启动 ----------------
 function skipPeriod() { state.t = S.nextPeriodStart(state.t); }
+// 自适应：画布按 devicePixelRatio 放大绘制（清晰），再用 scale.zoom=1/dpr 缩回 CSS 尺寸；窗口/旋转/地址栏变化时重算
+const gameSize = () => { const g = $('game'); return { w: Math.max(1, g.clientWidth || window.innerWidth), h: Math.max(1, g.clientHeight || window.innerHeight) }; };
+function baseZoom() {                       // 地图视野：手机竖屏放大一点，横屏/桌面 1.5
+  if (q.get('zoom')) return +q.get('zoom');
+  const { w, h } = gameSize(); return Math.min(w, h) < 700 && h > w ? 2 : 1.5;
+}
+const initSize = gameSize();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', backgroundColor: '#10131a', pixelArt: true, antialias: false,
-  scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight }, scene: MapScene,
+  scale: { mode: Phaser.Scale.NONE, width: Math.round(initSize.w * dpr()), height: Math.round(initSize.h * dpr()), zoom: 1 / dpr() }, scene: MapScene,
 });
+let fitT;
+function fit() {
+  const { w, h } = gameSize(), d = dpr();
+  game.scale.setZoom(1 / d); game.scale.resize(Math.round(w * d), Math.round(h * d));
+}
+const fitSoon = () => { fit(); clearTimeout(fitT); fitT = setTimeout(fit, 250); };      // orientationchange 时尺寸稍后才稳定
+window.addEventListener('resize', fitSoon); window.addEventListener('orientationchange', fitSoon);
+window.visualViewport?.addEventListener('resize', fitSoon);
+initTouch({
+  act: () => scene?.onAction(),
+  follow: () => !uiBlocked() && scene?.toggleFollow(),
+  wardrobe: () => wd.toggle(),
+  menu: () => { const o = document.body.classList.toggle('menu-open'); $('t-menu').setAttribute('aria-expanded', o); },
+});
+$('hudmenu').addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('#b-node')) document.body.classList.remove('menu-open'); });
 $('b-skip').onclick = () => !uiBlocked() && skipPeriod();
 $('b-day').onclick = () => { if (!uiBlocked()) state.t = day() * 1440 + 360; };
 $('b-weather').onclick = () => { state.weather = state.weather === 'rain' ? 'sunny' : 'rain'; scene.assignAll(false); refreshHud(); log('天气：' + (state.weather === 'rain' ? '雨' : '晴')); };
@@ -693,7 +749,7 @@ window.__yx = {
   npcPx() { return scene.npcs.filter((n) => n.visible).map((n) => [n.def.id, n.x, n.y]).concat([['player', scene.player.x, scene.player.y]]); },
   playerTile() { return [Math.floor(scene.player.x / TS), Math.floor(scene.player.y / TS)]; },
   foxes() { return scene.foxes.map((f) => [Math.floor(f.x / TS), Math.floor(f.y / TS)]); },
-  overview(on) { const c = scene.cameras.main; if (on) { c.stopFollow(); c.setZoom(Math.min(innerWidth / (W * TS), innerHeight / (H * TS))); c.centerOn(W * TS / 2, H * TS / 2); } else { c.setZoom(1.5); c.startFollow(scene.player.sprite, true, 0.15, 0.15); } },
+  overview(on) { const c = scene.cameras.main; if (on) { c.stopFollow(); const gs = gameSize(); c.setZoom(Math.min(gs.w / (W * TS), gs.h / (H * TS)) * dpr()); c.centerOn(W * TS / 2, H * TS / 2); } else { c.setZoom(baseZoom() * dpr()); c.startFollow(scene.player.sprite, true, 0.15, 0.15); } },
   setWeather(w) { state.weather = w; scene.assignAll(false); },
   talkTo(id) { scene.talk(scene.npcs.find((n) => n.def.id === id)); },
   advance() { advanceDialog(); }, openWardrobe() { wd.open(); }, closeWardrobe() { wd.close(); },
@@ -704,4 +760,8 @@ window.__yx = {
   contactFox(i = 0, fs) { scene.contact(scene.foxes[i], fs); },
   toggleFollow() { scene.toggleFollow(); },
   isBlocking() { return uiBlocked(); },
+  // 室内 / 存档
+  IC, mapId() { return IC.id; },
+  enter(id, spawn) { const m = id === 'outer' ? null : IC.maps[id]; const s = m ? m.spawns[spawn || Object.keys(m.spawns)[0]] : LOC.gate; IC.setMap(id, s.x, s.y, s.facing || 'down', { reason: 'debug' }); },
+  save() { return IC.save(); }, readSave() { return IC.readRaw(); }, loadSave() { return IC.loadNow(); }, clearSave() { IC.clear(); },
 };

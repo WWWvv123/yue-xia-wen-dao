@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "_doc": "室内地图登记表。entrances：外门图上的入口（door=门口格，threshold=门内一格；站在 threshold 向上走顶到屋檐，或站在 door 向上被挡住，即进门；点击建筑本体也会走过去进门）。footprint=[x0,y0,x1,y1] 建筑占地（点击用）。出来时回到 door 格、面朝下。",
+  "maps": {
+    "library_f1": { "file": "assets/tiles/interiors/library_f1.json" },
+    "library_f2": { "file": "assets/tiles/interiors/library_f2.json" },
+    "dorm":       { "file": "assets/tiles/interiors/dorm.json" },
+    "elder":      { "file": "assets/tiles/interiors/elder.json" },
+    "canteen":    { "file": "assets/tiles/interiors/canteen.json" }
+  },
+  "entrances": [
+    { "id": "library", "name": "藏书阁",   "door": [28, 15], "threshold": [28, 14], "footprint": [25, 12, 31, 15], "to": "library_f1", "spawn": "from_outer" },
+    { "id": "dorm",    "name": "外门居所", "door": [30, 34], "threshold": [30, 33], "footprint": [27, 31, 33, 34], "to": "dorm",       "spawn": "from_outer" },
+    { "id": "elder",   "name": "长老院",   "door": [8, 14],  "threshold": [8, 13],  "footprint": [6, 11, 10, 14],  "to": "elder",      "spawn": "from_outer" },
+    { "id": "canteen", "name": "膳堂",     "door": [10, 34], "threshold": [10, 33], "footprint": [8, 31, 12, 34],  "to": "canteen",    "spawn": "from_outer" }
+  ]
+}
