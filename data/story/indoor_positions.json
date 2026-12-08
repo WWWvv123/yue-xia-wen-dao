@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "_doc": "室内 NPC 站位表。schedule 里的地点 id 先映射到室内地图（locToInterior），再按 npc+slot(+schedule) 查站位。坐标是室内地图的格子，已对过 objects 层，全部落在可走格上，也不挡门口和楼梯。NPC 在场时，所在格视为不可走。idle 是玩家靠近但还没对话时冒出来的气泡短句。",
+  "locToInterior": {
+    "cangshu_ge": "library_f1",
+    "cangshu_ge_2f": "library_f2",
+    "waimen_jusuo": "dorm",
+    "zhanglao_yuan": "elder",
+    "shan_tang": "canteen"
+  },
+  "positions": [
+    {
+      "npc": "liu_zhanglao",
+      "map": "elder",
+      "slots": [
+        "morning"
+      ],
+      "x": 8,
+      "y": 2,
+      "facing": "down",
+      "near": "elder_desk",
+      "idle": "来了？坐。茶还烫。"
+    },
+    {
+      "npc": "liu_zhanglao",
+      "map": "elder",
+      "slots": [
+        "night"
+      ],
+      "x": 5,
+      "y": 3,
+      "facing": "up",
+      "near": "incense",
+      "idle": "（长老对着香炉出神，没听见你进门。）"
+    },
+    {
+      "npc": "liu_zhanglao",
+      "map": "library_f1",
+      "slots": [
+        "noon"
+      ],
+      "x": 13,
+      "y": 9,
+      "facing": "up",
+      "near": "missing_pages",
+      "idle": "这几页……裁得太干净了。"
+    },
+    {
+      "npc": "su_xiaohe",
+      "map": "canteen",
+      "slots": [
+        "morning"
+      ],
+      "x": 10,
+      "y": 2,
+      "facing": "down",
+      "near": "food_counter",
+      "idle": "晚晚！给你留了桂花糕，别让师兄看见～"
+    },
+    {
+      "npc": "wen_xingzhi",
+      "map": "dorm",
+      "slots": [
+        "noon"
+      ],
+      "x": 9,
+      "y": 3,
+      "facing": "right",
+      "near": "writing_desk",
+      "idle": "林师妹，我来给大家送这个月的丹药。",
+      "note": "站在书案旁，像在看那封家书。眼尖的玩家会起疑。"
+    },
+    {
+      "npc": "shen_qingwu",
+      "map": "dorm",
+      "slots": [
+        "noon"
+      ],
+      "schedule": "investigate",
+      "x": 12,
+      "y": 6,
+      "facing": "left",
+      "idle": "别乱碰东西。执法堂在查案。"
+    },
+    {
+      "npc": "wen_xingzhi",
+      "map": "library_f2",
+      "slots": [
+        "night"
+      ],
+      "fromDay": 6,
+      "x": 2,
+      "y": 2,
+      "facing": "up",
+      "near": "sealed_case",
+      "idle": "……谁？",
+      "note": "背对楼梯站在禁书柜前。玩家从楼梯上来时若不被发现（按跟踪规则），在这里对话即触发 exposeAt。"
+    }
+  ],
+  "notIndoor": "赵砚全天在守山哨或演武坪、后山石阶，叶归尘只在镇上和后山，沈清梧夜里是 cangshu_ge_outside（藏书阁门外，不进屋），这几位不进屋。"
+}
